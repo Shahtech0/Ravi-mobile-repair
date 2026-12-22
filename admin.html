@@ -6,73 +6,99 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Ravi Mobile Repair — Admin</title>
 <style>
-:root{--bg:#0a1128;--card:#131f45;--card2:#1a2a5c;--border:#2a3a75;--text:#f2f5ff;--muted:#a9b6e0;--orange:#ff7a1a;--green:#25d366;--red:#ff5252;--yellow:#ffc107}
+:root{--bg:#fff8f0;--card:#ffffff;--card2:#fff3e6;--border:#f3e2cf;--text:#12233f;--muted:#6b7a90;--orange:#ff7a1a;--orange2:#ff9a3d;--green:#22b45e;--wa:#25d366;--red:#e5484d;--yellow:#d97706;--blue:#2563eb;--shadow:0 6px 22px rgba(194,110,30,.10)}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.45}
-.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px}
-header{display:flex;align-items:center;gap:10px;padding:12px 0}
-.logo{font-size:30px}
-header b{font-size:19px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#fff3e2 0,#fffaf4 260px,var(--bg) 100%);color:var(--text);font-size:16px;line-height:1.45}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 64px}
+header{display:flex;align-items:center;gap:12px;padding:10px 0 14px}
+.logo{width:54px;height:54px;flex:none;border-radius:16px;background:linear-gradient(135deg,var(--orange2),var(--orange));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(255,122,26,.35)}
+.logo svg{width:32px;height:32px}
+header b{font-size:21px;letter-spacing:-.02em}
 header span{display:block;color:var(--muted);font-size:13px}
 .sp{flex:1}
-h2{font-size:19px;margin:22px 0 10px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px 0}
+.greet{margin:6px 0 2px}
+.greet h1{font-size:24px;margin:0;letter-spacing:-.02em}
+.greet p{margin:3px 0 0;color:var(--muted);font-size:14px}
+h2{font-size:19px;margin:26px 0 12px;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
 label{display:block;font-weight:600;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:16px;min-height:50px}
+input,select,textarea{width:100%;padding:13px;border-radius:14px;border:1.5px solid var(--border);background:#fffdfa;color:var(--text);font-size:16px;min-height:52px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,26,.18)}
 textarea{min-height:44px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:50px;text-decoration:none}
-.btn-orange{background:var(--orange);color:#fff}
-.btn-wa{background:var(--green);color:#06280f}
-.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
-.btn:active{transform:scale(.98)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:52px;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn-orange{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff;box-shadow:0 8px 18px rgba(255,122,26,.30)}
+.btn-wa{background:linear-gradient(135deg,#2ee06f,var(--wa));color:#fff;box-shadow:0 8px 18px rgba(37,211,102,.30)}
+.btn-ghost{background:#fff;color:var(--text);border:1.5px solid var(--border)}
+.btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.55}
 .full{width:100%}
 .err{color:var(--red);margin-top:10px;min-height:20px}
-.ok{color:var(--green);margin-top:10px;min-height:20px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px}
-.stat b{font-size:23px;display:block}
-.stat span{color:var(--muted);font-size:13px}
+.ok{color:var(--green);margin-top:10px;min-height:20px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.stat .ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px}
+.ic.o{background:#ffe8d2}.ic.y{background:#fef3c7}.ic.g{background:#dcf7e6}.ic.b{background:#dbeafe}.ic.r{background:#ffe1e2}
+.stat b{font-size:27px;display:block;letter-spacing:-.02em;line-height:1.15}
+.stat span{color:var(--muted);font-size:13px;font-weight:600}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .filters select{flex:1;min-width:140px}
-.order{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;margin:12px 0}
+.order{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
 .order .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .order .ref{font-weight:800;color:var(--orange)}
-.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--border)}
-.badge.new{color:var(--yellow)}.badge.completed{color:var(--green)}.badge.cancelled{color:var(--red)}
-.badge.received{color:var(--green)}.badge.pending{color:var(--yellow)}
-.order p{margin:5px 0;color:var(--muted);overflow-wrap:anywhere}
-.order p b{color:var(--text)}
+.badge{font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px;background:var(--card2);color:var(--muted)}
+.badge.new{background:#fef3c7;color:var(--yellow)}
+.badge.accepted{background:#ffe8d2;color:#c2570b}
+.badge.on_the_way{background:#dbeafe;color:var(--blue)}
+.badge.repairing{background:#ede9fe;color:#7c3aed}
+.badge.completed{background:#dcf7e6;color:#15803d}
+.badge.cancelled{background:#ffe1e2;color:var(--red)}
+.badge.received{background:#dcf7e6;color:#15803d}
+.badge.pending{background:#fef3c7;color:var(--yellow)}
+.order p{margin:6px 0;color:var(--muted);overflow-wrap:anywhere}
+.order p b{color:var(--text);font-size:17px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .row>*{flex:1;min-width:130px}
 .row .btn{flex:1}
 table{width:100%;border-collapse:collapse}
-td,th{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left}
+td,th{padding:10px 6px;border-bottom:1px solid var(--border);text-align:left}
+tr:last-child td{border-bottom:0}
 th{color:var(--muted);font-size:13px}
-td:last-child,th:last-child{text-align:right}
+td:last-child,th:last-child{text-align:right;font-weight:700}
 .svcrow{display:flex;gap:8px;align-items:center;margin:10px 0}
 .svcrow .nm{flex:1;font-weight:600}
 .svcrow input[type=number]{width:110px;flex:none}
 .switch{position:relative;width:58px;height:34px;flex:none}
-.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
-.switch i{position:absolute;inset:0;background:var(--card2);border:1px solid var(--border);border-radius:99px;transition:.2s}
-.switch i:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2;min-height:0}
+.switch i{position:absolute;inset:0;background:#e8e0d4;border-radius:99px;transition:.2s}
+.switch i:after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:.2s}
 .switch input:checked+i{background:var(--green)}
-.switch input:checked+i:after{left:28px;background:#fff}
+.switch input:checked+i:after{left:28px}
 .muted{color:var(--muted)}
 .warow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.warow .btn{flex:1;min-width:150px}
+.warow .btn{flex:1;min-width:170px;font-size:17px}
 .warow select{flex:1;min-width:170px}
 .hidden{display:none!important}
-a{color:#7db4ff}
-@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
+a{color:var(--blue);font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.anim header{animation:rise .5s ease both}
+.anim .greet{animation:rise .5s .06s ease both}
+.anim .stat{animation:rise .55s ease both}
+.anim .stat:nth-child(2){animation-delay:.05s}.anim .stat:nth-child(3){animation-delay:.1s}
+.anim .stat:nth-child(4){animation-delay:.15s}.anim .stat:nth-child(5){animation-delay:.2s}
+.anim .stat:nth-child(6){animation-delay:.25s}.anim .stat:nth-child(7){animation-delay:.3s}
+.anim #loginBox{animation:pop .45s ease both}
+.anim .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.anim .reveal.in{opacity:1;transform:none}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.wrap{padding:14px 14px 56px}header b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.anim .reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="logo" aria-hidden="true">🔧</div>
-<div><b>Ravi Mobile Repair</b><span>Admin Panel — sirf Ravi ke liye</span></div>
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/><path d="m15.5 15.5-4.2-4.2a2.6 2.6 0 0 1 3.4-3.4l-1.6 1.6 1.4 1.4 1.6-1.6a2.6 2.6 0 0 1-3.4 3.4l4.2 4.2a1.55 1.55 0 0 1-2.2 2.2z" fill="#fff" stroke="none"/></svg></div>
+<div><b>Ravi Admin</b><span>Mobile Repair Dashboard</span></div>
 <div class="sp"></div>
 <button class="btn btn-ghost hidden" id="logoutBtn">Logout</button>
 </header>
@@ -93,27 +119,28 @@ a{color:#7db4ff}
 
 <!-- ADMIN -->
 <main id="adminBox" class="hidden">
-<div class="row" style="margin-top:4px">
+<div class="greet"><h1 id="greetTxt">Namaste, Ravi 👋</h1><p>Aaj ka hisaab aur orders yahan hain.</p></div>
+<div class="row" style="margin-top:10px">
 <button class="btn btn-ghost" id="refreshBtn">🔄 Refresh</button>
 </div>
 <div class="ok" id="topMsg"></div>
 
 <h2>📊 Dashboard</h2>
 <div class="stats">
-<div class="stat"><b id="stToday">0</b><span>Aaj ki bookings</span></div>
-<div class="stat"><b id="stPending">0</b><span>Pending orders</span></div>
-<div class="stat"><b id="stCompleted">0</b><span>Completed</span></div>
-<div class="stat"><b id="stEarn">₹0</b><span>Total kamai (received)</span></div>
-<div class="stat"><b id="stOnline">₹0</b><span>Online received</span></div>
-<div class="stat"><b id="stCash">₹0</b><span>Cash received</span></div>
-<div class="stat"><b id="stPayPend">0</b><span>Payment pending</span></div>
+<div class="stat"><div class="ic o">📅</div><span>Aaj ki bookings</span><b id="stToday">0</b></div>
+<div class="stat"><div class="ic y">⏳</div><span>Pending orders</span><b id="stPending">0</b></div>
+<div class="stat"><div class="ic g">✅</div><span>Completed</span><b id="stCompleted">0</b></div>
+<div class="stat"><div class="ic o">₹</div><span>Total kamai (received)</span><b id="stEarn">₹0</b></div>
+<div class="stat"><div class="ic b">📱</div><span>Online received</span><b id="stOnline">₹0</b></div>
+<div class="stat"><div class="ic g">💵</div><span>Cash received</span><b id="stCash">₹0</b></div>
+<div class="stat"><div class="ic r">🧾</div><span>Payment pending</span><b id="stPayPend">0</b></div>
 </div>
 
 <h2>📈 Sales — pichhle 7 din</h2>
-<div class="card" style="padding:6px 14px"><table><thead><tr><th>Din</th><th>Orders</th><th>Kamai (received)</th></tr></thead><tbody id="salesDay"></tbody></table></div>
+<div class="card reveal" style="padding:6px 16px"><table><thead><tr><th>Din</th><th>Orders</th><th>Kamai (received)</th></tr></thead><tbody id="salesDay"></tbody></table></div>
 
 <h2>🛠️ Service wise sales</h2>
-<div class="card" style="padding:6px 14px"><table><thead><tr><th>Service</th><th>Orders</th><th>Kamai (received)</th></tr></thead><tbody id="salesSvc"></tbody></table></div>
+<div class="card reveal" style="padding:6px 16px"><table><thead><tr><th>Service</th><th>Orders</th><th>Kamai (received)</th></tr></thead><tbody id="salesSvc"></tbody></table></div>
 
 <h2>🧾 Orders</h2>
 <div class="filters">
@@ -136,7 +163,7 @@ a{color:#7db4ff}
 <div id="revAdmin"><p class="muted">Load ho raha hai…</p></div>
 
 <h2>⚙️ Website Control</h2>
-<div class="card">
+<div class="card reveal">
 <p class="muted" style="margin-top:0">Yahan price badloge to customer website par apne aap badal jayega. Service band (OFF) karne se wo website par dikhegi nahi.</p>
 <div id="svcEdit"></div>
 <label for="bizName">Business name</label><input id="bizName">
@@ -381,6 +408,19 @@ function renderReviewsAdmin(){
   renderReviewsAdmin();
  });
 }
+// Premium look: greeting + scroll reveal (sirf dikhawa, kaam wahi)
+try{
+ document.documentElement.classList.add("anim");
+ const h=new Date().getHours();
+ const g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+ const gt=$("greetTxt");if(gt)gt.textContent=g+", Ravi 👋";
+ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+  const watch=()=>document.querySelectorAll(".reveal:not(.in),.order:not(.in)").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+  watch();
+  new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
+ }
+}catch(_){}
 init();
 </script>
 </body>
