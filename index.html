@@ -213,18 +213,21 @@ footer{border-top:1px solid var(--border);padding:26px 0 10px;color:var(--muted)
 <div class="qqs" id="qqs"></div>
 <div class="cin"><input id="chatInput" data-i-ph="chatPh" placeholder="Apna sawal likho…"><button class="btn btn-wa" id="chatSend" data-i="send">Send</button></div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
-const WA="918146766541";
+let WA="918146766541";
+const SB_URL="https://zjonyohkmrrwvvrxhaca.supabase.co",SB_KEY="sb_publishable_XTp8TbLfKMbqy5aJ_m42Hw_tAwLM70J";
+let sb=null;try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(_){sb=null}
 const SERVICES=[
-{id:"screen",ic:"📱",price:400,en:"Screen / Display Change",hi:"Screen / Display Badalna"},
-{id:"battery",ic:"🔋",price:300,en:"Battery Change",hi:"Battery Badalna"},
-{id:"charging",ic:"🔌",price:300,en:"Charging Pin / Port",hi:"Charging Pin / Port"},
-{id:"speaker",ic:"🔊",price:300,en:"Speaker / Mic",hi:"Speaker / Mic"},
-{id:"software",ic:"💾",price:200,en:"Software Update / Reset",hi:"Software Update / Reset"},
-{id:"camera",ic:"📷",price:400,en:"Camera Repair",hi:"Camera Repair"},
-{id:"water",ic:"💧",price:200,en:"Water Damage Check",hi:"Paani Gaya Phone Check"},
-{id:"glass",ic:"🛡️",price:150,en:"Tempered Glass + Cover",hi:"Tempered Glass + Cover"}];
+{id:"screen",db:"screen",on:true,ic:"📱",price:400,en:"Screen / Display Change",hi:"Screen / Display Badalna"},
+{id:"battery",db:"battery",on:true,ic:"🔋",price:300,en:"Battery Change",hi:"Battery Badalna"},
+{id:"charging",db:"charging",on:true,ic:"🔌",price:300,en:"Charging Pin / Port",hi:"Charging Pin / Port"},
+{id:"speaker",db:"speaker_mic",on:true,ic:"🔊",price:300,en:"Speaker / Mic",hi:"Speaker / Mic"},
+{id:"software",db:"software",on:true,ic:"💾",price:200,en:"Software Update / Reset",hi:"Software Update / Reset"},
+{id:"camera",db:"camera",on:true,ic:"📷",price:400,en:"Camera Repair",hi:"Camera Repair"},
+{id:"water",db:"water_damage",on:true,ic:"💧",price:200,en:"Water Damage Check",hi:"Paani Gaya Phone Check"},
+{id:"glass",db:"glass_cover",on:true,ic:"🛡️",price:150,en:"Tempered Glass + Cover",hi:"Tempered Glass + Cover"}];
 const MODELS={
 "Apple":["iPhone 16 Pro Max","iPhone 16 Pro","iPhone 16 Plus","iPhone 16","iPhone 15 Pro Max","iPhone 15 Pro","iPhone 15 Plus","iPhone 15","iPhone 14 Pro Max","iPhone 14 Pro","iPhone 14 Plus","iPhone 14","iPhone 13 Pro Max","iPhone 13 Pro","iPhone 13","iPhone 13 mini","iPhone 12 Pro Max","iPhone 12 Pro","iPhone 12","iPhone 12 mini","iPhone 11 Pro Max","iPhone 11 Pro","iPhone 11","iPhone XS Max","iPhone XS","iPhone XR","iPhone X","iPhone SE (2022)","iPhone SE (2020)","iPhone 8 Plus","iPhone 8","iPhone 7 Plus","iPhone 7"],
 "Samsung":["Galaxy S24 Ultra","Galaxy S24+","Galaxy S24","Galaxy S23 Ultra","Galaxy S23+","Galaxy S23","Galaxy S22 Ultra","Galaxy S22","Galaxy S21 FE","Galaxy S20 FE","Galaxy Z Fold 6","Galaxy Z Flip 6","Galaxy Z Flip 5","Galaxy A55","Galaxy A54","Galaxy A35","Galaxy A34","Galaxy A25","Galaxy A24","Galaxy A15","Galaxy A14","Galaxy A13","Galaxy A12","Galaxy A05s","Galaxy A05","Galaxy A04","Galaxy M55","Galaxy M54","Galaxy M34","Galaxy M14","Galaxy M13","Galaxy M12","Galaxy M11","Galaxy F54","Galaxy F34","Galaxy F14","Galaxy F13","Galaxy F12","Galaxy Note 20 Ultra","Galaxy Note 10"],
@@ -257,7 +260,7 @@ const FAQ=[
 {q:{en:"How much time?",hi:"Kitna time lagega?"},a:{en:"Most repairs (screen, battery, charging) take 30–60 minutes at your home, if the part is available.",hi:"Zyadatar repair (screen, battery, charging) ghar par 30–60 minute mein ho jata hai, agar part available ho."}},
 {q:{en:"How to pay?",hi:"Payment kaise?"},a:{en:"Payment after repair — Cash or Online (UPI), whichever you like.",hi:"Payment repair ke baad — Cash ya Online (UPI), jo aapko sahi lage."}},
 {q:{en:"Any guarantee?",hi:"Guarantee hai?"},a:{en:"Yes, 7-day service guarantee. If the same problem comes back in 7 days, I will check it without service charge.",hi:"Haan, 7 din ki service guarantee hai. Wahi dikkat 7 din ke andar dobara aaye to bina service charge ke dekh dunga."}}];
-let lang="en",selColour="",selPay="",selDate="",selTime="",loc=null,lastRef="",lastMsg="",lastKey="",submitting=false;
+let lang="en",selColour="",selPay="",selDate="",selTime="",loc=null,lastRef="",lastMsg="",lastKey="",submitting=false,insertedRef="";
 const $=id=>document.getElementById(id);
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -267,14 +270,15 @@ function applyLang(){
  document.querySelectorAll("[data-i-ph]").forEach(el=>{el.placeholder=t(el.dataset.iPh)});
  renderServices();fillSelects();renderDates();renderChat();
 }
+function visibleServices(){const v=SERVICES.filter(x=>x.on!==false);return v.length?v:SERVICES}
 function renderServices(){
- $("svcGrid").innerHTML=SERVICES.map(s=>`<button type="button" class="svc${$("service").value===s.id?" sel":""}" data-svc="${s.id}"><span class="ic">${s.ic}</span><b>${esc(s[lang]||s.en)}</b><span class="pr">₹${s.price}</span> <small>${t("starting")} · ${t("partsExtra")}</small></button>`).join("");
+ $("svcGrid").innerHTML=visibleServices().map(s=>`<button type="button" class="svc${$("service").value===s.id?" sel":""}" data-svc="${s.id}"><span class="ic">${s.ic}</span><b>${esc(s[lang]||s.en)}</b><span class="pr">₹${s.price}</span> <small>${t("starting")} · ${t("partsExtra")}</small></button>`).join("");
  document.querySelectorAll("[data-svc]").forEach(b=>b.onclick=()=>{$("service").value=b.dataset.svc;renderServices();document.getElementById("book").scrollIntoView({behavior:"smooth"})});
 }
 function fillSelects(){
  const bv=$("brand").value,sv=$("service").value,st=$("state").value;
  $("brand").innerHTML=`<option value="">${t("selectBrand")}</option>`+Object.keys(MODELS).map(b=>`<option${b===bv?" selected":""}>${esc(b)}</option>`).join("");
- $("service").innerHTML=`<option value="">${t("selectService")}</option>`+SERVICES.map(s=>`<option value="${s.id}"${s.id===sv?" selected":""}>${esc(s[lang]||s.en)} — ₹${s.price} (${t("partsExtra")})</option>`).join("");
+ $("service").innerHTML=`<option value="">${t("selectService")}</option>`+visibleServices().map(s=>`<option value="${s.id}"${s.id===sv?" selected":""}>${esc(s[lang]||s.en)} — ₹${s.price} (${t("partsExtra")})</option>`).join("");
  $("state").innerHTML=`<option value="">${t("selectState")}</option>`+STATES.map(s=>`<option${s===st?" selected":""}>${esc(s)}</option>`).join("");
 }
 $("langSel").onchange=e=>{lang=e.target.value;applyLang()};
@@ -343,14 +347,14 @@ document.querySelectorAll("[data-contact]").forEach(a=>a.addEventListener("click
  $("mTitle").textContent=wa?t("waTitle"):t("callTitle");
  const p=$("mPrimary");
  p.textContent=wa?t("waBtn"):t("callBtn");
- p.href=wa?`https://wa.me/${WA}?text=${encodeURIComponent("Namaste Ravi, mujhe mobile repair karwana hai.")}`:"tel:+918146766541";
+ p.href=wa?`https://wa.me/${WA}?text=${encodeURIComponent("Namaste Ravi, mujhe mobile repair karwana hai.")}`:"tel:+"+WA;
  p.target=wa?"_blank":"";p.rel="noopener";
  modal.classList.add("open");
 }));
 $("mClose").onclick=()=>modal.classList.remove("open");
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
 $("mPrimary").onclick=()=>modal.classList.remove("open");
-$("mCopy").onclick=async()=>{try{await navigator.clipboard.writeText("8146766541");$("mCopy").textContent=t("copied")}catch(_){$("mCopy").textContent="81467 66541"}setTimeout(()=>$("mCopy").textContent=t("copyNum"),2000)};
+$("mCopy").onclick=async()=>{try{await navigator.clipboard.writeText(WA.slice(2));$("mCopy").textContent=t("copied")}catch(_){$("mCopy").textContent=WA.slice(2,7)+" "+WA.slice(7)}setTimeout(()=>$("mCopy").textContent=t("copyNum"),2000)};
 /* validation + submit */
 function bad(id,on){$(id).classList.toggle("bad",!!on);return !on}
 function normPhone(v){let d=v.replace(/\D/g,"");if(d.startsWith("0091"))d=d.slice(4);else if(d.length===12&&d.startsWith("91"))d=d.slice(2);else if(d.length===11&&d.startsWith("0"))d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:""}
@@ -359,7 +363,7 @@ $("bookForm").addEventListener("submit",e=>{
  if(submitting)return;
  if(!$("brand").value&&modelIn.value.trim()){const hit=Object.entries(MODELS).find(([,ms])=>ms.some(m=>m.toLowerCase()===modelIn.value.trim().toLowerCase()));if(hit)$("brand").value=hit[0]}
  const name=$("name").value.trim(),phone=normPhone($("phone").value),brand=$("brand").value,model=modelIn.value.trim(),
- colour=$("colourCustom").value.trim()||selColour,svc=SERVICES.find(s=>s.id===$("service").value),
+ colour=$("colourCustom").value.trim()||selColour,svc=visibleServices().find(s=>s.id===$("service").value),
  problem=$("problem").value.trim(),address=$("address").value.trim(),landmark=$("landmark").value.trim(),
  city=$("city").value.trim(),state=$("state").value,pin=$("pin").value.trim();
  let ok=true;
@@ -383,15 +387,17 @@ $("bookForm").addEventListener("submit",e=>{
  <div class="cta" style="justify-content:flex-start"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(lastMsg)}">💬 WhatsApp</a>
  <button type="button" class="btn btn-ghost" id="copyBtn">${t("copyDetails")}</button></div>`;
  $("copyBtn").onclick=async ev=>{try{await navigator.clipboard.writeText(lastMsg);ev.target.textContent=t("detailsCopied")}catch(_){}};
+ if(sb&&insertedRef!==lastRef){insertedRef=lastRef;try{sb.from("bookings").insert({ref:lastRef,customer_name:name,phone:"+91"+phone,brand:brand,model:model,colour:colour||null,service:svc.db||svc.id,problem:problem||null,address:address,city:city,state:state,pin:pin,landmark:landmark||null,maps_link:loc?"https://www.google.com/maps?q="+loc.lat+","+loc.lng:null,preferred_date:selDate,preferred_time:selTime,payment_mode:selPay.indexOf("Online")===0?"online":"cash"}).then(r=>{if(r&&r.error)insertedRef=""}).catch(()=>{insertedRef=""})}catch(_){insertedRef=""}}
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lastMsg)}`,"_blank");
  box.scrollIntoView({behavior:"smooth"});
 });
 /* chat */
 const panel=$("chatPanel"),cmsgs=$("cmsgs");let chatStarted=false;
 function addMsg(txt,me){const d=document.createElement("div");d.className="msg "+(me?"me":"bot");d.textContent=txt;cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight}
+function priceAnswer(){const list=visibleServices().map(x=>(x[lang]||x.en)+" ₹"+x.price).join(" · ");return lang==="hi"?"Service charge (part alag):\n"+list:"Service charge (part extra):\n"+list}
 function renderChat(){
  $("qqs").innerHTML=FAQ.map((f,i)=>`<button type="button" data-q="${i}">${esc(f.q[lang]||f.q.en)}</button>`).join("");
- document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const f=FAQ[+b.dataset.q];addMsg(f.q[lang]||f.q.en,true);addMsg(f.a[lang]||f.a.en,false)});
+ document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const f=FAQ[+b.dataset.q];addMsg(f.q[lang]||f.q.en,true);addMsg(+b.dataset.q===0?priceAnswer():f.a[lang]||f.a.en,false)});
 }
 $("chatBtn").onclick=()=>{
  panel.classList.toggle("open");
@@ -408,6 +414,35 @@ function sendChat(){
 $("chatSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
 applyLang();
+/* live settings from Supabase (fallback: hardcoded prices upar wale) */
+async function loadSettings(){
+ if(!sb)return;
+ try{
+  const {data,error}=await sb.from("settings").select("key,value");
+  if(error||!data)return;
+  data.forEach(row=>{
+   if(row.key==="services"&&Array.isArray(row.value)){
+    row.value.forEach(v=>{const svc=SERVICES.find(x=>(x.db||x.id)===v.id||x.id===v.id);if(svc){if(typeof v.price==="number"&&v.price>=0)svc.price=v.price;svc.on=v.on!==false}});
+   }
+   if(row.key==="business"&&row.value){
+    const b=row.value;
+    if(b.name){document.querySelectorAll(".brand b,footer b,.chead b").forEach(el=>el.textContent=b.name);document.title=b.name+" — Ghar Baithe Service"}
+    if(b.phone){const digits=String(b.phone).replace(/\D/g,"");const num=digits.length===10?"91"+digits:digits;
+     if(/^91[6-9]\d{9}$/.test(num)){WA=num;const disp="+91 "+num.slice(2,7)+" "+num.slice(7);
+      document.querySelectorAll(".phonebig").forEach(el=>el.textContent=disp);
+      document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href="tel:+"+num);
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href="https://wa.me/"+num);
+      document.querySelectorAll(".num").forEach(el=>el.textContent=disp);
+      document.querySelectorAll('footer a[href^="tel:"]').forEach(a=>a.textContent=disp);
+     }}
+   }
+  });
+  const sel=$("service").value;
+  if(sel&&!visibleServices().some(x=>x.id===sel))$("service").value="";
+  renderServices();fillSelects();renderChat();
+ }catch(_){/* offline/CDN fail: hardcoded prices chalenge */}
+}
+loadSettings();
 </script>
 </body>
 </html>

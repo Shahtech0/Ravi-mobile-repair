@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ravi Mobile Repair — Admin</title>
+<style>
+:root{--bg:#0a1128;--card:#131f45;--card2:#1a2a5c;--border:#2a3a75;--text:#f2f5ff;--muted:#a9b6e0;--orange:#ff7a1a;--green:#25d366;--red:#ff5252;--yellow:#ffc107}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+header{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{font-size:30px}
+header b{font-size:19px}
+header span{display:block;color:var(--muted);font-size:13px}
+.sp{flex:1}
+h2{font-size:19px;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:16px;min-height:50px}
+textarea{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:50px;text-decoration:none}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-wa{background:var(--green);color:#06280f}
+.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55}
+.full{width:100%}
+.err{color:var(--red);margin-top:10px;min-height:20px}
+.ok{color:var(--green);margin-top:10px;min-height:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px}
+.stat b{font-size:23px;display:block}
+.stat span{color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filters select{flex:1;min-width:140px}
+.order{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;margin:12px 0}
+.order .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.order .ref{font-weight:800;color:var(--orange)}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--border)}
+.badge.new{color:var(--yellow)}.badge.completed{color:var(--green)}.badge.cancelled{color:var(--red)}
+.badge.received{color:var(--green)}.badge.pending{color:var(--yellow)}
+.order p{margin:5px 0;color:var(--muted);overflow-wrap:anywhere}
+.order p b{color:var(--text)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>*{flex:1;min-width:130px}
+.row .btn{flex:1}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-size:13px}
+td:last-child,th:last-child{text-align:right}
+.svcrow{display:flex;gap:8px;align-items:center;margin:10px 0}
+.svcrow .nm{flex:1;font-weight:600}
+.svcrow input[type=number]{width:110px;flex:none}
+.switch{position:relative;width:58px;height:34px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;background:var(--card2);border:1px solid var(--border);border-radius:99px;transition:.2s}
+.switch i:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch input:checked+i{background:var(--green)}
+.switch input:checked+i:after{left:28px;background:#fff}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+a{color:#7db4ff}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo" aria-hidden="true">🔧</div>
+<div><b>Ravi Mobile Repair</b><span>Admin Panel — sirf Ravi ke liye</span></div>
+<div class="sp"></div>
+<button class="btn btn-ghost hidden" id="logoutBtn">Logout</button>
+</header>
+
+<!-- LOGIN -->
+<section id="loginBox" class="card">
+<h2 style="margin-top:0">🔐 Admin Login</h2>
+<p class="muted">Apni email aur password se login karo. Ye page customers ko nahi dikhta.</p>
+<form id="loginForm">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="username" required placeholder="tumhari@email.com">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+<div class="err" id="loginErr"></div>
+<button class="btn btn-orange full" type="submit" id="loginBtn">Login karo</button>
+</form>
+</section>
+
+<!-- ADMIN -->
+<main id="adminBox" class="hidden">
+<div class="row" style="margin-top:4px">
+<button class="btn btn-ghost" id="refreshBtn">🔄 Refresh</button>
+</div>
+<div class="ok" id="topMsg"></div>
+
+<h2>📊 Dashboard</h2>
+<div class="stats">
+<div class="stat"><b id="stToday">0</b><span>Aaj ki bookings</span></div>
+<div class="stat"><b id="stPending">0</b><span>Pending orders</span></div>
+<div class="stat"><b id="stCompleted">0</b><span>Completed</span></div>
+<div class="stat"><b id="stEarn">₹0</b><span>Total kamai (received)</span></div>
+<div class="stat"><b id="stOnline">₹0</b><span>Online received</span></div>
+<div class="stat"><b id="stCash">₹0</b><span>Cash received</span></div>
+<div class="stat"><b id="stPayPend">0</b><span>Payment pending</span></div>
+</div>
+
+<h2>📈 Sales — pichhle 7 din</h2>
+<div class="card" style="padding:6px 14px"><table><thead><tr><th>Din</th><th>Orders</th><th>Kamai (received)</th></tr></thead><tbody id="salesDay"></tbody></table></div>
+
+<h2>🛠️ Service wise sales</h2>
+<div class="card" style="padding:6px 14px"><table><thead><tr><th>Service</th><th>Orders</th><th>Kamai (received)</th></tr></thead><tbody id="salesSvc"></tbody></table></div>
+
+<h2>🧾 Orders</h2>
+<div class="filters">
+<select id="fStatus" aria-label="Status filter">
+<option value="">Sab status</option>
+<option value="new">New</option><option value="accepted">Accepted</option>
+<option value="on_the_way">On the way</option><option value="repairing">Repairing</option>
+<option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+</select>
+<select id="fPay" aria-label="Payment filter">
+<option value="">Sab payment</option>
+<option value="online">Online (UPI)</option><option value="cash">Cash</option>
+<option value="pending">Payment pending</option><option value="received">Payment received</option>
+</select>
+</div>
+<div id="orders"><p class="muted">Load ho raha hai…</p></div>
+
+<h2>⚙️ Website Control</h2>
+<div class="card">
+<p class="muted" style="margin-top:0">Yahan price badloge to customer website par apne aap badal jayega. Service band (OFF) karne se wo website par dikhegi nahi.</p>
+<div id="svcEdit"></div>
+<label for="bizName">Business name</label><input id="bizName">
+<label for="bizPhone">Phone / WhatsApp number</label><input id="bizPhone" inputmode="tel" placeholder="+918146766541">
+<label for="bizUpi">UPI ID</label><input id="bizUpi" placeholder="tumhara@upi">
+<label for="bizArea">Service area</label><input id="bizArea" placeholder="e.g. Ludhiana aur aas-paas">
+<label for="bizHours">Working hours</label><input id="bizHours" placeholder="e.g. Subah 9 – Raat 9">
+<div class="ok" id="setMsg"></div>
+<button class="btn btn-orange full" id="saveSettingsBtn" style="margin-top:8px">💾 Website settings save karo</button>
+</div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+const SB_URL="https://zjonyohkmrrwvvrxhaca.supabase.co",SB_KEY="sb_publishable_XTp8TbLfKMbqy5aJ_m42Hw_tAwLM70J";
+let sb=null;try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(_){sb=null}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const SVC_NAMES={screen:"Screen / Display",battery:"Battery",charging:"Charging Pin / Port",speaker_mic:"Speaker / Mic",software:"Software",camera:"Camera",water_damage:"Water Damage",glass_cover:"Tempered Glass + Cover"};
+const STATUS_LABEL={new:"New",accepted:"Accepted",on_the_way:"On the way",repairing:"Repairing",completed:"Completed",cancelled:"Cancelled"};
+let orders=[],settings={services:[],business:{}};
+
+function showAdmin(on){
+ $("loginBox").classList.toggle("hidden",on);
+ $("adminBox").classList.toggle("hidden",!on);
+ $("logoutBtn").classList.toggle("hidden",!on);
+}
+async function init(){
+ if(!sb){$("loginErr").textContent="Internet / library load nahi hui. Page refresh karo.";return}
+ const {data}=await sb.auth.getSession();
+ if(data&&data.session){showAdmin(true);loadAll()}
+ else showAdmin(false);
+ sb.auth.onAuthStateChange((_e,session)=>{showAdmin(!!session);if(session)loadAll()});
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!sb)return;
+ $("loginBtn").disabled=true;$("loginErr").textContent="";
+ const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ $("loginBtn").disabled=false;
+ if(error)$("loginErr").textContent="Login nahi hua: email ya password galat hai.";
+});
+$("logoutBtn").onclick=async()=>{if(sb)await sb.auth.signOut();orders=[];showAdmin(false)};
+$("refreshBtn").onclick=()=>loadAll();
+
+async function loadAll(){
+ if(!sb)return;
+ $("topMsg").textContent="Load ho raha hai…";
+ const [b,s]=await Promise.all([
+  sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500),
+  sb.from("settings").select("key,value")
+ ]);
+ if(b.error){$("topMsg").textContent="Orders load nahi hue: "+b.error.message;return}
+ orders=b.data||[];
+ if(s.data)s.data.forEach(r=>{settings[r.key]=r.value});
+ $("topMsg").textContent="";
+ renderDashboard();renderSales();renderOrders();renderSettings();
+}
+function isoLocal(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function received(o){return o.payment_status==="received"?Number(o.final_amount||0):0}
+function renderDashboard(){
+ const today=isoLocal(new Date());
+ $("stToday").textContent=orders.filter(o=>isoLocal(new Date(o.created_at))===today).length;
+ $("stPending").textContent=orders.filter(o=>["new","accepted","on_the_way","repairing"].includes(o.status)).length;
+ $("stCompleted").textContent=orders.filter(o=>o.status==="completed").length;
+ $("stEarn").textContent=inr(orders.reduce((a,o)=>a+received(o),0));
+ $("stOnline").textContent=inr(orders.filter(o=>o.payment_mode==="online").reduce((a,o)=>a+received(o),0));
+ $("stCash").textContent=inr(orders.filter(o=>o.payment_mode==="cash").reduce((a,o)=>a+received(o),0));
+ $("stPayPend").textContent=orders.filter(o=>o.payment_status==="pending"&&o.status!=="cancelled").length;
+}
+function renderSales(){
+ let rows="";
+ for(let i=6;i>=0;i--){
+  const d=new Date();d.setDate(d.getDate()-i);const key=isoLocal(d);
+  const day=orders.filter(o=>isoLocal(new Date(o.created_at))===key);
+  rows+=`<tr><td>${d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}</td><td>${day.length}</td><td>${inr(day.reduce((a,o)=>a+received(o),0))}</td></tr>`;
+ }
+ $("salesDay").innerHTML=rows;
+ const by={};
+ orders.forEach(o=>{const k=o.service||"—";by[k]=by[k]||{n:0,amt:0};by[k].n++;by[k].amt+=received(o)});
+ const keys=Object.keys(by).sort((a,b)=>by[b].amt-by[a].amt);
+ $("salesSvc").innerHTML=keys.length?keys.map(k=>`<tr><td>${esc(SVC_NAMES[k]||k)}</td><td>${by[k].n}</td><td>${inr(by[k].amt)}</td></tr>`).join(""):'<tr><td colspan="3" class="muted">Abhi koi order nahi</td></tr>';
+}
+function filtered(){
+ const fs=$("fStatus").value,fp=$("fPay").value;
+ return orders.filter(o=>(!fs||o.status===fs)&&(!fp||o.payment_mode===fp||o.payment_status===fp));
+}
+$("fStatus").onchange=renderOrders;
+$("fPay").onchange=renderOrders;
+function renderOrders(){
+ const list=filtered();
+ if(!list.length){$("orders").innerHTML='<p class="muted">Koi order nahi mila.</p>';return}
+ $("orders").innerHTML=list.map(o=>{
+  const when=new Date(o.created_at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+  const pref=o.preferred_date?new Date(o.preferred_date+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}):"—";
+  const phoneDigits=String(o.phone||"").replace(/\D/g,"");
+  return `<article class="order" data-id="${o.id}">
+  <div class="top"><span class="ref">${esc(o.ref)}</span>
+  <span class="badge ${esc(o.status)}">${esc(STATUS_LABEL[o.status]||o.status)}</span>
+  <span class="badge ${esc(o.payment_status)}">${o.payment_mode==="online"?"📱 Online":"💵 Cash"} · ${o.payment_status==="received"?"Received ✓":"Pending"}</span>
+  <span class="muted" style="font-size:13px">${when}</span></div>
+  <p><b>${esc(o.customer_name)}</b> · <a href="tel:+${esc(phoneDigits)}" dir="ltr">${esc(o.phone)}</a></p>
+  <p><b>${esc(o.brand||"")} ${esc(o.model||"")}</b>${o.colour?" ("+esc(o.colour)+")":""} — ${esc(SVC_NAMES[o.service]||o.service)}</p>
+  ${o.problem?`<p>Problem: ${esc(o.problem)}</p>`:""}
+  <p>📍 ${esc(o.address||"")}${o.landmark?", Landmark: "+esc(o.landmark):""}, ${esc(o.city||"")}, ${esc(o.state||"")} - ${esc(o.pin||"")}${o.maps_link?` · <a href="${esc(o.maps_link)}" target="_blank" rel="noopener">Maps</a>`:""}</p>
+  <p>🗓️ ${pref}${o.preferred_time?", "+esc(o.preferred_time):""}</p>
+  <div class="row">
+   <select class="stSel" aria-label="Status">${Object.keys(STATUS_LABEL).map(k=>`<option value="${k}"${k===o.status?" selected":""}>${STATUS_LABEL[k]}</option>`).join("")}</select>
+   <button type="button" class="btn ${o.payment_status==="received"?"btn-ghost":"btn-wa"} payBtn">${o.payment_status==="received"?"Payment pending karo":"💰 Payment received"}</button>
+  </div>
+  <div class="row">
+   <input class="amtIn" type="number" min="0" inputmode="numeric" placeholder="Final amount ₹" value="${o.final_amount==null?"":esc(o.final_amount)}">
+   <input class="noteIn" placeholder="Note (optional)" value="${esc(o.note||"")}">
+   <button type="button" class="btn btn-orange saveBtn">Save</button>
+  </div>
+  <div class="ok msg"></div>
+  </article>`;
+ }).join("");
+ document.querySelectorAll(".order").forEach(card=>{
+  const id=card.dataset.id,msg=card.querySelector(".msg");
+  card.querySelector(".stSel").onchange=async e=>{await updateOrder(id,{status:e.target.value},msg)};
+  card.querySelector(".payBtn").onclick=async()=>{
+   const o=orders.find(x=>x.id===id);
+   await updateOrder(id,{payment_status:o.payment_status==="received"?"pending":"received"},msg);
+  };
+  card.querySelector(".saveBtn").onclick=async()=>{
+   const amt=card.querySelector(".amtIn").value;
+   await updateOrder(id,{final_amount:amt===""?null:Number(amt),note:card.querySelector(".noteIn").value.trim()||null},msg);
+  };
+ });
+}
+async function updateOrder(id,patch,msg){
+ if(msg)msg.textContent="Save ho raha hai…";
+ const {error}=await sb.from("bookings").update(patch).eq("id",id);
+ if(error){if(msg)msg.textContent="Save nahi hua: "+error.message;return}
+ const o=orders.find(x=>x.id===id);if(o)Object.assign(o,patch);
+ renderDashboard();renderSales();renderOrders();
+}
+function renderSettings(){
+ const svcs=Array.isArray(settings.services)?settings.services:[];
+ $("svcEdit").innerHTML=svcs.map((s,i)=>`<div class="svcrow">
+  <span class="nm">${esc(SVC_NAMES[s.id]||s.id)}</span>
+  <input type="number" min="0" inputmode="numeric" id="svcPrice${i}" value="${esc(s.price)}" aria-label="${esc(SVC_NAMES[s.id]||s.id)} price">
+  <label class="switch" aria-label="On off"><input type="checkbox" id="svcOn${i}"${s.on!==false?" checked":""}><i></i></label>
+ </div>`).join("")||'<p class="muted">Services settings load nahi hui.</p>';
+ const b=settings.business||{};
+ $("bizName").value=b.name||"";$("bizPhone").value=b.phone||"";
+ $("bizUpi").value=b.upi_id||"";$("bizArea").value=b.area||"";$("bizHours").value=b.hours||"";
+}
+$("saveSettingsBtn").onclick=async()=>{
+ const svcs=(Array.isArray(settings.services)?settings.services:[]).map((s,i)=>({
+  id:s.id,price:Number($("svcPrice"+i).value||0),on:$("svcOn"+i).checked
+ }));
+ const business={name:$("bizName").value.trim(),phone:$("bizPhone").value.trim(),upi_id:$("bizUpi").value.trim(),area:$("bizArea").value.trim(),hours:$("bizHours").value.trim()};
+ $("saveSettingsBtn").disabled=true;$("setMsg").textContent="Save ho raha hai…";
+ const r1=await sb.from("settings").upsert({key:"services",value:svcs,updated_at:new Date().toISOString()});
+ const r2=r1.error?r1:await sb.from("settings").upsert({key:"business",value:business,updated_at:new Date().toISOString()});
+ $("saveSettingsBtn").disabled=false;
+ if(r2.error){$("setMsg").textContent="Save nahi hua: "+r2.error.message;return}
+ settings.services=svcs;settings.business=business;
+ $("setMsg").textContent="✓ Save ho gaya — customer website par naya price dikhega.";
+};
+init();
+</script>
+</body>
+</html>
