@@ -60,6 +60,9 @@ td:last-child,th:last-child{text-align:right}
 .switch input:checked+i{background:var(--green)}
 .switch input:checked+i:after{left:28px;background:#fff}
 .muted{color:var(--muted)}
+.warow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.warow .btn{flex:1;min-width:150px}
+.warow select{flex:1;min-width:170px}
 .hidden{display:none!important}
 a{color:#7db4ff}
 @media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
@@ -222,6 +225,32 @@ function filtered(){
 }
 $("fStatus").onchange=renderOrders;
 $("fPay").onchange=renderOrders;
+
+const TRACK_URL="https://shahtech0.github.io/Ravi-mobile-repair/";
+function waNum(o){let d=String(o.phone||"").replace(/\D/g,"");if(d.length===10)d="91"+d;return d}
+function amtTxt(o){return o.final_amount!=null&&Number(o.final_amount)>0?"₹"+Number(o.final_amount).toLocaleString("en-IN"):""}
+function payLine(o){
+ const a=amtTxt(o);
+ if(o.payment_status==="received")return "💰 Payment mil gaya"+(a?" ("+a+")":"")+" — dhanyavaad! 🙏";
+ return "💵 Payment"+(a?" "+a:"")+" pending hai"+(o.payment_mode==="online"?" (Online UPI)":" (Cash)")+" — repair ke baad de dena.";
+}
+function waMsg(o,kind){
+ const name=(o.customer_name||"").split(" ")[0]||"";
+ const svc=SVC_NAMES[o.service]||o.service||"repair";
+ const track="\n\n📦 Apna order yahan track karo: "+TRACK_URL+"\nBooking reference: "+o.ref;
+ const head="Namaste "+name+" ji, Ravi Mobile Repair se Ravi bol raha hoon.\n";
+ switch(kind){
+  case "accepted":return head+"✅ Aapki booking ("+o.ref+") accept ho gayi hai — "+svc+".\nMain jald WhatsApp par time confirm kar dunga."+track;
+  case "on_the_way":return head+"🛵 Main aapke ghar ke liye nikal gaya hoon ("+o.ref+" — "+svc+"). Jald pahunchta hoon, phone paas rakhna."+track;
+  case "repairing":return head+"🔧 Aapke phone ki repair shuru ho gayi hai ("+o.ref+" — "+svc+"). Ho jate hi bata dunga."+track;
+  case "completed":return head+"✅ Repair complete ho gaya ("+o.ref+" — "+svc+").\n"+payLine(o)+"\n🛡️ 7 din ki service guarantee hai — wahi dikkat dobara aaye to bina service charge ke dekh dunga."+track;
+  case "cancelled":return head+"❌ Maafi chahta hoon, aapki booking ("+o.ref+" — "+svc+") cancel karni pad rahi hai.\nDobara booking karni ho to yahi link hai: "+TRACK_URL+"\nYa call kar lo: 81467 66541";
+  case "pay_received":return head+"💰 Aapka payment mil gaya"+(amtTxt(o)?" ("+amtTxt(o)+")":"")+" — booking "+o.ref+". Dhanyavaad! 🙏"+track;
+  case "pay_pending":return head+"💵 Booking "+o.ref+" ka payment"+(amtTxt(o)?" "+amtTxt(o):"")+" abhi pending hai"+(o.payment_mode==="online"?" (Online UPI)":" (Cash)")+".\nJab suvidha ho, de dena. Dhanyavaad!"+track;
+  default:return head+"Aapki booking "+o.ref+" ("+svc+") ka status: "+(STATUS_LABEL[o.status]||o.status)+".\n"+payLine(o)+track;
+ }
+}
+function waLink(o,kind){return "https://wa.me/"+waNum(o)+"?text="+encodeURIComponent(waMsg(o,kind))}
 function renderOrders(){
  const list=filtered();
  if(!list.length){$("orders").innerHTML='<p class="muted">Koi order nahi mila.</p>';return}
@@ -248,11 +277,27 @@ function renderOrders(){
    <input class="noteIn" placeholder="Note (optional)" value="${esc(o.note||"")}">
    <button type="button" class="btn btn-orange saveBtn">Save</button>
   </div>
+  <div class="warow">
+   <a class="btn btn-wa waStatus" target="_blank" rel="noopener" href="${waLink(o,o.status)}">💬 Customer ko WhatsApp karo</a>
+   <select class="waKind" aria-label="WhatsApp message type">
+    <option value="">Message chuno…</option>
+    <option value="accepted">✅ Order accept</option>
+    <option value="on_the_way">🛵 Ravi aa raha hai</option>
+    <option value="repairing">🔧 Repair shuru</option>
+    <option value="completed">✅ Repair complete</option>
+    <option value="cancelled">❌ Order cancel</option>
+    <option value="pay_received">💰 Payment mil gaya</option>
+    <option value="pay_pending">💵 Payment pending</option>
+   </select>
+  </div>
   <div class="ok msg"></div>
   </article>`;
  }).join("");
  document.querySelectorAll(".order").forEach(card=>{
   const id=card.dataset.id,msg=card.querySelector(".msg");
+  const waA=card.querySelector(".waStatus"),waSel=card.querySelector(".waKind");
+  const refreshWa=()=>{const o=orders.find(x=>x.id===id);if(o&&waA)waA.href=waLink(o,waSel.value||o.status)};
+  waSel.onchange=()=>{refreshWa();if(waSel.value)window.open(waA.href,"_blank")};
   card.querySelector(".stSel").onchange=async e=>{await updateOrder(id,{status:e.target.value},msg)};
   card.querySelector(".payBtn").onclick=async()=>{
    const o=orders.find(x=>x.id===id);
@@ -270,6 +315,7 @@ async function updateOrder(id,patch,msg){
  if(error){if(msg)msg.textContent="Save nahi hua: "+error.message;return}
  const o=orders.find(x=>x.id===id);if(o)Object.assign(o,patch);
  renderDashboard();renderSales();renderOrders();
+ if(o&&(patch.status||patch.payment_status))$("topMsg").textContent="✓ "+o.ref+" update ho gaya. Customer ko batane ke liye order par 💬 WhatsApp button dabao — message ready milega, bas Send dabana hai.";
 }
 function renderSettings(){
  const svcs=Array.isArray(settings.services)?settings.services:[];
