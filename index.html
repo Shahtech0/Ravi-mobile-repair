@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<!-- build: 2026-12-22 lang-buttons-v3 -->
 <title>Ravi Mobile Repair — Ghar Baithe Service</title>
 <meta name="description" content="Door-to-door mobile repair at your home. Screen, battery, charging, software. Payment after repair — Cash or Online. Call 81467 66541.">
 <style>
@@ -141,6 +145,27 @@ footer{border-top:1px solid var(--border);padding:26px 0 10px;color:var(--muted)
 #revMsg.ok{color:#15803d}
 #revMsg.bad{color:var(--err)}
 @media(max-width:520px){.hbar{gap:6px}.logo{width:38px;height:38px;font-size:20px;border-radius:10px}.brand b{font-size:16px}.brand span{font-size:12px}.lang{padding:8px 2px;font-size:14px;max-width:104px}.iconbtn{width:42px;height:42px;font-size:20px}.chip{padding:9px 12px;font-size:15px}.bottombar{gap:8px;padding-left:8px;padding-right:8px}.bottombar .btn{font-size:14px}}
+
+/* --- polish pass: margins, borders, portrait --- */
+.wrap{max-width:880px;padding:0 18px}
+section{padding:30px 0}
+form,.trackbox,.revbox{border-radius:20px;padding:22px 18px}
+.svc,.step,.rev{border-radius:18px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+input,select,textarea{max-width:100%;min-width:0}
+input[type="date"]{display:block;width:100%;max-width:100%;-webkit-appearance:none;appearance:none;min-height:50px}
+#timeChips .chip{flex:1 1 calc(50% - 4px);text-align:center;padding:11px 6px}
+#dateChips .chip{flex:1 1 calc(33.333% - 6px);text-align:center;padding:11px 4px}
+.langtoggle{display:flex;flex:none;background:#fff;border:1.5px solid #e8d9c8;border-radius:999px;padding:3px;gap:2px}
+.langtoggle button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:800;color:var(--muted);padding:7px 11px;border-radius:999px;cursor:pointer;min-height:38px}
+.langtoggle button.on{background:var(--orange);color:#fff;box-shadow:0 4px 12px rgba(249,115,22,.35)}
+#chatBtn{width:54px;height:54px;font-size:25px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom))}
+main section:last-of-type,section{scroll-margin-top:96px}
+.hero{padding:34px 0 28px}
+footer{margin-top:8px}
+@media(max-width:520px){.wrap{padding:0 16px}form,.trackbox,.revbox{padding:18px 14px;border-radius:18px}.grid{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:14px}.langtoggle button{padding:7px 8px;font-size:13px}h2{padding-right:64px}section{padding:24px 0}}
+@media(min-width:721px){#timeChips .chip{flex:1 1 calc(33.333% - 6px)}}
+@media(max-width:420px){.brand span{display:none}.brand b{font-size:15px}.logo{width:34px;height:34px;font-size:18px}.iconbtn{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -150,7 +175,7 @@ footer{border-top:1px solid var(--border);padding:26px 0 10px;color:var(--muted)
 <div class="logo" aria-hidden="true">🔧</div>
 <div class="brand"><b>Ravi Mobile Repair</b><span data-i="tagline">Ghar Baithe Service</span></div>
 <div class="hsp"></div>
-<select class="lang" id="langSel" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+<div class="langtoggle" role="group" aria-label="Language"><button type="button" id="langEn" class="on" aria-pressed="true">English</button><button type="button" id="langHi" aria-pressed="false">हिन्दी</button></div>
 <a class="iconbtn" href="tel:+918146766541" data-contact="call" aria-label="Call Ravi">📞</a>
 </div></header>
 
@@ -353,14 +378,18 @@ const $=id=>document.getElementById(id);
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function applyBanner(){const strip=$("offerStrip");if(!strip)return;const txt=customBanner===null?t("offerDefault"):customBanner;strip.textContent=txt;strip.style.display=txt?"":"none"}
+function setLang(l){lang=l==="hi"?"hi":"en";try{localStorage.setItem("rmrLang",lang)}catch(_){}applyLang()}
 function applyLang(){
  document.documentElement.lang=lang;
- const ls=$("langSel");if(ls&&ls.value!==lang)ls.value=lang;
- applyBanner();
+ const be=$("langEn"),bh=$("langHi");
+ if(be){be.classList.toggle("on",lang==="en");be.setAttribute("aria-pressed",lang==="en")}
+ if(bh){bh.classList.toggle("on",lang==="hi");bh.setAttribute("aria-pressed",lang==="hi")}
+ /* text swap pehle, har renderer alag guard mein — ek fail ho to bhi language badlegi */
  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
  const hh=document.querySelector(".hero h1");if(hh)hh.innerHTML=lang==="hi"?"घर बैठे <span class=\"hl\">Mobile Repair</span>":"Mobile Repair at Your <span class=\"hl\">Home</span>";
  document.querySelectorAll("[data-i-ph]").forEach(el=>{el.placeholder=t(el.dataset.iPh)});
- renderServices();fillSelects();renderDates();renderChat();fillRevServices();renderReviews();if(lastTrack)renderTrack(lastTrack);
+ [applyBanner,renderServices,fillSelects,renderDates,renderChat,fillRevServices,renderReviews].forEach(fn=>{try{fn()}catch(_){}});
+ if(lastTrack){try{renderTrack(lastTrack)}catch(_){}}
 }
 function visibleServices(){const v=SERVICES.filter(x=>x.on!==false);return v.length?v:SERVICES}
 function renderServices(){
@@ -373,7 +402,8 @@ function fillSelects(){
  $("service").innerHTML=`<option value="">${t("selectService")}</option>`+visibleServices().map(s=>`<option value="${s.id}"${s.id===sv?" selected":""}>${esc(s[lang]||s.en)} — ₹${s.price} (${t("partsExtra")})</option>`).join("");
  $("state").innerHTML=`<option value="">${t("selectState")}</option>`+STATES.map(s=>`<option${s===st?" selected":""}>${esc(s)}</option>`).join("");
 }
-$("langSel").addEventListener("change",e=>{lang=e.target.value==="hi"?"hi":"en";applyLang()});
+$("langEn").addEventListener("click",()=>setLang("en"));
+$("langHi").addEventListener("click",()=>setLang("hi"));
 $("service").onchange=renderServices;
 /* colour swatches */
 $("swatches").innerHTML=COLOURS.map(c=>`<button type="button" class="sw" title="${c[0]}" aria-label="${c[0]}" data-col="${c[0]}" style="background:${c[1]}"></button>`).join("");
@@ -546,6 +576,7 @@ $("trackBtn").onclick=async()=>{
 $("trackRef").addEventListener("keydown",e=>{if(e.key==="Enter")$("trackBtn").click()});
 $("trackPhone").addEventListener("keydown",e=>{if(e.key==="Enter")$("trackBtn").click()});
 
+try{const savedLang=localStorage.getItem("rmrLang");if(savedLang==="hi"||savedLang==="en")lang=savedLang}catch(_){}
 applyLang();
 /* live settings from Supabase (fallback: hardcoded prices upar wale) */
 async function loadSettings(){
