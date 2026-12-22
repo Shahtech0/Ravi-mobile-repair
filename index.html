@@ -257,7 +257,7 @@ const FAQ=[
 {q:{en:"How much time?",hi:"Kitna time lagega?"},a:{en:"Most repairs (screen, battery, charging) take 30–60 minutes at your home, if the part is available.",hi:"Zyadatar repair (screen, battery, charging) ghar par 30–60 minute mein ho jata hai, agar part available ho."}},
 {q:{en:"How to pay?",hi:"Payment kaise?"},a:{en:"Payment after repair — Cash or Online (UPI), whichever you like.",hi:"Payment repair ke baad — Cash ya Online (UPI), jo aapko sahi lage."}},
 {q:{en:"Any guarantee?",hi:"Guarantee hai?"},a:{en:"Yes, 7-day service guarantee. If the same problem comes back in 7 days, I will check it without service charge.",hi:"Haan, 7 din ki service guarantee hai. Wahi dikkat 7 din ke andar dobara aaye to bina service charge ke dekh dunga."}}];
-let lang="en",selColour="",selPay="",selDate="",selTime="",loc=null,lastRef="",lastMsg="";
+let lang="en",selColour="",selPay="",selDate="",selTime="",loc=null,lastRef="",lastMsg="",lastKey="",submitting=false;
 const $=id=>document.getElementById(id);
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -301,6 +301,7 @@ $("brand").onchange=()=>{const b=$("brand").value;if(b&&modelIn.value&&MODELS[b]
 /* date chips + slots */
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function renderDates(){
+ $("dateCustom").min=iso(new Date());
  const labels=[t("today"),t("tomorrow"),t("dayAfter")];
  $("dateChips").innerHTML=labels.map((l,i)=>{const d=new Date();d.setDate(d.getDate()+i);const v=iso(d);
   return `<button type="button" class="chip${selDate===v?" sel":""}" data-d="${v}">${l} · ${d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</button>`}).join("");
@@ -312,11 +313,11 @@ $("dateCustom").onchange=e=>{if(e.target.value){selDate=e.target.value;renderDat
 const SLOTS=[["9:00 AM – 11:00 AM",9],["11:00 AM – 1:00 PM",11],["1:00 PM – 3:00 PM",13],["3:00 PM – 5:00 PM",15],["5:00 PM – 7:00 PM",17],["7:00 PM – 9:00 PM",19]];
 function renderTimes(){
  const now=new Date(),isToday=selDate===iso(now);
+ if(selTime&&isToday){const s=SLOTS.find(x=>x[0]===selTime);if(s&&now.getHours()>=s[1]+2)selTime=""}
  $("timeChips").innerHTML=SLOTS.map(([l,h])=>{
   const past=isToday&&now.getHours()>=h+2;
   return `<button type="button" class="chip${selTime===l?" sel":""}" data-t="${l}"${past?" disabled":""}>${l}</button>`}).join("");
  document.querySelectorAll("#timeChips .chip").forEach(c=>c.onclick=()=>{selTime=c.dataset.t;renderTimes()});
- if(selTime&&isToday){const s=SLOTS.find(x=>x[0]===selTime);if(s&&now.getHours()>=s[1]+2)selTime=""}
 }
 /* payment */
 document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{selPay=b.dataset.pay;document.querySelectorAll("[data-pay]").forEach(x=>x.classList.toggle("sel",x===b))});
@@ -355,6 +356,8 @@ function bad(id,on){$(id).classList.toggle("bad",!!on);return !on}
 function normPhone(v){let d=v.replace(/\D/g,"");if(d.startsWith("0091"))d=d.slice(4);else if(d.length===12&&d.startsWith("91"))d=d.slice(2);else if(d.length===11&&d.startsWith("0"))d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:""}
 $("bookForm").addEventListener("submit",e=>{
  e.preventDefault();
+ if(submitting)return;
+ if(!$("brand").value&&modelIn.value.trim()){const hit=Object.entries(MODELS).find(([,ms])=>ms.some(m=>m.toLowerCase()===modelIn.value.trim().toLowerCase()));if(hit)$("brand").value=hit[0]}
  const name=$("name").value.trim(),phone=normPhone($("phone").value),brand=$("brand").value,model=modelIn.value.trim(),
  colour=$("colourCustom").value.trim()||selColour,svc=SERVICES.find(s=>s.id===$("service").value),
  problem=$("problem").value.trim(),address=$("address").value.trim(),landmark=$("landmark").value.trim(),
@@ -365,7 +368,9 @@ $("bookForm").addEventListener("submit",e=>{
  ok=bad("f-city",!city)&&ok;ok=bad("f-state",!state)&&ok;ok=bad("f-pin",!/^[1-9]\d{5}$/.test(pin))&&ok;
  ok=bad("f-date",!selDate||selDate<iso(new Date()))&&ok;ok=bad("f-time",!selTime)&&ok;ok=bad("f-pay",!selPay)&&ok;
  if(!ok){const f=document.querySelector(".field.bad input,.field.bad select,.field.bad textarea");if(f)f.focus();return}
- if(!lastRef)lastRef="RMR-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ submitting=true;$("submitBtn").disabled=true;setTimeout(()=>{submitting=false;$("submitBtn").disabled=false},2500);
+ const key=[name,phone,brand,model,colour,svc.id,address,city,pin,selDate,selTime,selPay].join("|");
+ if(key!==lastKey){lastKey=key;lastRef="RMR-"+Math.random().toString(36).slice(2,8).toUpperCase()}
  const dateStr=new Date(selDate+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
  const lines=[`🔧 New Repair Booking (${lastRef})`,"",`Naam: ${name}`,`Mobile: +91 ${phone}`,
  `Phone: ${brand} ${model}${colour?" ("+colour+")":""}`,`Service: ${svc.en} — ₹${svc.price} (part extra)`,
