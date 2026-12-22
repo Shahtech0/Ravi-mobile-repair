@@ -232,28 +232,30 @@ function filtered(){
 $("fStatus").onchange=renderOrders;
 $("fPay").onchange=renderOrders;
 
+const SVC_NAMES_HI={screen:"स्क्रीन / डिस्प्ले बदलना",battery:"बैटरी बदलना",charging:"चार्जिंग पिन / पोर्ट",speaker_mic:"स्पीकर / माइक",software:"सॉफ़्टवेयर अपडेट / रीसेट",camera:"कैमरा मरम्मत",water_damage:"पानी से खराब फ़ोन की जाँच",glass_cover:"टेम्पर्ड ग्लास + कवर"};
+const STATUS_LABEL_HI={new:"बुकिंग मिल गई है",accepted:"ऑर्डर स्वीकार कर लिया गया है",on_the_way:"रवि रास्ते में हैं",repairing:"मरम्मत चल रही है",completed:"मरम्मत पूरी हो गई है",cancelled:"ऑर्डर रद्द कर दिया गया है"};
 const TRACK_URL="https://shahtech0.github.io/Ravi-mobile-repair/";
 function waNum(o){let d=String(o.phone||"").replace(/\D/g,"");if(d.length===10)d="91"+d;return d}
 function amtTxt(o){return o.final_amount!=null&&Number(o.final_amount)>0?"₹"+Number(o.final_amount).toLocaleString("en-IN"):""}
 function payLine(o){
  const a=amtTxt(o);
- if(o.payment_status==="received")return "💰 Payment mil gaya"+(a?" ("+a+")":"")+" — dhanyavaad! 🙏";
- return "💵 Payment"+(a?" "+a:"")+" pending hai"+(o.payment_mode==="online"?" (Online UPI)":" (Cash)")+" — repair ke baad de dena.";
+ if(o.payment_status==="received")return "💰 भुगतान मिल गया है"+(a?" ("+a+")":"")+" — धन्यवाद! 🙏";
+ return "💵 भुगतान"+(a?" "+a:"")+" बाकी है"+(o.payment_mode==="online"?" (ऑनलाइन UPI)":" (नकद)")+" — कृपया मरम्मत के बाद भुगतान करें।";
 }
 function waMsg(o,kind){
  const name=(o.customer_name||"").split(" ")[0]||"";
- const svc=SVC_NAMES[o.service]||o.service||"repair";
- const track="\n\n📦 Apna order yahan track karo: "+TRACK_URL+"\nBooking reference: "+o.ref;
- const head="Namaste "+name+" ji, Ravi Mobile Repair se Ravi bol raha hoon.\n";
+ const svc=SVC_NAMES_HI[o.service]||SVC_NAMES[o.service]||o.service||"मरम्मत";
+ const track="\n\n📦 अपना ऑर्डर यहाँ ट्रैक करें: "+TRACK_URL+"\nबुकिंग संदर्भ नंबर: "+o.ref;
+ const head="नमस्ते "+name+" जी, मैं रवि मोबाइल रिपेयर से रवि बोल रहा हूँ।\n";
  switch(kind){
-  case "accepted":return head+"✅ Aapki booking ("+o.ref+") accept ho gayi hai — "+svc+".\nMain jald WhatsApp par time confirm kar dunga."+track;
-  case "on_the_way":return head+"🛵 Main aapke ghar ke liye nikal gaya hoon ("+o.ref+" — "+svc+"). Jald pahunchta hoon, phone paas rakhna."+track;
-  case "repairing":return head+"🔧 Aapke phone ki repair shuru ho gayi hai ("+o.ref+" — "+svc+"). Ho jate hi bata dunga."+track;
-  case "completed":return head+"✅ Repair complete ho gaya ("+o.ref+" — "+svc+").\n"+payLine(o)+"\n🛡️ 7 din ki service guarantee hai — wahi dikkat dobara aaye to bina service charge ke dekh dunga."+track;
-  case "cancelled":return head+"❌ Maafi chahta hoon, aapki booking ("+o.ref+" — "+svc+") cancel karni pad rahi hai.\nDobara booking karni ho to yahi link hai: "+TRACK_URL+"\nYa call kar lo: 81467 66541";
-  case "pay_received":return head+"💰 Aapka payment mil gaya"+(amtTxt(o)?" ("+amtTxt(o)+")":"")+" — booking "+o.ref+". Dhanyavaad! 🙏"+track;
-  case "pay_pending":return head+"💵 Booking "+o.ref+" ka payment"+(amtTxt(o)?" "+amtTxt(o):"")+" abhi pending hai"+(o.payment_mode==="online"?" (Online UPI)":" (Cash)")+".\nJab suvidha ho, de dena. Dhanyavaad!"+track;
-  default:return head+"Aapki booking "+o.ref+" ("+svc+") ka status: "+(STATUS_LABEL[o.status]||o.status)+".\n"+payLine(o)+track;
+  case "accepted":return head+"✅ आपकी बुकिंग ("+o.ref+") स्वीकार कर ली गई है — "+svc+"।\nमैं शीघ्र ही WhatsApp पर समय की पुष्टि करूँगा।"+track;
+  case "on_the_way":return head+"🛵 मैं आपके घर के लिए निकल गया हूँ ("+o.ref+" — "+svc+")। मैं शीघ्र पहुँचूँगा, कृपया अपना फ़ोन पास रखें।"+track;
+  case "repairing":return head+"🔧 आपके फ़ोन की मरम्मत शुरू हो गई है ("+o.ref+" — "+svc+")। कार्य पूरा होते ही मैं आपको सूचित करूँगा।"+track;
+  case "completed":return head+"✅ आपके फ़ोन की मरम्मत पूरी हो गई है ("+o.ref+" — "+svc+")।\n"+payLine(o)+"\n🛡️ इस मरम्मत पर 7 दिन की सेवा गारंटी है — यदि वही समस्या पुनः आए, तो बिना सेवा शुल्क के उसकी जाँच की जाएगी।"+track;
+  case "cancelled":return head+"❌ क्षमा चाहता हूँ, आपकी बुकिंग ("+o.ref+" — "+svc+") रद्द करनी पड़ रही है।\nपुनः बुकिंग करने के लिए यह लिंक है: "+TRACK_URL+"\nअथवा कॉल करें: 81467 66541";
+  case "pay_received":return head+"💰 आपका भुगतान मिल गया है"+(amtTxt(o)?" ("+amtTxt(o)+")":"")+" — बुकिंग "+o.ref+"। धन्यवाद! 🙏"+track;
+  case "pay_pending":return head+"💵 बुकिंग "+o.ref+" का भुगतान"+(amtTxt(o)?" "+amtTxt(o):"")+" अभी बाकी है"+(o.payment_mode==="online"?" (ऑनलाइन UPI)":" (नकद)")+"।\nकृपया अपनी सुविधा अनुसार भुगतान कर दें। धन्यवाद!"+track;
+  default:return head+"आपकी बुकिंग "+o.ref+" ("+svc+") की स्थिति: "+(STATUS_LABEL_HI[o.status]||STATUS_LABEL[o.status]||o.status)+"।\n"+payLine(o)+track;
  }
 }
 function waLink(o,kind){return "https://wa.me/"+waNum(o)+"?text="+encodeURIComponent(waMsg(o,kind))}
