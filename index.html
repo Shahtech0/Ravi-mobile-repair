@@ -272,6 +272,18 @@ header .iconbtn{animation-delay:.2s}
 .ordsum .now{color:var(--orange2);font-weight:900;font-size:19px}
 @media(max-width:520px){.prodgrid{grid-template-columns:1fr 1fr;gap:10px}.prod{padding:14px 12px}.prod b{font-size:16px}.acctbtn{padding:8px 10px;font-size:13px;max-width:104px}.acctbox{padding:18px 14px;border-radius:18px}}
 @media(max-width:420px){.brand{display:none}}
+
+/* --- final-test bug fixes --- */
+html{scroll-padding-top:112px}
+section{scroll-margin-top:112px}
+.pay button{position:relative}
+.pay button.sel{border-color:#16a34a;background:#dcfce7;color:#14532d;box-shadow:0 0 0 3px rgba(34,197,94,.45),inset 0 0 0 1px #16a34a}
+.pay button.sel::after{content:"✓";position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;font-size:15px;line-height:22px;font-weight:900}
+.prod .ppr{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px}
+.prod .ppr .now,.prod .ppr .mrp{white-space:nowrap;margin-left:0}
+.prod .ppr .off{white-space:nowrap;font-size:12.5px;margin-left:0}
+#chatBtn{width:48px;height:48px;font-size:22px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom))}
+#chatPanel{bottom:calc(154px + env(safe-area-inset-bottom));max-height:min(560px,calc(100dvh - 176px))}
 </style>
 </head>
 <body>
@@ -360,7 +372,7 @@ header .iconbtn{animation-delay:.2s}
 <label class="datelabel" for="dateCustom" data-i="orChooseDate">Or choose a date</label><input type="date" id="dateCustom"><div class="err" data-i="eDate">Please choose today or a future date</div></div>
 <div class="field" id="f-time"><label data-i="prefTime">Preferred time</label><div class="chips" id="timeChips"></div><div class="err" data-i="eTime">Please choose a time slot</div></div>
 <div class="field" id="f-pay"><label><span data-i="payMode">Payment mode</span> <span class="req">*</span></label>
-<div class="pay"><button type="button" data-pay="Online (UPI)">📱 Online (UPI)</button><button type="button" data-pay="Cash">💵 Cash</button></div>
+<div class="pay"><button type="button" aria-pressed="false" data-pay="Online (UPI)">📱 Online (UPI)</button><button type="button" aria-pressed="false" data-pay="Cash">💵 Cash</button></div>
 <div class="hint" data-i="payHint">Payment is due only after the repair is complete.</div><div class="err" data-i="ePay">Please choose Online or Cash</div><div id="upiBox"></div></div>
 <button class="btn btn-wa bigsubmit" type="submit" id="submitBtn" data-i="submit">💬 Send Booking on WhatsApp</button>
 <div id="confirm"></div>
@@ -467,7 +479,7 @@ header .iconbtn{animation-delay:.2s}
 <div class="field" id="f-ordPin"><label for="ordPin"><span data-i="pin">PIN code</span> <span class="req">*</span></label><input id="ordPin" inputmode="numeric" maxlength="6" placeholder="141001"><div class="err" data-i="ePin">Enter a valid 6-digit PIN code</div></div>
 </div>
 <div class="field" id="f-ordPay"><label><span data-i="payMode">Payment method</span> <span class="req">*</span></label>
-<div class="pay"><button type="button" data-ppay="Online (UPI)">📱 Online (UPI)</button><button type="button" data-ppay="Cash">💵 Cash</button></div>
+<div class="pay"><button type="button" aria-pressed="false" data-ppay="Online (UPI)">📱 Online (UPI)</button><button type="button" aria-pressed="false" data-ppay="Cash">💵 Cash</button></div>
 <div class="hint" data-i="deliveryPayHint">Payment is due only after delivery.</div><div class="err" data-i="ePay">Please choose Online or Cash</div><div id="ordUpiBox"></div></div>
 <div id="ordConfirm"></div>
 <button type="button" class="btn btn-wa" id="ordSubmit" data-i="placeOrder">💬 Place Order on WhatsApp</button>
@@ -552,11 +564,11 @@ function upiLink(amount){
  if(amount!=null&&isFinite(a)&&a>0)u+="&am="+a.toFixed(2);
  return u;
 }
-function upiBoxHTML(amount){
+function upiBoxHTML(amount,noteKey){
  if(!upiId)return "";
  const link=upiLink(amount),a=Number(amount);
  const amtLine=amount!=null&&isFinite(a)&&a>0?`<div class="upiid">${t("upiAmt")}: ₹${a.toLocaleString("en-IN")}</div>`:"";
- return `<div class="upibox"><h3>📱 ${t("upiTitle")}</h3><div class="note">⚠️ ${t("upiNote")}</div>`
+ return `<div class="upibox"><h3>📱 ${t("upiTitle")}</h3><div class="note">⚠️ ${t(noteKey||"upiNote")}</div>`
  +`<div class="upiqr" data-upi-qr="${esc(link)}"><span class="hint">${esc(t("upiScan"))}</span></div>`
  +amtLine
  +`<div class="upiid">${esc(upiId)}</div>`
@@ -604,18 +616,18 @@ function applyLang(){
  const cc=$("chatClose");if(cc)cc.setAttribute("aria-label",t("chatClose"));
  document.querySelectorAll("[data-pay]").forEach(b=>{b.textContent=b.dataset.pay.indexOf("Online")===0?t("payOnline"):t("payCash")});
  document.querySelectorAll("[data-ppay]").forEach(b=>{b.textContent=b.dataset.ppay.indexOf("Online")===0?t("payOnline"):t("payCash")});
- [applyBanner,renderServices,renderProducts,renderLoginBtn,renderAccount,fillSelects,renderDates,renderChat,fillRevServices,renderReviews,renderUpiBox,renderSwatches].forEach(fn=>{try{fn()}catch(_){}});
+ [applyBanner,renderServices,renderProducts,renderLoginBtn,renderAccount,fillSelects,renderDates,renderChat,fillRevServices,renderReviews,renderUpiBox,renderOrdSum,renderSwatches].forEach(fn=>{try{fn()}catch(_){}});
  if(lastTrack){try{renderTrack(lastTrack)}catch(_){}}
 }
 function visibleServices(){const v=SERVICES.filter(x=>x.on!==false);return v.length?v:SERVICES}
 function renderServices(){
- $("svcGrid").innerHTML=visibleServices().map(s=>`<button type="button" class="svc${$("service").value===s.id?" sel":""}" data-svc="${s.id}"><span class="ic">${s.ic}</span><b>${esc(s[lang]||s.en)}</b><span class="pr">₹${s.price}</span> <small>${t("starting")} · ${t("partsExtra")}</small></button>`).join("");
+ $("svcGrid").innerHTML=visibleServices().map(s=>`<button type="button" class="svc${$("service").value===s.id?" sel":""}" data-svc="${s.id}"><span class="ic">${s.ic}</span><b>${esc(s[lang]||s.en)}</b><span class="pr">${inr(s.price)}</span> <small>${t("starting")} · ${t("partsExtra")}</small></button>`).join("");
  document.querySelectorAll("[data-svc]").forEach(b=>b.onclick=()=>{$("service").value=b.dataset.svc;renderServices();document.getElementById("book").scrollIntoView({behavior:"smooth"})});
 }
 function fillSelects(){
  const bv=$("brand").value,sv=$("service").value,st=$("state").value;
  $("brand").innerHTML=`<option value="">${t("selectBrand")}</option>`+Object.keys(MODELS).map(b=>`<option${b===bv?" selected":""}>${esc(b)}</option>`).join("");
- $("service").innerHTML=`<option value="">${t("selectService")}</option>`+visibleServices().map(s=>`<option value="${s.id}"${s.id===sv?" selected":""}>${esc(s[lang]||s.en)} — ₹${s.price} (${t("partsExtra")})</option>`).join("");
+ $("service").innerHTML=`<option value="">${t("selectService")}</option>`+visibleServices().map(s=>`<option value="${s.id}"${s.id===sv?" selected":""}>${esc(s[lang]||s.en)} — ${inr(s.price)} (${t("partsExtra")})</option>`).join("");
  $("state").innerHTML=`<option value="">${t("selectState")}</option>`+STATES.map(s=>`<option${s===st?" selected":""}>${esc(s)}</option>`).join("");
 }
 $("langEn").addEventListener("click",()=>setLang("en"));
@@ -667,7 +679,7 @@ function renderTimes(){
  document.querySelectorAll("#timeChips .chip").forEach(c=>c.onclick=()=>{selTime=c.dataset.t;renderTimes()});
 }
 /* payment */
-document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{selPay=b.dataset.pay;document.querySelectorAll("[data-pay]").forEach(x=>x.classList.toggle("sel",x===b));renderUpiBox()});
+document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{selPay=b.dataset.pay;document.querySelectorAll("[data-pay]").forEach(x=>{x.classList.toggle("sel",x===b);x.setAttribute("aria-pressed",x===b?"true":"false")});renderUpiBox()});
 /* location */
 $("locBtn").onclick=()=>{
  const st=$("locStatus");
@@ -720,7 +732,7 @@ $("bookForm").addEventListener("submit",e=>{
  if(key!==lastKey){lastKey=key;lastRef="RMR-"+Math.random().toString(36).slice(2,8).toUpperCase()}
  const dateStr=new Date(selDate+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
  const lines=[`🔧 New Repair Booking (${lastRef})`,"",`Name: ${name}`,`Mobile: +91 ${phone}`,
- `Phone: ${brand} ${model}${colour?" ("+colour+")":""}`,`Service: ${svc.en} — ₹${svc.price} (parts extra)`,
+ `Phone: ${brand} ${model}${colour?" ("+colour+")":""}`,`Service: ${svc.en} — ${inr(svc.price)} (parts extra)`,
  `Problem: ${problem||"—"}`,`Address: ${address}${landmark?", Landmark: "+landmark:""}`,
  `City: ${city}, ${state} - ${pin}`,`Date/Time: ${dateStr}, ${selTime}`,`Payment: ${selPay} (payable after repair)`];
  if(loc)lines.push(`Location: https://www.google.com/maps?q=${loc.lat},${loc.lng}`);
@@ -738,7 +750,7 @@ $("bookForm").addEventListener("submit",e=>{
 /* chat */
 const panel=$("chatPanel"),cmsgs=$("cmsgs");let chatStarted=false;
 function addMsg(txt,me){const d=document.createElement("div");d.className="msg "+(me?"me":"bot");d.textContent=txt;cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight}
-function priceAnswer(){const list=visibleServices().map(x=>(x[lang]||x.en)+" ₹"+x.price).join(" · ");return lang==="hi"?"सेवा शुल्क (पुर्ज़े अलग से):\n"+list:"Service charges (parts extra):\n"+list}
+function priceAnswer(){const list=visibleServices().map(x=>(x[lang]||x.en)+" "+inr(x.price)).join(" · ");return lang==="hi"?"सेवा शुल्क (पुर्ज़े अलग से):\n"+list:"Service charges (parts extra):\n"+list}
 function renderChat(){
  $("qqs").innerHTML=FAQ.map((f,i)=>`<button type="button" data-q="${i}">${esc(f.q[lang]||f.q.en)}</button>`).join("");
  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const f=FAQ[+b.dataset.q];addMsg(f.q[lang]||f.q.en,true);addMsg(+b.dataset.q===0?priceAnswer():f.a[lang]||f.a.en,false)});
@@ -817,10 +829,16 @@ let PRODUCTS=DEFAULT_PRODUCTS.slice();
 function normProduct(v){
  if(!v||typeof v!=="object")return null;
  const name_en=String(v.name_en||v.name||"").trim();if(!name_en)return null;
+ let name_hi=String(v.name_hi||"").trim();
+ let emoji=String(v.emoji||"").trim();
+ if(/speaker/i.test(name_en)){
+  if(!name_hi||name_hi===name_en)name_hi="स्पीकर";
+  if(!emoji||emoji==="🛍️"||emoji==="🛍")emoji="🔊";
+ }
  return {id:String(v.id||name_en.toLowerCase().replace(/[^a-z0-9]+/g,"-")),
-  name_en:name_en,name_hi:String(v.name_hi||name_en).trim()||name_en,
+  name_en:name_en,name_hi:name_hi||name_en,
   price:Math.max(0,Number(v.price)||0),mrp:Math.max(0,Number(v.mrp)||0),
-  on:v.on!==false,emoji:String(v.emoji||"🛍️").slice(0,4)};
+  on:v.on!==false,emoji:(emoji||"🛍️").slice(0,4)};
 }
 function prodName(p){return lang==="hi"?(p.name_hi||p.name_en):p.name_en}
 function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
@@ -1025,15 +1043,19 @@ function renderOrdSum(){
  ${ordProduct.mrp>ordProduct.price?`<span style="color:var(--muted);text-decoration:line-through;margin-left:6px">${inr(ordProduct.mrp)}</span>`:""}</div>`;
  $("qtyVal").textContent=ordQty;
  $("ordTotal").textContent=inr(ordProduct.price*ordQty);
+ document.querySelectorAll("[data-ppay]").forEach(x=>{const on=x.dataset.ppay===ordPay;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on?"true":"false")});
  const ub=$("ordUpiBox");
- if(ub){ub.innerHTML=(ordPay.indexOf("Online")===0&&upiId)?upiBoxHTML(ordProduct.price*ordQty):"";drawUpiQRs(ub)}
+ if(ub){ub.innerHTML=(ordPay.indexOf("Online")===0&&upiId)?upiBoxHTML(ordProduct.price*ordQty,"deliveryPayHint"):"";drawUpiQRs(ub)}
 }
 function openOrder(id){
  ordProduct=PRODUCTS.find(p=>p.id===id)||null;if(!ordProduct)return;
  ordQty=1;ordLastKey="";
  $("ordConfirm").innerHTML="";
  prefillForms();renderOrdSum();
- $("orderModal").classList.add("open");
+ const modal=$("orderModal"),box=modal.querySelector(".mbox");
+ if(box)box.scrollTop=0;
+ modal.classList.add("open");
+ if(box)requestAnimationFrame(()=>{box.scrollTop=0});
 }
 function closeOrder(){$("orderModal").classList.remove("open")}
 $("ordClose").onclick=closeOrder;
@@ -1042,8 +1064,7 @@ $("qtyMinus").onclick=()=>{if(ordQty>1){ordQty--;renderOrdSum()}};
 $("qtyPlus").onclick=()=>{if(ordQty<10){ordQty++;renderOrdSum()}};
 document.querySelectorAll("[data-ppay]").forEach(b=>b.onclick=()=>{
  ordPay=b.dataset.ppay;
- document.querySelectorAll("[data-ppay]").forEach(x=>x.classList.toggle("sel",x===b));
- renderOrdSum();
+ renderOrdSum(); /* highlight (sel + aria-pressed) aur UPI QR dono sync hote hain */
 });
 $("ordSubmit").onclick=()=>{
  if(ordSubmitting||!ordProduct)return;
@@ -1122,7 +1143,7 @@ function applySettings(data){
   });
   const sel=$("service").value;
   if(sel&&!visibleServices().some(x=>x.id===sel))$("service").value="";
-  renderServices();renderProducts();fillSelects();renderChat();renderUpiBox();
+  renderServices();renderProducts();fillSelects();renderChat();renderUpiBox();try{renderOrdSum()}catch(_){}
   if(lastTrack){try{renderTrack(lastTrack)}catch(_){}}
 }
 try{const cachedSettings=JSON.parse(localStorage.getItem("rmrSettings")||"null");if(cachedSettings)applySettings(cachedSettings)}catch(_){}
