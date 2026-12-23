@@ -146,8 +146,8 @@ nav.bottom a{position:relative}
 <button class="catitem" data-cat="speaker"><span class="ci">🔊</span><span data-i="catSpeaker">Speaker</span></button>
 <button class="catitem" data-cat="charger"><span class="ci">🔌</span><span data-i="catCharger">Charger</span></button>
 <button class="catitem" data-cat="powerbank"><span class="ci">🔋</span><span data-i="catPowerBank">Power Bank</span></button>
-<button class="catitem" data-cat="cable"><span class="ci">🔌</span><span data-i="catCable">Cable</span></button>
-<button class="catitem" data-cat="stand"><span class="ci">📱</span><span data-i="catStand">Stand</span></button>
+<button class="catitem" data-cat="cable"><span class="ci">🔗</span><span data-i="catCable">Cable</span></button>
+<button class="catitem" data-cat="stand"><span class="ci">🧍</span><span data-i="catStand">Stand</span></button>
 </div>
 <div class="carousel"><div class="car-track" id="carTrack">
 <div class="hero">
@@ -237,18 +237,18 @@ let sb=null;try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY
 const WA="918146766541";
 const defaultStationery=[
 {ic:"🖊️",category:"stationery",photo:"https://br-ar.pl/wp-content/uploads/2018/09/19586-08d.jpg",caption_en:"A smooth-writing ball pen for everyday notes, school and office work.",caption_hi:"रोज़ के नोट्स, स्कूल और कार्यालय के काम के लिए सुगम लेखन वाला बॉल पेन।",name_en:"Ball Pen",name_hi:"बॉल पेन",desc_en:"Smooth writing ball pen",desc_hi:"सुगम लेखन वाला बॉल पेन",price:20,mrp:40,on:true},
-{ic:"🖋️",category:"stationery",photo:"",caption_en:"A smooth gel ink pen that gives clean, dark and comfortable writing.",caption_hi:"साफ़, गहरी और आरामदायक लिखावट देने वाला सुगम जेल इंक पेन।",name_en:"Gel Pen",name_hi:"जेल पेन",desc_en:"Smooth gel ink pen",desc_hi:"सुगम जेल इंक पेन",price:30,mrp:50,on:true},
-{ic:"✏️",category:"stationery",photo:"",caption_en:"A good-quality pencil for writing, drawing and school work.",caption_hi:"लेखन, चित्रकारी और स्कूल के काम के लिए अच्छी गुणवत्ता वाली पेंसिल।",name_en:"Pencil",name_hi:"पेंसिल",desc_en:"Writing and drawing pencil",desc_hi:"लेखन और चित्रकारी के लिए पेंसिल",price:10,mrp:20,on:true},
+{ic:"🖋️",category:"stationery",photo:"https://www.dollartree.com/ccstore/v1/images/?source=/file/v3922302387159592534/products/355225.jpg&height=940&width=940",caption_en:"A smooth gel ink pen that gives clean, dark and comfortable writing.",caption_hi:"साफ़, गहरी और आरामदायक लिखावट देने वाला सुगम जेल इंक पेन।",name_en:"Gel Pen",name_hi:"जेल पेन",desc_en:"Smooth gel ink pen",desc_hi:"सुगम जेल इंक पेन",price:30,mrp:50,on:true},
+{ic:"✏️",category:"stationery",photo:"https://cbu01.alicdn.com/img/ibank/O1CN01NaFwGN2NbMDPi9xie_!!966959981-0-cib.jpg",caption_en:"A good-quality pencil for writing, drawing and school work.",caption_hi:"लेखन, चित्रकारी और स्कूल के काम के लिए अच्छी गुणवत्ता वाली पेंसिल।",name_en:"Pencil",name_hi:"पेंसिल",desc_en:"Writing and drawing pencil",desc_hi:"लेखन और चित्रकारी के लिए पेंसिल",price:10,mrp:20,on:true},
 {ic:"🖍️",category:"stationery",photo:"https://cdn.insales-shop.ru/r/sRplE59kBEA/rs:fit:1000:0:1/q:100/plain/images/products/1/1863/855664455/21ce41fb57282516e4637a6c4fdc5250_xl.jpg@jpg",caption_en:"A bright highlighter to mark important lines in books and notes.",caption_hi:"किताबों और नोट्स में महत्वपूर्ण पंक्तियों को चिह्नित करने के लिए चमकीला हाइलाइटर।",name_en:"Highlighter",name_hi:"हाइलाइटर",desc_en:"Bright text highlighter",desc_hi:"चमकीला टेक्स्ट हाइलाइटर",price:40,mrp:80,on:true},
 {ic:"✒️",category:"stationery",photo:"https://images.tovaropediya.ru/images/products/77/6e/2c/ca/71/776e2cca71f29ee05ca64f5ccb321fc4.jpg",caption_en:"A permanent marker for clear marking on paper, cardboard and other surfaces.",caption_hi:"कागज़, गत्ते और अन्य सतहों पर स्पष्ट निशान लगाने के लिए परमानेंट मार्कर।",name_en:"Permanent Marker",name_hi:"परमानेंट मार्कर",desc_en:"Long-lasting permanent marker",desc_hi:"लंबे समय तक चलने वाला परमानेंट मार्कर",price:50,mrp:100,on:true},
 {ic:"🧴",category:"stationery",photo:"https://media.baamboozle.com/uploads/images/456882/1635135266_19809.jpeg",caption_en:"An easy-to-use glue stick for paper craft, projects and school work.",caption_hi:"कागज़ की कला, प्रोजेक्ट और स्कूल के काम के लिए आसानी से उपयोग होने वाली ग्लू स्टिक।",name_en:"Glue Stick",name_hi:"ग्लू स्टिक",desc_en:"Easy-to-use glue stick",desc_hi:"आसानी से उपयोग होने वाली ग्लू स्टिक",price:40,mrp:70,on:true},
 {ic:"⭕",category:"stationery",photo:"https://images.nexusapp.co/assets/af/f1/0f/751071886.jpg",caption_en:"Strong adhesive tape for packing, sticking and everyday repairs.",caption_hi:"पैकिंग, चिपकाने और रोज़ की मरम्मत के लिए मज़बूत चिपकने वाला टेप।",name_en:"Tape",name_hi:"टेप",desc_en:"Strong adhesive tape",desc_hi:"मज़बूत चिपकने वाला टेप",price:30,mrp:60,on:true},
 {ic:"📏",category:"stationery",photo:"",caption_en:"A 30 cm scale for accurate measuring and straight lines.",caption_hi:"सटीक माप और सीधी रेखाओं के लिए 30 सेंटीमीटर का स्केल।",name_en:"Scale",name_hi:"स्केल",desc_en:"30 cm ruler scale",desc_hi:"30 सेंटीमीटर का स्केल",price:30,mrp:50,on:true},
-{ic:"🧽",category:"stationery",photo:"",caption_en:"A soft eraser that removes pencil marks cleanly without tearing the paper.",caption_hi:"कागज़ फाड़े बिना पेंसिल के निशान साफ़ करने वाला नरम रबर।",name_en:"Eraser",name_hi:"रबर",desc_en:"Soft pencil eraser",desc_hi:"नरम पेंसिल रबर",price:10,mrp:20,on:true},
-{ic:"🔺",category:"stationery",photo:"",caption_en:"A handy sharpener for a clean, fine pencil point.",caption_hi:"पेंसिल की साफ़ और बारीक नोक के लिए उपयोगी शार्पनर।",name_en:"Sharpener",name_hi:"शार्पनर",desc_en:"Pencil sharpener",desc_hi:"पेंसिल शार्पनर",price:15,mrp:30,on:true},
+{ic:"🧽",category:"stationery",photo:"https://cbu01.alicdn.com/img/ibank/O1CN01NaFwGN2NbMDPi9xie_!!966959981-0-cib.jpg",caption_en:"A soft eraser that removes pencil marks cleanly without tearing the paper.",caption_hi:"कागज़ फाड़े बिना पेंसिल के निशान साफ़ करने वाला नरम रबर।",name_en:"Eraser",name_hi:"रबर",desc_en:"Soft pencil eraser",desc_hi:"नरम पेंसिल रबर",price:10,mrp:20,on:true},
+{ic:"🔺",category:"stationery",photo:"https://cbu01.alicdn.com/img/ibank/O1CN01NaFwGN2NbMDPi9xie_!!966959981-0-cib.jpg",caption_en:"A handy sharpener for a clean, fine pencil point.",caption_hi:"पेंसिल की साफ़ और बारीक नोक के लिए उपयोगी शार्पनर।",name_en:"Sharpener",name_hi:"शार्पनर",desc_en:"Pencil sharpener",desc_hi:"पेंसिल शार्पनर",price:15,mrp:30,on:true},
 {ic:"✂️",category:"stationery",photo:"",caption_en:"Sharp scissors for paper, craft and everyday cutting work.",caption_hi:"कागज़, कला और रोज़ के काटने के काम के लिए तेज़ धार वाली कैंची।",name_en:"Scissors",name_hi:"कैंची",desc_en:"Sharp cutting scissors",desc_hi:"तेज़ धार वाली कैंची",price:60,mrp:120,on:true},
 {ic:"📓",category:"stationery",photo:"https://www.lexis.se/wp-content/uploads/2026/05/321713-3-3000px_1-scaled.jpg",caption_en:"A ruled notebook for school, college and daily notes.",caption_hi:"स्कूल, कॉलेज और रोज़ के नोट्स के लिए रूलदार नोटबुक।",name_en:"Notebook",name_hi:"नोटबुक",desc_en:"Ruled notebook",desc_hi:"रूलदार नोटबुक",price:60,mrp:100,on:true},
-{ic:"📒",category:"stationery",photo:"",caption_en:"A long register with ruled pages for accounts, records and notes.",caption_hi:"हिसाब, रिकॉर्ड और नोट्स के लिए रूलदार पृष्ठों वाला लंबा रजिस्टर।",name_en:"Register",name_hi:"रजिस्टर",desc_en:"Long ruled register",desc_hi:"लंबा रूलदार रजिस्टर",price:120,mrp:200,on:true},
+{ic:"📒",category:"stationery",photo:"https://workingup.ro/images/shoppictures/original/RGA496MWUP-7.jpg",caption_en:"A long register with ruled pages for accounts, records and notes.",caption_hi:"हिसाब, रिकॉर्ड और नोट्स के लिए रूलदार पृष्ठों वाला लंबा रजिस्टर।",name_en:"Register",name_hi:"रजिस्टर",desc_en:"Long ruled register",desc_hi:"लंबा रूलदार रजिस्टर",price:120,mrp:200,on:true},
 {ic:"📄",category:"stationery",photo:"",caption_en:"A4 size paper sheets for printing, projects and office use.",caption_hi:"प्रिंटिंग, प्रोजेक्ट और कार्यालय के उपयोग के लिए ए4 आकार की कागज़ की शीट।",name_en:"A4 Sheets",name_hi:"ए4 शीट",desc_en:"A4 size paper sheets",desc_hi:"ए4 आकार की कागज़ की शीट",price:150,mrp:250,on:true},
 {ic:"🌈",category:"stationery",photo:"",caption_en:"A colour pencil set for drawing, colouring and school art work.",caption_hi:"चित्रकारी, रंग भरने और स्कूल की कला के काम के लिए रंगीन पेंसिल का सेट।",name_en:"Colour Pencils",name_hi:"रंगीन पेंसिल",desc_en:"Colour pencil set",desc_hi:"रंगीन पेंसिल का सेट",price:80,mrp:150,on:true},
 {ic:"🎨",category:"stationery",photo:"",caption_en:"A sketch pen set with bright colours for drawing and projects.",caption_hi:"चित्रकारी और प्रोजेक्ट के लिए चमकीले रंगों वाला स्केच पेन का सेट।",name_en:"Sketch Pens",name_hi:"स्केच पेन",desc_en:"Sketch pen set",desc_hi:"स्केच पेन का सेट",price:90,mrp:180,on:true},
@@ -315,9 +315,9 @@ wishlist=on?wishlist.filter(n=>n!==p.name_en):wishlist.concat(p.name_en);saveWis
 renderProducts();renderAccount();if($("detail").classList.contains("open"))renderDetail();
 showToast(()=>t(on?"removedWish":"addedWish"))};
 let toastTimer=null,toastRender=null;
-function showToast(msg){const el=$("toast");if(!el)return;toastRender=typeof msg==="function"?msg:()=>msg;el.textContent=toastRender();el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.classList.remove("show");toastRender=null},3200)}
+function showToast(msg){const el=$("toast");if(!el)return;toastRender=typeof msg==="function"?msg:()=>msg;el.textContent=toastRender();el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.classList.remove("show");el.textContent="";toastRender=null;toastTimer=null},3200)}
 window.trustAction=function(action){if(action==="support"){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t("trustHelpMsg")),"_blank","noopener");return}const shop=document.getElementById("shop");if(shop)shop.scrollIntoView({behavior:"smooth"});if(action==="pay")showToast(()=>t("payHint"))};
-function refreshToast(){const el=$("toast");if(!el)return;if(toastRender&&el.classList.contains("show"))el.textContent=toastRender();else if(el.classList.contains("show")){el.classList.remove("show");el.textContent="";clearTimeout(toastTimer)}}
+function refreshToast(){const el=$("toast");if(!el)return;if(toastRender&&el.classList.contains("show"))el.textContent=toastRender();else if(el.classList.contains("show")){el.classList.remove("show");el.textContent="";clearTimeout(toastTimer);toastTimer=null;toastRender=null}}
 function setLang(l){lang=l;try{localStorage.setItem("apnaLang",l)}catch(_){}document.documentElement.lang=l;refreshToast();document.title=t("pageTitle");const _cat=$("categories");if(_cat)_cat.setAttribute("aria-label",t("navCategories"));const _hw=$("heroWa");if(_hw)_hw.href="https://wa.me/"+WA+"?text="+encodeURIComponent(l==="hi"?"नमस्ते अपना स्टोर, मैं एक उत्पाद ऑर्डर करना चाहता हूँ।":"Hello Apna Store, I would like to order a product.");$("langEn").classList.toggle("on",l==="en");$("langHi").classList.toggle("on",l==="hi");
 document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});
 document.querySelectorAll("[data-i-ph]").forEach(e=>{e.placeholder=t(e.dataset.iPh)});
@@ -329,7 +329,7 @@ const pName=p=>lang==="hi"?(p.name_hi||p.name_en||""):(p.name_en||p.name_hi||"")
 const pDesc=p=>lang==="hi"?(p.desc_hi||""):(p.desc_en||"");
 const pCap=p=>lang==="hi"?(p.caption_hi||pDesc(p)):(p.caption_en||pDesc(p));
 const photoImg=p=>p&&/^https?:\/\//.test(p.photo||"")?`<img src="${esc(p.photo)}" alt="${esc(pName(p))}" loading="lazy" onerror="this.remove()">`:"";
-const pIcon=p=>/cable/i.test(p&&p.name_en||"")?"🔌":((p&&p.ic)||"🛍️");
+const pIcon=p=>/cable/i.test(p&&p.name_en||"")?"🔗":/mobile stand|phone stand/i.test(p&&p.name_en||"")?"🧍":((p&&p.ic)||"🛍️");
 function cardHTML(p,i,plus){const off=p.mrp>p.price?Math.round((1-p.price/p.mrp)*100):0;
 return `<div class="card" onclick="openDetail(${i})"><button class="wishbtn ${isWished(p)?"on":""}" onclick="event.stopPropagation();toggleWish(decodeURIComponent('${encodeURIComponent(p.name_en||"").replace(/'/g,"%27")}'))" aria-label="${esc(t(isWished(p)?"removeWish":"addWish"))}" aria-pressed="${isWished(p)}">${isWished(p)?"♥":"♡"}</button>${off?`<span class="off">${off}% ${t("off")}</span>`:""}<div class="pimg">${esc(pIcon(p))}${photoImg(p)}</div>
 <h3>${esc(pName(p))}</h3><div class="desc">${esc(pDesc(p))}</div>
@@ -377,8 +377,13 @@ const msg=lang==="hi"?`नमस्ते अपना स्टोर, मै�
 window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank")};
 function renderDetail(){const p=products[detI];if(!p){closeDetail();return}
 const off=p.mrp>p.price?Math.round((1-p.price/p.mrp)*100):0,save=p.mrp>p.price?p.mrp-p.price:0;
+const subCatOf=x=>{if(catOf(x)==="stationery")return"stationery";const n=((x.name_en||"")+" "+(x.desc_en||"")).toLowerCase();
+if(/power ?bank/.test(n))return"powerbank";if(/cable/.test(n))return"cable";
+if(/earbud|neckband|\bbuds\b/.test(n))return"earbuds";if(/speaker|soundbar/.test(n))return"speaker";
+if(/stand|holder|tripod|ring light/.test(n))return"stand";if(/charger|adapter/.test(n))return"charger";return""};
+const relSub=subCatOf(p),relScore=x=>(relSub&&subCatOf(x)===relSub?2:0)+(catOf(x)===catOf(p)?1:0);
 const rel=products.map((x,i)=>({x,i})).filter(o=>o.x.on!==false&&o.i!==detI)
-.sort((u,v)=>(catOf(v.x)===catOf(p))-(catOf(u.x)===catOf(p))).slice(0,6);
+.sort((u,v)=>relScore(v.x)-relScore(u.x)||u.i-v.i).slice(0,6);
 $("detailIn").innerHTML=`<div class="detail-top"><button class="backbtn" onclick="closeDetail()" aria-label="${esc(t("back"))}">←</button><span>${esc(t("back"))}</span></div>
 <div class="detail-photo">${off?`<span class="detail-off">${off}% ${t("off")}</span>`:""}<button class="wishbtn detail-wish ${isWished(p)?"on":""}" onclick="toggleWish(decodeURIComponent('${encodeURIComponent(p.name_en||"").replace(/'/g,"%27")}'))" aria-label="${esc(t(isWished(p)?"removeWish":"addWish"))}" aria-pressed="${isWished(p)}">${isWished(p)?"♥":"♡"}</button>${esc(pIcon(p))}${photoImg(p)}</div>
 <span class="detail-cat">${esc(t(catOf(p)==="stationery"?"catStationery":"catMobile"))}</span>
