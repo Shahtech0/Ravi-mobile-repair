@@ -98,6 +98,28 @@ let sb=null;try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const defaultStationery=[
+{ic:"🖊️",category:"stationery",photo:"",caption_en:"A smooth-writing ball pen for everyday notes, school and office work.",caption_hi:"रोज़ के नोट्स, स्कूल और कार्यालय के काम के लिए सुगम लेखन वाला बॉल पेन।",name_en:"Ball Pen",name_hi:"बॉल पेन",desc_en:"Smooth writing ball pen",desc_hi:"सुगम लेखन वाला बॉल पेन",price:20,mrp:40,on:true},
+{ic:"🖋️",category:"stationery",photo:"",caption_en:"A smooth gel ink pen that gives clean, dark and comfortable writing.",caption_hi:"साफ़, गहरी और आरामदायक लिखावट देने वाला सुगम जेल इंक पेन।",name_en:"Gel Pen",name_hi:"जेल पेन",desc_en:"Smooth gel ink pen",desc_hi:"सुगम जेल इंक पेन",price:30,mrp:50,on:true},
+{ic:"✏️",category:"stationery",photo:"",caption_en:"A good-quality pencil for writing, drawing and school work.",caption_hi:"लेखन, चित्रकारी और स्कूल के काम के लिए अच्छी गुणवत्ता वाली पेंसिल।",name_en:"Pencil",name_hi:"पेंसिल",desc_en:"Writing and drawing pencil",desc_hi:"लेखन और चित्रकारी के लिए पेंसिल",price:10,mrp:20,on:true},
+{ic:"🖍️",category:"stationery",photo:"",caption_en:"A bright highlighter to mark important lines in books and notes.",caption_hi:"किताबों और नोट्स में महत्वपूर्ण पंक्तियों को चिह्नित करने के लिए चमकीला हाइलाइटर।",name_en:"Highlighter",name_hi:"हाइलाइटर",desc_en:"Bright text highlighter",desc_hi:"चमकीला टेक्स्ट हाइलाइटर",price:40,mrp:80,on:true},
+{ic:"✒️",category:"stationery",photo:"",caption_en:"A permanent marker for clear marking on paper, cardboard and other surfaces.",caption_hi:"कागज़, गत्ते और अन्य सतहों पर स्पष्ट निशान लगाने के लिए परमानेंट मार्कर।",name_en:"Permanent Marker",name_hi:"परमानेंट मार्कर",desc_en:"Long-lasting permanent marker",desc_hi:"लंबे समय तक चलने वाला परमानेंट मार्कर",price:50,mrp:100,on:true},
+{ic:"🧴",category:"stationery",photo:"",caption_en:"An easy-to-use glue stick for paper craft, projects and school work.",caption_hi:"कागज़ की कला, प्रोजेक्ट और स्कूल के काम के लिए आसानी से उपयोग होने वाली ग्लू स्टिक।",name_en:"Glue Stick",name_hi:"ग्लू स्टिक",desc_en:"Easy-to-use glue stick",desc_hi:"आसानी से उपयोग होने वाली ग्लू स्टिक",price:40,mrp:70,on:true},
+{ic:"🩹",category:"stationery",photo:"",caption_en:"Strong adhesive tape for packing, sticking and everyday repairs.",caption_hi:"पैकिंग, चिपकाने और रोज़ की मरम्मत के लिए मज़बूत चिपकने वाला टेप।",name_en:"Tape",name_hi:"टेप",desc_en:"Strong adhesive tape",desc_hi:"मज़बूत चिपकने वाला टेप",price:30,mrp:60,on:true},
+{ic:"📏",category:"stationery",photo:"",caption_en:"A 30 cm scale for accurate measuring and straight lines.",caption_hi:"सटीक माप और सीधी रेखाओं के लिए 30 सेंटीमीटर का स्केल।",name_en:"Scale",name_hi:"स्केल",desc_en:"30 cm ruler scale",desc_hi:"30 सेंटीमीटर का स्केल",price:30,mrp:50,on:true},
+{ic:"🧽",category:"stationery",photo:"",caption_en:"A soft eraser that removes pencil marks cleanly without tearing the paper.",caption_hi:"कागज़ फाड़े बिना पेंसिल के निशान साफ़ करने वाला नरम रबर।",name_en:"Eraser",name_hi:"रबर",desc_en:"Soft pencil eraser",desc_hi:"नरम पेंसिल रबर",price:10,mrp:20,on:true},
+{ic:"🔺",category:"stationery",photo:"",caption_en:"A handy sharpener for a clean, fine pencil point.",caption_hi:"पेंसिल की साफ़ और बारीक नोक के लिए उपयोगी शार्पनर।",name_en:"Sharpener",name_hi:"शार्पनर",desc_en:"Pencil sharpener",desc_hi:"पेंसिल शार्पनर",price:15,mrp:30,on:true},
+{ic:"✂️",category:"stationery",photo:"",caption_en:"Sharp scissors for paper, craft and everyday cutting work.",caption_hi:"कागज़, कला और रोज़ के काटने के काम के लिए तेज़ धार वाली कैंची।",name_en:"Scissors",name_hi:"कैंची",desc_en:"Sharp cutting scissors",desc_hi:"तेज़ धार वाली कैंची",price:60,mrp:120,on:true},
+{ic:"📓",category:"stationery",photo:"",caption_en:"A ruled notebook for school, college and daily notes.",caption_hi:"स्कूल, कॉलेज और रोज़ के नोट्स के लिए रूलदार नोटबुक।",name_en:"Notebook",name_hi:"नोटबुक",desc_en:"Ruled notebook",desc_hi:"रूलदार नोटबुक",price:60,mrp:100,on:true},
+{ic:"📒",category:"stationery",photo:"",caption_en:"A long register with ruled pages for accounts, records and notes.",caption_hi:"हिसाब, रिकॉर्ड और नोट्स के लिए रूलदार पृष्ठों वाला लंबा रजिस्टर।",name_en:"Register",name_hi:"रजिस्टर",desc_en:"Long ruled register",desc_hi:"लंबा रूलदार रजिस्टर",price:120,mrp:200,on:true},
+{ic:"📄",category:"stationery",photo:"",caption_en:"A4 size paper sheets for printing, projects and office use.",caption_hi:"प्रिंटिंग, प्रोजेक्ट और कार्यालय के उपयोग के लिए ए4 आकार की कागज़ की शीट।",name_en:"A4 Sheets",name_hi:"ए4 शीट",desc_en:"A4 size paper sheets",desc_hi:"ए4 आकार की कागज़ की शीट",price:150,mrp:250,on:true},
+{ic:"🌈",category:"stationery",photo:"",caption_en:"A colour pencil set for drawing, colouring and school art work.",caption_hi:"चित्रकारी, रंग भरने और स्कूल की कला के काम के लिए रंगीन पेंसिल का सेट।",name_en:"Colour Pencils",name_hi:"रंगीन पेंसिल",desc_en:"Colour pencil set",desc_hi:"रंगीन पेंसिल का सेट",price:80,mrp:150,on:true},
+{ic:"🎨",category:"stationery",photo:"",caption_en:"A sketch pen set with bright colours for drawing and projects.",caption_hi:"चित्रकारी और प्रोजेक्ट के लिए चमकीले रंगों वाला स्केच पेन का सेट।",name_en:"Sketch Pens",name_hi:"स्केच पेन",desc_en:"Sketch pen set",desc_hi:"स्केच पेन का सेट",price:90,mrp:180,on:true},
+{ic:"📌",category:"stationery",photo:"",caption_en:"A strong stapler for binding papers, files and documents neatly.",caption_hi:"कागज़ों, फ़ाइलों और दस्तावेज़ों को साफ़-सुथरा जोड़ने के लिए मज़बूत स्टेपलर।",name_en:"Stapler",name_hi:"स्टेपलर",desc_en:"Strong paper stapler",desc_hi:"मज़बूत कागज़ स्टेपलर",price:120,mrp:220,on:true},
+{ic:"🖇️",category:"stationery",photo:"",caption_en:"A pack of paper clips to keep papers and documents together.",caption_hi:"कागज़ों और दस्तावेज़ों को एक साथ रखने के लिए पेपर क्लिप का पैक।",name_en:"Paper Clips",name_hi:"पेपर क्लिप",desc_en:"Paper clips pack",desc_hi:"पेपर क्लिप का पैक",price:30,mrp:60,on:true},
+{ic:"📁",category:"stationery",photo:"",caption_en:"A file folder to keep documents safe, organised and easy to carry.",caption_hi:"दस्तावेज़ों को सुरक्षित, व्यवस्थित और आसानी से ले जाने के लिए फ़ाइल फ़ोल्डर।",name_en:"File Folder",name_hi:"फ़ाइल फ़ोल्डर",desc_en:"Document file folder",desc_hi:"दस्तावेज़ फ़ाइल फ़ोल्डर",price:50,mrp:100,on:true},
+{ic:"📐",category:"stationery",photo:"",caption_en:"A complete geometry box with essential instruments for maths work.",caption_hi:"गणित के काम के लिए आवश्यक उपकरणों वाला पूर्ण ज्योमेट्री बॉक्स।",name_en:"Geometry Box",name_hi:"ज्योमेट्री बॉक्स",desc_en:"Complete geometry box",desc_hi:"पूर्ण ज्योमेट्री बॉक्स",price:100,mrp:200,on:true},
+{ic:"🖍️",category:"stationery",photo:"",caption_en:"A wax crayons set with bright colours for children and art work.",caption_hi:"बच्चों और कला के काम के लिए चमकीले रंगों वाला मोम क्रेयॉन का सेट।",name_en:"Crayons",name_hi:"क्रेयॉन",desc_en:"Wax crayons set",desc_hi:"मोम क्रेयॉन का सेट",price:60,mrp:120,on:true}];
 let orders=[],reviews=[],settings={},products=[
 {ic:"🛡️",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Tempered Glass",name_hi:"टेम्पर्ड ग्लास",desc_en:"Screen protection",desc_hi:"स्क्रीन सुरक्षा",price:149,mrp:299,on:true},
 {ic:"📱",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Mobile Cover",name_hi:"मोबाइल कवर",desc_en:"Back cover",desc_hi:"बैक कवर",price:299,mrp:499,on:true},
@@ -105,7 +127,10 @@ let orders=[],reviews=[],settings={},products=[
 {ic:"🧵",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"USB Cable",name_hi:"USB केबल",desc_en:"Charging cable",desc_hi:"चार्जिंग केबल",price:199,mrp:399,on:true},
 {ic:"🎧",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Wireless Earbuds",name_hi:"वायरलेस ईयरबड्स",desc_en:"Bluetooth earbuds",desc_hi:"ब्लूटूथ ईयरबड्स",price:999,mrp:1999,on:true},
 {ic:"🎵",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Neckband",name_hi:"नेकबैंड",desc_en:"Bluetooth neckband",desc_hi:"ब्लूटूथ नेकबैंड",price:300,mrp:999,on:true},
-{ic:"🔊",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Speaker",name_hi:"स्पीकर",desc_en:"Bluetooth speaker",desc_hi:"ब्लूटूथ स्पीकर",price:299,mrp:599,on:true}];
+{ic:"🔊",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Speaker",name_hi:"स्पीकर",desc_en:"Bluetooth speaker",desc_hi:"ब्लूटूथ स्पीकर",price:299,mrp:599,on:true},
+...defaultStationery.map(p=>({...p}))];
+function mergeStationery(list){if(!Array.isArray(list)||!list.length)return products;return list.some(p=>p&&p.category==="stationery")?list:list.concat(defaultStationery.map(p=>({...p})))}
+
 let biz={name:"Apna Store",phone:"+918146766541",area:"Haibowal, Ludhiana",hours:"9 AM – 8:30 PM",upi_id:""};
 let knownIds=null,pollTimer=null;
 function showView(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="view-"+v));
@@ -140,7 +165,7 @@ sb.from("settings").select("key,value")]);
 if(b.error){$("topMsg").textContent="Orders load nahi hue: "+b.error.message;return}
 orders=(b.data||[]).filter(isApna);
 if(s.data)s.data.forEach(r=>{settings[r.key]=r.value});
-if(Array.isArray(settings.apna_products)&&settings.apna_products.length)products=settings.apna_products;
+if(Array.isArray(settings.apna_products)&&settings.apna_products.length)products=mergeStationery(settings.apna_products);
 if(settings.apna_business)biz=Object.assign(biz,settings.apna_business);
 if(!biz.upi_id&&settings.business&&settings.business.upi_id)biz.upi_id=settings.business.upi_id;
 $("topMsg").textContent="";
