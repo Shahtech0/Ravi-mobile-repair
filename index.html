@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: 2026-12-22 bugfix-v5 -->
+<!-- build: 2026-12-23 shop-login-v6 -->
 <title>Ravi Mobile Repair — Doorstep Mobile Repair Service</title>
 <meta name="description" content="Door-to-door mobile repair at your home. Screen, battery, charging, software. Payment after repair — Cash or Online. Call 81467 66541.">
 <style>
@@ -228,6 +228,50 @@ header .iconbtn{animation-delay:.2s}
  .reveal{opacity:1!important;transform:none!important}
  .heroart svg{will-change:auto}
 }
+
+/* --- shop + customer login (light design, Ravi approved) --- */
+.acctbtn{flex:none;border:1.5px solid #fed7aa;background:#fff7ed;color:var(--orange2);font:inherit;font-size:14px;font-weight:800;border-radius:999px;padding:9px 13px;cursor:pointer;min-height:42px;max-width:132px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fadeUp .65s cubic-bezier(.22,1,.36,1) .24s backwards}
+.acctbtn:active{transform:scale(.97)}
+.herolinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.prodgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.prod{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease}
+.prod:active{transform:scale(.99)}
+@media(hover:hover) and (pointer:fine){.prod:hover{transform:translate3d(0,-5px,0);box-shadow:0 18px 38px rgba(180,110,40,.18)}}
+.prod .pic{font-size:44px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7ed,#ffedd5);display:flex;align-items:center;justify-content:center;margin:2px auto 10px}
+.prod b{display:block;color:var(--navy);font-size:17px;line-height:1.3;min-height:44px}
+.prod .ppr{margin:4px 0 12px}
+.prod .ppr .now{color:var(--orange2);font-weight:900;font-size:21px}
+.prod .ppr .mrp{color:var(--muted);text-decoration:line-through;font-size:15px;margin-left:6px}
+.prod .ppr .off{color:#15803d;font-weight:800;font-size:14px;margin-left:6px}
+.prod .btn{margin-top:auto;width:100%;padding:12px 10px;min-height:50px}
+.shopempty{background:#fff7ed;border:1.5px dashed rgba(249,115,22,.55);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-weight:700}
+.acctbox{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:22px 18px;box-shadow:var(--shadow)}
+.accthead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.accthead .avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#fbbf24);color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.accthead b{color:var(--navy);font-size:19px;display:block;line-height:1.25}
+.accthead small{color:var(--muted)}
+.accthead .sp{flex:1}
+.ordcard{border:1.5px solid var(--border);border-radius:16px;padding:14px 16px;margin-top:12px;background:#fffdf9}
+.ordcard .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ordcard .ref{font-weight:900;color:var(--orange2)}
+.ordcard p{margin:5px 0;color:var(--muted)}
+.ordcard p b{color:var(--navy)}
+.stbadge{font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px;background:#ffedd5;color:var(--orange2)}
+.stbadge.completed{background:#dcf7e6;color:#15803d}
+.stbadge.cancelled{background:#ffe1e2;color:var(--err)}
+.stbadge.new{background:#fef3c7;color:#b45309}
+.modal .mbox{text-align:left;max-height:calc(100dvh - 36px);overflow-y:auto}
+.modal .mbox h3{text-align:center}
+.modal .mbox .msub{color:var(--muted);text-align:center;margin-bottom:16px}
+.qtyrow{display:flex;align-items:center;gap:14px}
+.qtyrow button{width:48px;height:48px;border-radius:12px;border:1.5px solid #e8d9c8;background:#fff;font:inherit;font-size:22px;font-weight:900;color:var(--orange2);cursor:pointer}
+.qtyrow b{font-size:20px;color:var(--navy);min-width:28px;text-align:center}
+.ordsum{background:#fff7ed;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.ordsum .pic{font-size:36px;width:64px;height:64px;border-radius:50%;background:#ffedd5;display:flex;align-items:center;justify-content:center;flex:none}
+.ordsum b{color:var(--navy);display:block}
+.ordsum .now{color:var(--orange2);font-weight:900;font-size:19px}
+@media(max-width:520px){.prodgrid{grid-template-columns:1fr 1fr;gap:10px}.prod{padding:14px 12px}.prod b{font-size:16px}.acctbtn{padding:8px 10px;font-size:13px;max-width:104px}.acctbox{padding:18px 14px;border-radius:18px}}
+@media(max-width:420px){.brand{display:none}}
 </style>
 </head>
 <body>
@@ -237,6 +281,7 @@ header .iconbtn{animation-delay:.2s}
 <div class="brand"><b>Ravi Mobile Repair</b><span data-i="tagline">Doorstep Repair Service</span></div>
 <div class="hsp"></div>
 <div class="langtoggle" role="group" aria-label="Language"><button type="button" id="langEn" class="on" aria-pressed="true">English</button><button type="button" id="langHi" aria-pressed="false">हिन्दी</button></div>
+<button type="button" class="acctbtn" id="acctBtn">👤 <span data-i="loginBtn">Login</span></button>
 <a class="iconbtn" href="tel:+918146766541" data-contact="call" aria-label="Call Ravi">📞</a>
 </div></header>
 
@@ -267,13 +312,19 @@ header .iconbtn{animation-delay:.2s}
 <span class="badge" data-i="b2">💵 Pay after repair</span>
 <span class="badge" data-i="b3">🛡️ 7-day service guarantee</span>
 </div>
-<p style="margin-top:16px"><a href="#track" data-i="trackLink" class="tracklink">📦 Track your order</a></p>
+<div class="herolinks"><a href="#shop" data-i="shopLink" class="tracklink">🛒 Shop Accessories</a><a href="#track" data-i="trackLink" class="tracklink">📦 Track your order</a><a href="#account" data-i="myOrders" class="tracklink">🧾 My Orders</a></div>
 </div>
 
 <section id="services">
 <h2 data-i="svcH">Services &amp; Prices</h2>
 <p class="sub" data-i="svcSub">Service charges are listed below. The cost of parts (such as a screen or battery) is charged separately, and the total will always be confirmed with you before any part is fitted.</p>
 <div class="grid" id="svcGrid"></div>
+</section>
+
+<section id="shop">
+<h2 data-i="shopH">🛒 Shop Accessories</h2>
+<p class="sub" data-i="shopSub">Genuine accessories delivered to your home. Pay by cash or online after delivery.</p>
+<div class="prodgrid" id="prodGrid"></div>
 </section>
 
 <section id="book">
@@ -330,6 +381,12 @@ header .iconbtn{animation-delay:.2s}
 </div>
 </section>
 
+<section id="account">
+<h2 data-i="accountH">👤 My Account</h2>
+<p class="sub" data-i="accountSub">Login once with your mobile number — your details stay saved and all your orders appear here.</p>
+<div class="acctbox" id="acctBox"></div>
+</section>
+
 <section id="reviews">
 <h2 data-i="revH">⭐ Customer Reviews</h2>
 <p class="sub" data-i="revSub">Genuine reviews from customers, shared after their repair.</p>
@@ -369,6 +426,53 @@ header .iconbtn{animation-delay:.2s}
 <a class="btn btn-ghost" href="tel:+918146766541" data-contact="call" data-i="callNow2">📞 Call</a>
 <a class="btn btn-wa" href="https://wa.me/918146766541" data-contact="wa" target="_blank" rel="noopener">💬 WhatsApp</a>
 <a class="btn btn-orange" href="#book" data-i="bookNow2">Book a Repair</a>
+</div>
+
+
+<div class="modal" id="loginModal" role="dialog" aria-modal="true">
+<div class="mbox">
+<h3 data-i="loginTitle">👤 Customer Login</h3>
+<p class="msub" data-i="loginSub">No password needed — your mobile number is your ID.</p>
+<div class="field" id="f-loginPhone"><label for="loginPhone"><span data-i="mobile">Mobile number</span> <span class="req">*</span></label><input id="loginPhone" inputmode="tel" autocomplete="tel" placeholder="98765 43210"><div class="err" data-i="ePhone">Enter a valid 10-digit mobile number</div></div>
+<div id="loginDetails" style="display:none">
+<div class="field" id="f-loginName"><label for="loginName"><span data-i="name">Your name</span> <span class="req">*</span></label><input id="loginName" autocomplete="name"><div class="err" data-i="eName">Please enter your name</div></div>
+<div class="field" id="f-loginAddress"><label for="loginAddress"><span data-i="address">Full address</span> <span class="req">*</span></label><textarea id="loginAddress" rows="2" autocomplete="street-address"></textarea><div class="err" data-i="eAddress">Please enter your address</div></div>
+<div class="frow">
+<div class="field" id="f-loginCity"><label for="loginCity"><span data-i="city">City</span> <span class="req">*</span></label><input id="loginCity" autocomplete="address-level2"><div class="err" data-i="eCity">Please enter city</div></div>
+<div class="field" id="f-loginPin"><label for="loginPin"><span data-i="pin">PIN code</span> <span class="req">*</span></label><input id="loginPin" inputmode="numeric" maxlength="6" placeholder="141001"><div class="err" data-i="ePin">Enter a valid 6-digit PIN code</div></div>
+</div>
+</div>
+<p class="hint" id="loginMsg" aria-live="polite"></p>
+<button type="button" class="btn btn-orange" id="loginGo" data-i="continueBtn">Continue</button>
+<button type="button" class="btn btn-ghost" id="loginClose" data-i="close">Close</button>
+</div>
+</div>
+
+<div class="modal" id="orderModal" role="dialog" aria-modal="true">
+<div class="mbox">
+<h3 data-i="prodOrderH">🛒 Order Product</h3>
+<p class="msub" data-i="shopSub2">Home delivery — pay after delivery, cash or online.</p>
+<div class="ordsum" id="ordSum"></div>
+<div class="field"><label data-i="qty">Quantity</label>
+<div class="qtyrow"><button type="button" id="qtyMinus" aria-label="Minus">−</button><b id="qtyVal">1</b><button type="button" id="qtyPlus" aria-label="Plus">+</button>
+<span style="margin-left:auto;font-weight:800;color:var(--navy)"><span data-i="total">Total</span>: <span id="ordTotal" style="color:var(--orange2)"></span></span></div></div>
+<div class="frow">
+<div class="field" id="f-ordName"><label for="ordName"><span data-i="name">Your name</span> <span class="req">*</span></label><input id="ordName" autocomplete="name"><div class="err" data-i="eName">Please enter your name</div></div>
+<div class="field" id="f-ordPhone"><label for="ordPhone"><span data-i="mobile">Mobile number</span> <span class="req">*</span></label><input id="ordPhone" inputmode="tel" autocomplete="tel" placeholder="98765 43210"><div class="err" data-i="ePhone">Enter a valid 10-digit mobile number</div></div>
+</div>
+<div class="field"><label for="ordModel" data-i="phoneModelOpt">Your phone model (optional)</label><input id="ordModel" data-i-ph="phoneModelPh" placeholder="e.g. Redmi Note 13 — helps us send the right cover/glass"></div>
+<div class="field" id="f-ordAddress"><label for="ordAddress"><span data-i="address">Full address</span> <span class="req">*</span></label><textarea id="ordAddress" rows="2" autocomplete="street-address"></textarea><div class="err" data-i="eAddress">Please enter your address</div></div>
+<div class="frow">
+<div class="field" id="f-ordCity"><label for="ordCity"><span data-i="city">City</span> <span class="req">*</span></label><input id="ordCity" autocomplete="address-level2"><div class="err" data-i="eCity">Please enter city</div></div>
+<div class="field" id="f-ordPin"><label for="ordPin"><span data-i="pin">PIN code</span> <span class="req">*</span></label><input id="ordPin" inputmode="numeric" maxlength="6" placeholder="141001"><div class="err" data-i="ePin">Enter a valid 6-digit PIN code</div></div>
+</div>
+<div class="field" id="f-ordPay"><label><span data-i="payMode">Payment method</span> <span class="req">*</span></label>
+<div class="pay"><button type="button" data-ppay="Online (UPI)">📱 Online (UPI)</button><button type="button" data-ppay="Cash">💵 Cash</button></div>
+<div class="hint" data-i="deliveryPayHint">Payment is due only after delivery.</div><div class="err" data-i="ePay">Please choose Online or Cash</div><div id="ordUpiBox"></div></div>
+<div id="ordConfirm"></div>
+<button type="button" class="btn btn-wa" id="ordSubmit" data-i="placeOrder">💬 Place Order on WhatsApp</button>
+<button type="button" class="btn btn-ghost" id="ordClose" data-i="close">Close</button>
+</div>
 </div>
 
 <div class="modal" id="contactModal" role="dialog" aria-modal="true">
@@ -428,8 +532,8 @@ const MODELS={
 const STATES=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi (NCT)","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
 const COLOURS=[["Black","#111","काला"],["White","#f8fafc","सफ़ेद"],["Blue","#2563eb","नीला"],["Green","#16a34a","हरा"],["Red","#dc2626","लाल"],["Gold","#d4af37","सुनहरा"],["Silver","#c0c6ce","रुपहला"],["Grey","#6b7280","धूसर"],["Purple","#7c3aed","बैंगनी"],["Pink","#ec4899","गुलाबी"],["Orange","#f97316","नारंगी"],["Yellow","#eab308","पीला"],["Brown","#92400e","भूरा"]];
 const T={
-en:{tagline:"Doorstep Repair Service",tagline2:"Doorstep Repair Service",heroH:"Mobile Repair at Your Home",heroP:"Screen, battery, charging or software — no need to visit a shop. Your phone is repaired at your home, right in front of you. You pay only after the repair is complete.",bookNow:"Book a Repair",bookNow2:"Book a Repair",callNow:"📞 Call Now",callNow2:"📞 Call",b1:"🏠 Doorstep service",b2:"💵 Pay after repair",b3:"🛡️ 7-day service guarantee",svcH:"Services & Prices",svcSub:"Service charges are listed below. The cost of parts (such as a screen or battery) is charged separately, and the total will always be confirmed with you before any part is fitted.",bookH:"Book Your Repair",bookSub:"Fill in the form and your booking will be sent directly to Ravi on WhatsApp.",name:"Your name",mobile:"Mobile number",brand:"Phone brand",model:"Phone model",modelHint:"Start typing to search. If your model is not listed, simply type its name.",colour:"Phone colour",colourPh:"Or type the colour (e.g. Ocean Blue)",service:"Service required",problem:"Problem details (optional)",problemPh:"e.g. The screen is cracked, but the touch is working",locBtn:"📍 Use My Location",locHint:"Sharing your location helps Ravi find your home easily. You can still book without it — just fill in your address.",address:"Full address",landmark:"Landmark (optional)",landmarkPh:"e.g. Near the bus stand",city:"City",state:"State",pin:"PIN code",prefDate:"Preferred date",prefTime:"Preferred time",payMode:"Payment method",payHint:"Payment is due only after the repair is complete.",submit:"💬 Send Booking on WhatsApp",howH:"How It Works",howSub:"Just four simple steps.",s1t:"Book your repair",s1p:"Fill in the form, or call or message on WhatsApp.",s2t:"We confirm your booking",s2p:"The time and total cost are clearly confirmed with you on WhatsApp.",s3t:"Repair at your home",s3p:"Your phone is repaired at your home, in front of you.",s4t:"Pay afterwards",s4p:"Once the work is done, pay by cash or online.",eName:"Please enter your name",ePhone:"Please enter a valid 10-digit mobile number",eBrand:"Please select your phone brand",eModel:"Please enter your phone model",eService:"Please select a service",eAddress:"Please enter your address",eCity:"Please enter your city",eState:"Please select your state",ePin:"Please enter a valid 6-digit PIN code",eDate:"Please choose today or a future date",eTime:"Please choose a time slot",ePay:"Please choose Online or Cash",copyNum:"Copy number",copied:"Number copied ✓",close:"Close",send:"Send",chatPh:"Type your question…",selectBrand:"Select brand",selectState:"Select state",selectService:"Select service",partsExtra:"parts extra",starting:"from",today:"Today",tomorrow:"Tomorrow",dayAfter:"Day after tomorrow",callTitle:"Call Ravi?",waTitle:"Open WhatsApp?",callBtn:"📞 Call now",waBtn:"💬 Open WhatsApp",locWait:"Finding your location… please allow permission.",locOk:"✓ Location received",locDenied:"Location permission is turned off. Please allow Location for this site in your browser settings and try again. Alternatively, simply enter your address and a landmark — your booking will still go through.",locFail:"We could not get your location. No problem — just enter your address and a landmark, and your booking will still go through.",locNo:"Location is not available in this browser. Please enter your address and a landmark to complete your booking.",confirmH:"Your booking is ready! ✓",confirmP:"WhatsApp should now be open — please tap Send there. Your booking will be confirmed once Ravi replies on WhatsApp.",copyDetails:"Copy booking details",detailsCopied:"Details copied ✓",trackH:"📦 Track Your Order",trackSub:"Enter the booking reference you received after booking, along with your mobile number, to see your order status.",trackRefL:"Booking reference",mobile2:"Mobile number",trackBtn:"View Status",trackLink:"📦 Track your order",trackWait:"Checking your status…",trackNeed:"Please enter your booking reference and a valid 10-digit mobile number.",trackNotFound:"No booking was found for this reference and number. Please check both and try again, or message Ravi on WhatsApp.",trackSoon:"Order tracking will be available soon. Until then, please ask Ravi for your status on WhatsApp and share your booking reference.",stNew:"Booking received",stNewD:"Ravi will confirm shortly",stAccepted:"Order accepted",stAcceptedD:"Ravi has accepted your booking",stOnWay:"Ravi is on the way",stOnWayD:"He will reach you shortly",stRepairing:"Repair in progress",stRepairingD:"Your phone is being repaired",stCompleted:"Repair completed ✓",stCompletedD:"The work is done. Thank you!",stCancelled:"Order cancelled",stCancelledD:"If you need any help, please message Ravi on WhatsApp.",payReceived:"💰 Payment received — thank you!",payPending:"💵 Payment is pending — payable after the repair.",amtLabel:"Total amount",svcLabel:"Service",dateLabel:"Date / Time",refLabel:"Booking reference",offerDefault:"🎁 ₹100 off on screen replacement — book today",revH:"⭐ Customer Reviews",revSub:"Genuine reviews from customers, shared after their repair.",revLoading:"Loading reviews…",revFormH:"Share your review",name2:"Your name",eName2:"Please enter your name",revService:"Which service did you use?",revStars:"Your rating",eStars:"Please select a star rating",revText:"Your review",revTextPh:"How was your repair experience?",eRevText:"Please write a few words",revSubmit:"⭐ Submit Review",revNone:"Our first reviews are on the way — yours could be the first!",revThanks:"Thank you! Your review has been received. 🙏 It will appear on the website once Ravi approves it.",revFail:"Your review could not be sent just now. Please try again in a little while, or share it with Ravi on WhatsApp.",revCount:"reviews",revSending:"Sending…",upiTitle:"Pay by UPI Scanner",upiNote:"Please pay only after your repair is complete — do not pay now.",upiScan:"Scan this QR code with any UPI app (Google Pay / PhonePe / Paytm)",upiCopy:"Copy UPI ID",upiCopied:"UPI ID copied ✓",upiPayBtn:"📱 Pay with UPI App",upiAmt:"Amount",payOnline:"📱 Online (UPI)",payCash:"💵 Cash",orChooseDate:"Or choose a date",chatLabel:"Chat",chatClose:"Close chat"},
-hi:{tagline:"घर बैठे मरम्मत सेवा",tagline2:"घर बैठे मरम्मत सेवा",heroH:"घर बैठे मोबाइल मरम्मत",heroP:"स्क्रीन, बैटरी, चार्जिंग या सॉफ़्टवेयर — दुकान जाने की आवश्यकता नहीं है। आपके फ़ोन की मरम्मत आपके घर पर, आपके सामने की जाती है। भुगतान मरम्मत पूरी होने के बाद ही करें।",bookNow:"मरम्मत बुक करें",bookNow2:"मरम्मत बुक करें",callNow:"📞 अभी कॉल करें",callNow2:"📞 कॉल करें",b1:"🏠 घर पर सेवा",b2:"💵 मरम्मत के बाद भुगतान",b3:"🛡️ 7 दिन की सेवा गारंटी",svcH:"सेवाएँ और मूल्य",svcSub:"सेवा शुल्क नीचे दिया गया है। पुर्ज़ों (जैसे स्क्रीन या बैटरी) का मूल्य अलग से लगेगा, और कोई भी पुर्ज़ा लगाने से पहले कुल खर्च आपको स्पष्ट रूप से बताया जाएगा।",bookH:"अपनी मरम्मत बुक करें",bookSub:"फ़ॉर्म भरें — आपकी बुकिंग सीधे रवि के WhatsApp पर भेजी जाएगी।",name:"आपका नाम",mobile:"मोबाइल नंबर",brand:"फ़ोन का ब्रांड",model:"फ़ोन का मॉडल",modelHint:"खोजने के लिए लिखना शुरू करें। यदि आपका मॉडल सूची में न हो, तो बस उसका नाम लिख दें।",colour:"फ़ोन का रंग",colourPh:"या रंग लिखें (जैसे: नीला)",service:"आवश्यक सेवा",problem:"समस्या का विवरण (वैकल्पिक)",problemPh:"जैसे: स्क्रीन टूट गई है, लेकिन टच काम कर रहा है",locBtn:"📍 मेरी लोकेशन का उपयोग करें",locHint:"लोकेशन साझा करने से रवि को आपका घर आसानी से मिलेगा। लोकेशन के बिना भी बुकिंग हो जाएगी — बस अपना पता भर दें।",address:"पूरा पता",landmark:"नज़दीकी पहचान चिह्न (वैकल्पिक)",landmarkPh:"जैसे: बस स्टैंड के पास",city:"शहर",state:"राज्य",pin:"पिन कोड",prefDate:"पसंदीदा तिथि",prefTime:"पसंदीदा समय",payMode:"भुगतान का तरीका",payHint:"भुगतान मरम्मत पूरी होने के बाद ही करना है।",submit:"💬 WhatsApp पर बुकिंग भेजें",howH:"यह कैसे काम करता है",howSub:"केवल चार आसान चरण।",s1t:"मरम्मत बुक करें",s1p:"फ़ॉर्म भरें, या कॉल करें या WhatsApp पर संदेश भेजें।",s2t:"हम आपकी बुकिंग की पुष्टि करेंगे",s2p:"समय और कुल खर्च WhatsApp पर स्पष्ट रूप से बताया जाएगा।",s3t:"घर पर मरम्मत",s3p:"आपके फ़ोन की मरम्मत आपके घर पर, आपके सामने होगी।",s4t:"बाद में भुगतान करें",s4p:"काम पूरा होने के बाद नकद या ऑनलाइन भुगतान करें।",eName:"कृपया अपना नाम लिखें",ePhone:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें",eBrand:"कृपया फ़ोन का ब्रांड चुनें",eModel:"कृपया फ़ोन का मॉडल लिखें",eService:"कृपया सेवा चुनें",eAddress:"कृपया अपना पता लिखें",eCity:"कृपया अपना शहर लिखें",eState:"कृपया अपना राज्य चुनें",ePin:"कृपया सही 6 अंकों का पिन कोड लिखें",eDate:"कृपया आज या आने वाली कोई तिथि चुनें",eTime:"कृपया समय चुनें",ePay:"कृपया ऑनलाइन या नकद चुनें",copyNum:"नंबर कॉपी करें",copied:"नंबर कॉपी हो गया ✓",close:"बंद करें",send:"भेजें",chatPh:"अपना प्रश्न लिखें…",selectBrand:"ब्रांड चुनें",selectState:"राज्य चुनें",selectService:"सेवा चुनें",partsExtra:"पुर्ज़े अलग से",starting:"से शुरू",today:"आज",tomorrow:"कल",dayAfter:"परसों",callTitle:"रवि को कॉल करें?",waTitle:"WhatsApp खोलें?",callBtn:"📞 अभी कॉल करें",waBtn:"💬 WhatsApp खोलें",locWait:"आपकी लोकेशन खोजी जा रही है… कृपया अनुमति दें।",locOk:"✓ लोकेशन मिल गई",locDenied:"लोकेशन की अनुमति बंद है। कृपया ब्राउज़र सेटिंग में इस वेबसाइट के लिए लोकेशन की अनुमति दें और पुनः प्रयास करें। अथवा केवल अपना पता और नज़दीकी पहचान चिह्न भर दें — आपकी बुकिंग फिर भी हो जाएगी।",locFail:"आपकी लोकेशन नहीं मिल सकी। कोई बात नहीं — बस अपना पता और नज़दीकी पहचान चिह्न भर दें, आपकी बुकिंग हो जाएगी।",locNo:"इस ब्राउज़र में लोकेशन उपलब्ध नहीं है। बुकिंग पूरी करने के लिए कृपया अपना पता और नज़दीकी पहचान चिह्न भर दें।",confirmH:"आपकी बुकिंग तैयार है! ✓",confirmP:"WhatsApp खुल गया होगा — कृपया वहाँ 'भेजें' दबाएँ। रवि के WhatsApp पर उत्तर देने के बाद ही आपकी बुकिंग की पुष्टि होगी।",copyDetails:"बुकिंग विवरण कॉपी करें",detailsCopied:"विवरण कॉपी हो गया ✓",trackH:"📦 अपना ऑर्डर ट्रैक करें",trackSub:"बुकिंग के बाद मिला बुकिंग संदर्भ नंबर और अपना मोबाइल नंबर डालकर अपने ऑर्डर की स्थिति देखें।",trackRefL:"बुकिंग संदर्भ नंबर",mobile2:"मोबाइल नंबर",trackBtn:"स्थिति देखें",trackLink:"📦 अपना ऑर्डर ट्रैक करें",trackWait:"स्थिति देखी जा रही है…",trackNeed:"कृपया बुकिंग संदर्भ नंबर और सही 10 अंकों का मोबाइल नंबर डालें।",trackNotFound:"इस संदर्भ नंबर और मोबाइल नंबर पर कोई बुकिंग नहीं मिली। कृपया दोनों की जाँच करके पुनः प्रयास करें, या WhatsApp पर रवि से संपर्क करें।",trackSoon:"ऑर्डर ट्रैकिंग शीघ्र उपलब्ध होगी। तब तक कृपया WhatsApp पर रवि से अपनी स्थिति पूछें और बुकिंग संदर्भ नंबर साझा करें।",stNew:"बुकिंग मिल गई है",stNewD:"रवि शीघ्र पुष्टि करेंगे",stAccepted:"ऑर्डर स्वीकार कर लिया गया है",stAcceptedD:"रवि ने आपकी बुकिंग स्वीकार कर ली है",stOnWay:"रवि रास्ते में हैं",stOnWayD:"वे शीघ्र आपके पास पहुँचेंगे",stRepairing:"मरम्मत चल रही है",stRepairingD:"आपके फ़ोन की मरम्मत की जा रही है",stCompleted:"मरम्मत पूरी हो गई ✓",stCompletedD:"काम पूरा हो गया है। धन्यवाद!",stCancelled:"ऑर्डर रद्द कर दिया गया है",stCancelledD:"किसी सहायता के लिए कृपया WhatsApp पर रवि से संपर्क करें।",payReceived:"💰 भुगतान मिल गया है — धन्यवाद!",payPending:"💵 भुगतान बाकी है — मरम्मत के बाद देना है।",amtLabel:"कुल राशि",svcLabel:"सेवा",dateLabel:"तिथि / समय",refLabel:"बुकिंग संदर्भ नंबर",offerDefault:"🎁 स्क्रीन बदलने पर ₹100 की छूट — आज ही बुक करें",revH:"⭐ ग्राहकों की समीक्षाएँ",revSub:"ग्राहकों की वास्तविक समीक्षाएँ, उनकी मरम्मत के बाद साझा की गईं।",revLoading:"समीक्षाएँ लोड हो रही हैं…",revFormH:"अपनी समीक्षा साझा करें",name2:"आपका नाम",eName2:"कृपया अपना नाम लिखें",revService:"आपने कौन-सी सेवा ली थी?",revStars:"आपकी रेटिंग",eStars:"कृपया स्टार रेटिंग चुनें",revText:"आपकी समीक्षा",revTextPh:"मरम्मत का अनुभव कैसा रहा?",eRevText:"कृपया कुछ शब्द लिखें",revSubmit:"⭐ समीक्षा भेजें",revNone:"हमारी पहली समीक्षाएँ शीघ्र आ रही हैं — पहली समीक्षा आपकी हो सकती है!",revThanks:"धन्यवाद! आपकी समीक्षा मिल गई है। 🙏 रवि के स्वीकृत करने के बाद यह वेबसाइट पर दिखाई देगी।",revFail:"आपकी समीक्षा अभी नहीं भेजी जा सकी। कृपया कुछ समय बाद पुनः प्रयास करें, या WhatsApp पर रवि को साझा करें।",revCount:"समीक्षाएँ",revSending:"भेजा जा रहा है…",upiTitle:"UPI स्कैनर द्वारा भुगतान करें",upiNote:"कृपया मरम्मत पूरी होने के बाद ही भुगतान करें — अभी भुगतान न करें।",upiScan:"किसी भी UPI ऐप (Google Pay / PhonePe / Paytm) से यह QR कोड स्कैन करें",upiCopy:"UPI आईडी कॉपी करें",upiCopied:"UPI आईडी कॉपी हो गई ✓",upiPayBtn:"📱 UPI ऐप से भुगतान करें",upiAmt:"राशि",payOnline:"📱 ऑनलाइन (UPI)",payCash:"💵 नकद",orChooseDate:"या कोई तिथि चुनें",chatLabel:"चैट करें",chatClose:"चैट बंद करें"}};
+en:{tagline:"Doorstep Repair Service",tagline2:"Doorstep Repair Service",heroH:"Mobile Repair at Your Home",heroP:"Screen, battery, charging or software — no need to visit a shop. Your phone is repaired at your home, right in front of you. You pay only after the repair is complete.",bookNow:"Book a Repair",bookNow2:"Book a Repair",callNow:"📞 Call Now",callNow2:"📞 Call",b1:"🏠 Doorstep service",b2:"💵 Pay after repair",b3:"🛡️ 7-day service guarantee",svcH:"Services & Prices",svcSub:"Service charges are listed below. The cost of parts (such as a screen or battery) is charged separately, and the total will always be confirmed with you before any part is fitted.",bookH:"Book Your Repair",bookSub:"Fill in the form and your booking will be sent directly to Ravi on WhatsApp.",name:"Your name",mobile:"Mobile number",brand:"Phone brand",model:"Phone model",modelHint:"Start typing to search. If your model is not listed, simply type its name.",colour:"Phone colour",colourPh:"Or type the colour (e.g. Ocean Blue)",service:"Service required",problem:"Problem details (optional)",problemPh:"e.g. The screen is cracked, but the touch is working",locBtn:"📍 Use My Location",locHint:"Sharing your location helps Ravi find your home easily. You can still book without it — just fill in your address.",address:"Full address",landmark:"Landmark (optional)",landmarkPh:"e.g. Near the bus stand",city:"City",state:"State",pin:"PIN code",prefDate:"Preferred date",prefTime:"Preferred time",payMode:"Payment method",payHint:"Payment is due only after the repair is complete.",submit:"💬 Send Booking on WhatsApp",howH:"How It Works",howSub:"Just four simple steps.",s1t:"Book your repair",s1p:"Fill in the form, or call or message on WhatsApp.",s2t:"We confirm your booking",s2p:"The time and total cost are clearly confirmed with you on WhatsApp.",s3t:"Repair at your home",s3p:"Your phone is repaired at your home, in front of you.",s4t:"Pay afterwards",s4p:"Once the work is done, pay by cash or online.",eName:"Please enter your name",ePhone:"Please enter a valid 10-digit mobile number",eBrand:"Please select your phone brand",eModel:"Please enter your phone model",eService:"Please select a service",eAddress:"Please enter your address",eCity:"Please enter your city",eState:"Please select your state",ePin:"Please enter a valid 6-digit PIN code",eDate:"Please choose today or a future date",eTime:"Please choose a time slot",ePay:"Please choose Online or Cash",copyNum:"Copy number",copied:"Number copied ✓",close:"Close",send:"Send",chatPh:"Type your question…",selectBrand:"Select brand",selectState:"Select state",selectService:"Select service",partsExtra:"parts extra",starting:"from",today:"Today",tomorrow:"Tomorrow",dayAfter:"Day after tomorrow",callTitle:"Call Ravi?",waTitle:"Open WhatsApp?",callBtn:"📞 Call now",waBtn:"💬 Open WhatsApp",locWait:"Finding your location… please allow permission.",locOk:"✓ Location received",locDenied:"Location permission is turned off. Please allow Location for this site in your browser settings and try again. Alternatively, simply enter your address and a landmark — your booking will still go through.",locFail:"We could not get your location. No problem — just enter your address and a landmark, and your booking will still go through.",locNo:"Location is not available in this browser. Please enter your address and a landmark to complete your booking.",confirmH:"Your booking is ready! ✓",confirmP:"WhatsApp should now be open — please tap Send there. Your booking will be confirmed once Ravi replies on WhatsApp.",copyDetails:"Copy booking details",detailsCopied:"Details copied ✓",trackH:"📦 Track Your Order",trackSub:"Enter the booking reference you received after booking, along with your mobile number, to see your order status.",trackRefL:"Booking reference",mobile2:"Mobile number",trackBtn:"View Status",trackLink:"📦 Track your order",trackWait:"Checking your status…",trackNeed:"Please enter your booking reference and a valid 10-digit mobile number.",trackNotFound:"No booking was found for this reference and number. Please check both and try again, or message Ravi on WhatsApp.",trackSoon:"Order tracking will be available soon. Until then, please ask Ravi for your status on WhatsApp and share your booking reference.",stNew:"Booking received",stNewD:"Ravi will confirm shortly",stAccepted:"Order accepted",stAcceptedD:"Ravi has accepted your booking",stOnWay:"Ravi is on the way",stOnWayD:"He will reach you shortly",stRepairing:"Repair in progress",stRepairingD:"Your phone is being repaired",stCompleted:"Repair completed ✓",stCompletedD:"The work is done. Thank you!",stCancelled:"Order cancelled",stCancelledD:"If you need any help, please message Ravi on WhatsApp.",payReceived:"💰 Payment received — thank you!",payPending:"💵 Payment is pending — payable after the repair.",amtLabel:"Total amount",svcLabel:"Service",dateLabel:"Date / Time",refLabel:"Booking reference",offerDefault:"🎁 ₹100 off on screen replacement — book today",revH:"⭐ Customer Reviews",revSub:"Genuine reviews from customers, shared after their repair.",revLoading:"Loading reviews…",revFormH:"Share your review",name2:"Your name",eName2:"Please enter your name",revService:"Which service did you use?",revStars:"Your rating",eStars:"Please select a star rating",revText:"Your review",revTextPh:"How was your repair experience?",eRevText:"Please write a few words",revSubmit:"⭐ Submit Review",revNone:"Our first reviews are on the way — yours could be the first!",revThanks:"Thank you! Your review has been received. 🙏 It will appear on the website once Ravi approves it.",revFail:"Your review could not be sent just now. Please try again in a little while, or share it with Ravi on WhatsApp.",revCount:"reviews",revSending:"Sending…",upiTitle:"Pay by UPI Scanner",upiNote:"Please pay only after your repair is complete — do not pay now.",upiScan:"Scan this QR code with any UPI app (Google Pay / PhonePe / Paytm)",upiCopy:"Copy UPI ID",upiCopied:"UPI ID copied ✓",upiPayBtn:"📱 Pay with UPI App",upiAmt:"Amount",payOnline:"📱 Online (UPI)",payCash:"💵 Cash",orChooseDate:"Or choose a date",chatLabel:"Chat",chatClose:"Close chat",shopLink:"🛒 Shop Accessories",shopH:"🛒 Shop Accessories",shopSub:"Genuine accessories delivered to your home. Pay by cash or online after delivery.",shopSub2:"Home delivery — pay after delivery, cash or online.",orderBtn:"🛒 Order",offSuffix:"OFF",shopEmpty:"Products are coming soon. Please check again shortly.",loginBtn:"Login",myOrders:"🧾 My Orders",accountH:"👤 My Account",accountSub:"Login once with your mobile number — your details stay saved and all your orders appear here.",loginTitle:"👤 Customer Login",loginSub:"No password needed — your mobile number is your ID.",continueBtn:"Continue",saveLoginBtn:"Save & Login",hello:"Hello",logout:"Logout",editDetails:"Edit details",loginWelcome:"Welcome back! Your details are saved on this phone.",loginSaved:"You are logged in. Your details will be filled automatically next time.",loginFirstTime:"First time here — please add your name and address once.",loginToSee:"Please login with your mobile number to see your orders here.",ordersEmpty:"No orders yet. Book a repair or order an accessory and it will appear here.",ordersLoading:"Loading your orders…",ordersLocalNote:"Showing orders saved on this phone.",prodOrderH:"🛒 Order Product",qty:"Quantity",total:"Total",phoneModelOpt:"Your phone model (optional)",phoneModelPh:"e.g. Redmi Note 13 — helps us send the right cover/glass",deliveryPayHint:"Payment is due only after delivery.",placeOrder:"💬 Place Order on WhatsApp",orderConfirmP:"Your order details are ready. Please tap Send on WhatsApp — Ravi will confirm your order there.",orderConfirmH:"Your order is ready! ✓"},
+hi:{tagline:"घर बैठे मरम्मत सेवा",tagline2:"घर बैठे मरम्मत सेवा",heroH:"घर बैठे मोबाइल मरम्मत",heroP:"स्क्रीन, बैटरी, चार्जिंग या सॉफ़्टवेयर — दुकान जाने की आवश्यकता नहीं है। आपके फ़ोन की मरम्मत आपके घर पर, आपके सामने की जाती है। भुगतान मरम्मत पूरी होने के बाद ही करें।",bookNow:"मरम्मत बुक करें",bookNow2:"मरम्मत बुक करें",callNow:"📞 अभी कॉल करें",callNow2:"📞 कॉल करें",b1:"🏠 घर पर सेवा",b2:"💵 मरम्मत के बाद भुगतान",b3:"🛡️ 7 दिन की सेवा गारंटी",svcH:"सेवाएँ और मूल्य",svcSub:"सेवा शुल्क नीचे दिया गया है। पुर्ज़ों (जैसे स्क्रीन या बैटरी) का मूल्य अलग से लगेगा, और कोई भी पुर्ज़ा लगाने से पहले कुल खर्च आपको स्पष्ट रूप से बताया जाएगा।",bookH:"अपनी मरम्मत बुक करें",bookSub:"फ़ॉर्म भरें — आपकी बुकिंग सीधे रवि के WhatsApp पर भेजी जाएगी।",name:"आपका नाम",mobile:"मोबाइल नंबर",brand:"फ़ोन का ब्रांड",model:"फ़ोन का मॉडल",modelHint:"खोजने के लिए लिखना शुरू करें। यदि आपका मॉडल सूची में न हो, तो बस उसका नाम लिख दें।",colour:"फ़ोन का रंग",colourPh:"या रंग लिखें (जैसे: नीला)",service:"आवश्यक सेवा",problem:"समस्या का विवरण (वैकल्पिक)",problemPh:"जैसे: स्क्रीन टूट गई है, लेकिन टच काम कर रहा है",locBtn:"📍 मेरी लोकेशन का उपयोग करें",locHint:"लोकेशन साझा करने से रवि को आपका घर आसानी से मिलेगा। लोकेशन के बिना भी बुकिंग हो जाएगी — बस अपना पता भर दें।",address:"पूरा पता",landmark:"नज़दीकी पहचान चिह्न (वैकल्पिक)",landmarkPh:"जैसे: बस स्टैंड के पास",city:"शहर",state:"राज्य",pin:"पिन कोड",prefDate:"पसंदीदा तिथि",prefTime:"पसंदीदा समय",payMode:"भुगतान का तरीका",payHint:"भुगतान मरम्मत पूरी होने के बाद ही करना है।",submit:"💬 WhatsApp पर बुकिंग भेजें",howH:"यह कैसे काम करता है",howSub:"केवल चार आसान चरण।",s1t:"मरम्मत बुक करें",s1p:"फ़ॉर्म भरें, या कॉल करें या WhatsApp पर संदेश भेजें।",s2t:"हम आपकी बुकिंग की पुष्टि करेंगे",s2p:"समय और कुल खर्च WhatsApp पर स्पष्ट रूप से बताया जाएगा।",s3t:"घर पर मरम्मत",s3p:"आपके फ़ोन की मरम्मत आपके घर पर, आपके सामने होगी।",s4t:"बाद में भुगतान करें",s4p:"काम पूरा होने के बाद नकद या ऑनलाइन भुगतान करें।",eName:"कृपया अपना नाम लिखें",ePhone:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें",eBrand:"कृपया फ़ोन का ब्रांड चुनें",eModel:"कृपया फ़ोन का मॉडल लिखें",eService:"कृपया सेवा चुनें",eAddress:"कृपया अपना पता लिखें",eCity:"कृपया अपना शहर लिखें",eState:"कृपया अपना राज्य चुनें",ePin:"कृपया सही 6 अंकों का पिन कोड लिखें",eDate:"कृपया आज या आने वाली कोई तिथि चुनें",eTime:"कृपया समय चुनें",ePay:"कृपया ऑनलाइन या नकद चुनें",copyNum:"नंबर कॉपी करें",copied:"नंबर कॉपी हो गया ✓",close:"बंद करें",send:"भेजें",chatPh:"अपना प्रश्न लिखें…",selectBrand:"ब्रांड चुनें",selectState:"राज्य चुनें",selectService:"सेवा चुनें",partsExtra:"पुर्ज़े अलग से",starting:"से शुरू",today:"आज",tomorrow:"कल",dayAfter:"परसों",callTitle:"रवि को कॉल करें?",waTitle:"WhatsApp खोलें?",callBtn:"📞 अभी कॉल करें",waBtn:"💬 WhatsApp खोलें",locWait:"आपकी लोकेशन खोजी जा रही है… कृपया अनुमति दें।",locOk:"✓ लोकेशन मिल गई",locDenied:"लोकेशन की अनुमति बंद है। कृपया ब्राउज़र सेटिंग में इस वेबसाइट के लिए लोकेशन की अनुमति दें और पुनः प्रयास करें। अथवा केवल अपना पता और नज़दीकी पहचान चिह्न भर दें — आपकी बुकिंग फिर भी हो जाएगी।",locFail:"आपकी लोकेशन नहीं मिल सकी। कोई बात नहीं — बस अपना पता और नज़दीकी पहचान चिह्न भर दें, आपकी बुकिंग हो जाएगी।",locNo:"इस ब्राउज़र में लोकेशन उपलब्ध नहीं है। बुकिंग पूरी करने के लिए कृपया अपना पता और नज़दीकी पहचान चिह्न भर दें।",confirmH:"आपकी बुकिंग तैयार है! ✓",confirmP:"WhatsApp खुल गया होगा — कृपया वहाँ 'भेजें' दबाएँ। रवि के WhatsApp पर उत्तर देने के बाद ही आपकी बुकिंग की पुष्टि होगी।",copyDetails:"बुकिंग विवरण कॉपी करें",detailsCopied:"विवरण कॉपी हो गया ✓",trackH:"📦 अपना ऑर्डर ट्रैक करें",trackSub:"बुकिंग के बाद मिला बुकिंग संदर्भ नंबर और अपना मोबाइल नंबर डालकर अपने ऑर्डर की स्थिति देखें।",trackRefL:"बुकिंग संदर्भ नंबर",mobile2:"मोबाइल नंबर",trackBtn:"स्थिति देखें",trackLink:"📦 अपना ऑर्डर ट्रैक करें",trackWait:"स्थिति देखी जा रही है…",trackNeed:"कृपया बुकिंग संदर्भ नंबर और सही 10 अंकों का मोबाइल नंबर डालें।",trackNotFound:"इस संदर्भ नंबर और मोबाइल नंबर पर कोई बुकिंग नहीं मिली। कृपया दोनों की जाँच करके पुनः प्रयास करें, या WhatsApp पर रवि से संपर्क करें।",trackSoon:"ऑर्डर ट्रैकिंग शीघ्र उपलब्ध होगी। तब तक कृपया WhatsApp पर रवि से अपनी स्थिति पूछें और बुकिंग संदर्भ नंबर साझा करें।",stNew:"बुकिंग मिल गई है",stNewD:"रवि शीघ्र पुष्टि करेंगे",stAccepted:"ऑर्डर स्वीकार कर लिया गया है",stAcceptedD:"रवि ने आपकी बुकिंग स्वीकार कर ली है",stOnWay:"रवि रास्ते में हैं",stOnWayD:"वे शीघ्र आपके पास पहुँचेंगे",stRepairing:"मरम्मत चल रही है",stRepairingD:"आपके फ़ोन की मरम्मत की जा रही है",stCompleted:"मरम्मत पूरी हो गई ✓",stCompletedD:"काम पूरा हो गया है। धन्यवाद!",stCancelled:"ऑर्डर रद्द कर दिया गया है",stCancelledD:"किसी सहायता के लिए कृपया WhatsApp पर रवि से संपर्क करें।",payReceived:"💰 भुगतान मिल गया है — धन्यवाद!",payPending:"💵 भुगतान बाकी है — मरम्मत के बाद देना है।",amtLabel:"कुल राशि",svcLabel:"सेवा",dateLabel:"तिथि / समय",refLabel:"बुकिंग संदर्भ नंबर",offerDefault:"🎁 स्क्रीन बदलने पर ₹100 की छूट — आज ही बुक करें",revH:"⭐ ग्राहकों की समीक्षाएँ",revSub:"ग्राहकों की वास्तविक समीक्षाएँ, उनकी मरम्मत के बाद साझा की गईं।",revLoading:"समीक्षाएँ लोड हो रही हैं…",revFormH:"अपनी समीक्षा साझा करें",name2:"आपका नाम",eName2:"कृपया अपना नाम लिखें",revService:"आपने कौन-सी सेवा ली थी?",revStars:"आपकी रेटिंग",eStars:"कृपया स्टार रेटिंग चुनें",revText:"आपकी समीक्षा",revTextPh:"मरम्मत का अनुभव कैसा रहा?",eRevText:"कृपया कुछ शब्द लिखें",revSubmit:"⭐ समीक्षा भेजें",revNone:"हमारी पहली समीक्षाएँ शीघ्र आ रही हैं — पहली समीक्षा आपकी हो सकती है!",revThanks:"धन्यवाद! आपकी समीक्षा मिल गई है। 🙏 रवि के स्वीकृत करने के बाद यह वेबसाइट पर दिखाई देगी।",revFail:"आपकी समीक्षा अभी नहीं भेजी जा सकी। कृपया कुछ समय बाद पुनः प्रयास करें, या WhatsApp पर रवि को साझा करें।",revCount:"समीक्षाएँ",revSending:"भेजा जा रहा है…",upiTitle:"UPI स्कैनर द्वारा भुगतान करें",upiNote:"कृपया मरम्मत पूरी होने के बाद ही भुगतान करें — अभी भुगतान न करें।",upiScan:"किसी भी UPI ऐप (Google Pay / PhonePe / Paytm) से यह QR कोड स्कैन करें",upiCopy:"UPI आईडी कॉपी करें",upiCopied:"UPI आईडी कॉपी हो गई ✓",upiPayBtn:"📱 UPI ऐप से भुगतान करें",upiAmt:"राशि",payOnline:"📱 ऑनलाइन (UPI)",payCash:"💵 नकद",orChooseDate:"या कोई तिथि चुनें",chatLabel:"चैट करें",chatClose:"चैट बंद करें",shopLink:"🛒 एक्सेसरीज़ खरीदें",shopH:"🛒 मोबाइल एक्सेसरीज़",shopSub:"असली एक्सेसरीज़ आपके घर तक पहुँचाई जाएँगी। डिलीवरी के बाद नकद या ऑनलाइन भुगतान करें।",shopSub2:"घर पर डिलीवरी — डिलीवरी के बाद भुगतान करें, नकद या ऑनलाइन।",orderBtn:"🛒 ऑर्डर करें",offSuffix:"छूट",shopEmpty:"उत्पाद जल्द आ रहे हैं। कृपया कुछ समय बाद फिर देखें।",loginBtn:"लॉगिन करें",myOrders:"🧾 मेरे ऑर्डर",accountH:"👤 मेरा खाता",accountSub:"अपने मोबाइल नंबर से एक बार लॉगिन करें — आपकी जानकारी सेव रहेगी और आपके सभी ऑर्डर यहाँ दिखाई देंगे।",loginTitle:"👤 ग्राहक लॉगिन",loginSub:"पासवर्ड की आवश्यकता नहीं है — आपका मोबाइल नंबर ही आपकी पहचान है।",continueBtn:"आगे बढ़ें",saveLoginBtn:"सेव करके लॉगिन करें",hello:"नमस्ते",logout:"लॉगआउट",editDetails:"जानकारी बदलें",loginWelcome:"पुनः स्वागत है! आपकी जानकारी इस फ़ोन में सेव है।",loginSaved:"आप लॉगिन हो गए हैं। अगली बार आपकी जानकारी अपने आप भर जाएगी।",loginFirstTime:"पहली बार आए हैं — कृपया अपना नाम और पता एक बार जोड़ दें।",loginToSee:"अपने ऑर्डर यहाँ देखने के लिए कृपया अपने मोबाइल नंबर से लॉगिन करें।",ordersEmpty:"अभी कोई ऑर्डर नहीं है। मरम्मत बुक करें या एक्सेसरी ऑर्डर करें, वह यहाँ दिखाई देगा।",ordersLoading:"आपके ऑर्डर लोड हो रहे हैं…",ordersLocalNote:"इस फ़ोन में सेव ऑर्डर दिखाए जा रहे हैं।",prodOrderH:"🛒 उत्पाद ऑर्डर करें",qty:"मात्रा",total:"कुल राशि",phoneModelOpt:"आपके फ़ोन का मॉडल (वैकल्पिक)",phoneModelPh:"जैसे Redmi Note 13 — सही कवर/ग्लास भेजने में सहायता मिलेगी",deliveryPayHint:"भुगतान केवल डिलीवरी के बाद करना है।",placeOrder:"💬 WhatsApp पर ऑर्डर करें",orderConfirmP:"आपके ऑर्डर का विवरण तैयार है। कृपया WhatsApp पर 'भेजें' दबाएँ — रवि वहाँ आपके ऑर्डर की पुष्टि करेंगे।",orderConfirmH:"आपका ऑर्डर तैयार है! ✓"}};
 const FAQ=[
 {q:{en:"What are your prices?",hi:"आपके मूल्य क्या हैं?"},a:{en:"",hi:""}},
 {q:{en:"Do you provide doorstep service?",hi:"क्या आप घर पर सेवा देते हैं?"},a:{en:"Yes. Your phone is repaired at your home, right in front of you. Please book from this page or call 81467 66541.",hi:"हाँ। आपके फ़ोन की मरम्मत आपके घर पर, आपके सामने की जाती है। कृपया इस पृष्ठ से बुकिंग करें या 81467 66541 पर कॉल करें।"}},
@@ -499,7 +603,8 @@ function applyLang(){
  const cp=$("chatPanel");if(cp)cp.setAttribute("aria-label",t("chatLabel"));
  const cc=$("chatClose");if(cc)cc.setAttribute("aria-label",t("chatClose"));
  document.querySelectorAll("[data-pay]").forEach(b=>{b.textContent=b.dataset.pay.indexOf("Online")===0?t("payOnline"):t("payCash")});
- [applyBanner,renderServices,fillSelects,renderDates,renderChat,fillRevServices,renderReviews,renderUpiBox,renderSwatches].forEach(fn=>{try{fn()}catch(_){}});
+ document.querySelectorAll("[data-ppay]").forEach(b=>{b.textContent=b.dataset.ppay.indexOf("Online")===0?t("payOnline"):t("payCash")});
+ [applyBanner,renderServices,renderProducts,renderLoginBtn,renderAccount,fillSelects,renderDates,renderChat,fillRevServices,renderReviews,renderUpiBox,renderSwatches].forEach(fn=>{try{fn()}catch(_){}});
  if(lastTrack){try{renderTrack(lastTrack)}catch(_){}}
 }
 function visibleServices(){const v=SERVICES.filter(x=>x.on!==false);return v.length?v:SERVICES}
@@ -626,6 +731,7 @@ $("bookForm").addEventListener("submit",e=>{
  <button type="button" class="btn btn-ghost" id="copyBtn">${t("copyDetails")}</button></div>`;
  $("copyBtn").onclick=async ev=>{try{await navigator.clipboard.writeText(lastMsg);ev.target.textContent=t("detailsCopied")}catch(_){}};
  if(sb&&insertedRef!==lastRef){insertedRef=lastRef;try{sb.from("bookings").insert({ref:lastRef,customer_name:name,phone:"+91"+phone,brand:brand,model:model,colour:colour||null,service:svc.db||svc.id,problem:problem||null,address:address,city:city,state:state,pin:pin,landmark:landmark||null,maps_link:loc?"https://www.google.com/maps?q="+loc.lat+","+loc.lng:null,preferred_date:selDate,preferred_time:selTime,payment_mode:selPay.indexOf("Online")===0?"online":"cash"}).then(r=>{if(r&&r.error)insertedRef=""}).catch(()=>{insertedRef=""})}catch(_){insertedRef=""}}
+ try{saveProfile({phone:phone,name:name,address:address,city:city,state:state,pin:pin});saveLocalRef(lastRef,phone,svc.en);myOrdersCache=null;renderAccount()}catch(_){}
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lastMsg)}`,"_blank");
  box.scrollIntoView({behavior:"smooth"});
 });
@@ -696,6 +802,296 @@ $("trackBtn").onclick=async()=>{
 $("trackRef").addEventListener("keydown",e=>{if(e.key==="Enter")$("trackBtn").click()});
 $("trackPhone").addEventListener("keydown",e=>{if(e.key==="Enter")$("trackBtn").click()});
 
+/* ---- shop (products from settings, admin controlled) + customer login ----
+   Login: mobile number hi ID hai (OTP baad mein). Details phone mein save
+   hoti hain aur Supabase customers table mein bhi (SQL chalne ke baad).
+   SQL se pehle bhi sab chalta hai: My Orders phone mein save refs se. */
+const DEFAULT_PRODUCTS=[
+{id:"glass",name_en:"Tempered Glass",name_hi:"टेम्पर्ड ग्लास",price:149,mrp:299,on:true,emoji:"🛡️"},
+{id:"cover",name_en:"Mobile Cover",name_hi:"मोबाइल कवर",price:299,mrp:499,on:true,emoji:"📱"},
+{id:"charger",name_en:"Fast Charger",name_hi:"फ़ास्ट चार्जर",price:399,mrp:799,on:true,emoji:"⚡"},
+{id:"cable",name_en:"USB Cable",name_hi:"USB केबल",price:199,mrp:399,on:true,emoji:"🔌"},
+{id:"earbuds",name_en:"Wireless Earbuds",name_hi:"वायरलेस ईयरबड्स",price:999,mrp:1999,on:true,emoji:"🎧"},
+{id:"neckband",name_en:"Neckband",name_hi:"नेकबैंड",price:599,mrp:999,on:true,emoji:"🎵"}];
+let PRODUCTS=DEFAULT_PRODUCTS.slice();
+function normProduct(v){
+ if(!v||typeof v!=="object")return null;
+ const name_en=String(v.name_en||v.name||"").trim();if(!name_en)return null;
+ return {id:String(v.id||name_en.toLowerCase().replace(/[^a-z0-9]+/g,"-")),
+  name_en:name_en,name_hi:String(v.name_hi||name_en).trim()||name_en,
+  price:Math.max(0,Number(v.price)||0),mrp:Math.max(0,Number(v.mrp)||0),
+  on:v.on!==false,emoji:String(v.emoji||"🛍️").slice(0,4)};
+}
+function prodName(p){return lang==="hi"?(p.name_hi||p.name_en):p.name_en}
+function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function renderProducts(){
+ const grid=$("prodGrid");if(!grid)return;
+ const list=PRODUCTS.filter(p=>p.on!==false);
+ if(!list.length){grid.innerHTML=`<div class="shopempty" style="grid-column:1/-1">${esc(t("shopEmpty"))}</div>`;return}
+ grid.innerHTML=list.map(p=>{
+  const off=p.mrp>p.price&&p.price>0?Math.round((1-p.price/p.mrp)*100):0;
+  return `<div class="prod"><div class="pic" aria-hidden="true">${esc(p.emoji||"🛍️")}</div>
+  <b>${esc(prodName(p))}</b>
+  <div class="ppr"><span class="now">${inr(p.price)}</span>${p.mrp>p.price?`<span class="mrp">${inr(p.mrp)}</span>`:""}${off?`<span class="off">${off}% ${esc(t("offSuffix"))}</span>`:""}</div>
+  <button type="button" class="btn btn-orange" data-prod="${esc(p.id)}">${esc(t("orderBtn"))}</button></div>`;
+ }).join("");
+ grid.querySelectorAll("[data-prod]").forEach(b=>b.onclick=()=>openOrder(b.dataset.prod));
+}
+/* ---- customer profile (localStorage + Supabase customers RPC) ---- */
+let profile=null;
+try{profile=JSON.parse(localStorage.getItem("rmrProfile")||"null")}catch(_){profile=null}
+if(profile&&!normPhone(String(profile.phone||"")))profile=null;
+function saveProfile(p,skipRemote){
+ if(!p||!normPhone(String(p.phone||"")))return;
+ profile={phone:normPhone(String(p.phone)),name:String(p.name||"").trim(),
+  address:String(p.address||"").trim(),city:String(p.city||"").trim(),
+  state:String(p.state||(profile&&profile.state)||"").trim(),pin:String(p.pin||"").trim()};
+ try{localStorage.setItem("rmrProfile",JSON.stringify(profile))}catch(_){}
+ if(sb&&!skipRemote){try{sb.rpc("upsert_customer",{p_phone:profile.phone,p_name:profile.name,p_address:profile.address,p_city:profile.city,p_pin:profile.pin}).then(()=>{},()=>{})}catch(_){}}
+ renderLoginBtn();prefillForms();
+}
+function saveLocalRef(ref,phone,service){
+ try{
+  const arr=JSON.parse(localStorage.getItem("rmrMyRefs")||"[]");
+  if(!arr.some(x=>x.ref===ref))arr.unshift({ref:ref,phone:phone,service:service||"",date:new Date().toISOString()});
+  localStorage.setItem("rmrMyRefs",JSON.stringify(arr.slice(0,30)));
+ }catch(_){}
+}
+function prefillForms(){
+ if(!profile)return;
+ const fill=(id,v)=>{const el=$(id);if(el&&v&&!el.value)el.value=v};
+ fill("name",profile.name);fill("phone",profile.phone);fill("address",profile.address);
+ fill("city",profile.city);fill("pin",profile.pin);
+ if(profile.state&&$("state")&&!$("state").value)$("state").value=profile.state;
+ fill("ordName",profile.name);fill("ordPhone",profile.phone);fill("ordAddress",profile.address);
+ fill("ordCity",profile.city);fill("ordPin",profile.pin);
+ fill("trackPhone",profile.phone);fill("revName",profile.name);
+}
+function renderLoginBtn(){
+ const b=$("acctBtn");if(!b)return;
+ b.innerHTML=profile?`👤 ${esc((profile.name||"").split(" ")[0]||t("myOrders").replace("🧾 ",""))}`
+  :`👤 <span>${esc(t("loginBtn"))}</span>`;
+}
+const STATUS_KEYS={new:"stNew",accepted:"stAccepted",on_the_way:"stOnWay",repairing:"stRepairing",completed:"stCompleted",cancelled:"stCancelled"};
+function orderCardHTML(o){
+ const svc=String(o.service||"");
+ const svcTxt=svc.indexOf("Product: ")===0?(lang==="hi"?"उत्पाद: ":"Product: ")+svc.slice(9):svcName(svc);
+ const when=o.created_at?new Date(o.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+ const amt=o.final_amount!=null&&Number(o.final_amount)>0?` · <b>${inr(o.final_amount)}</b>`:"";
+ const pay=o.payment_status==="received"?t("payReceived"):t("payPending");
+ return `<div class="ordcard"><div class="top"><span class="ref">${esc(o.ref)}</span>
+ <span class="stbadge ${esc(o.status||"new")}">${esc(t(STATUS_KEYS[o.status]||"stNew"))}</span>
+ <small style="color:var(--muted)">${esc(when)}</small></div>
+ <p><b>${esc(svcTxt)}</b>${amt}</p><p>${esc(pay)}</p></div>`;
+}
+let myOrdersCache=null,myOrdersPhone="";
+async function loadMyOrders(){
+ const box=$("myOrdersList");if(!box||!profile)return;
+ if(myOrdersCache&&myOrdersPhone===profile.phone){renderMyOrders(myOrdersCache);return}
+ box.innerHTML=`<p class="hint">${esc(t("ordersLoading"))}</p>`;
+ let rows=null;
+ if(sb){
+  try{
+   const {data,error}=await sb.rpc("my_orders",{p_phone:profile.phone});
+   if(!error&&Array.isArray(data))rows=data;
+  }catch(_){rows=null}
+ }
+ if(rows===null){
+  /* SQL abhi nahi chala: phone mein save refs ko track karke dikhao */
+  let refs=[];try{refs=JSON.parse(localStorage.getItem("rmrMyRefs")||"[]")}catch(_){}
+  refs=refs.filter(x=>x.phone===profile.phone);
+  rows=[];
+  if(sb){
+   for(const r of refs.slice(0,10)){
+    try{
+     const {data,error}=await sb.rpc("track_booking",{p_ref:r.ref,p_phone:profile.phone});
+     if(!error&&data&&data.length)rows.push(data[0]);
+     else rows.push({ref:r.ref,service:r.service,status:"new",payment_status:"pending",created_at:r.date});
+    }catch(_){rows.push({ref:r.ref,service:r.service,status:"new",payment_status:"pending",created_at:r.date})}
+   }
+  }else{
+   rows=refs.map(r=>({ref:r.ref,service:r.service,status:"new",payment_status:"pending",created_at:r.date}));
+  }
+  myOrdersCache=rows;myOrdersPhone=profile.phone;
+  renderMyOrders(rows,true);return;
+ }
+ try{
+   const refs=JSON.parse(localStorage.getItem("rmrMyRefs")||"[]").filter(x=>x.phone===profile.phone);
+   refs.forEach(r=>{if(!rows.some(x=>x.ref===r.ref))rows.unshift({ref:r.ref,service:r.service,status:"new",payment_status:"pending",created_at:r.date})});
+  }catch(_){}
+ myOrdersCache=rows;myOrdersPhone=profile.phone;
+ renderMyOrders(rows,false);
+}
+function renderMyOrders(rows,localOnly){
+ const box=$("myOrdersList");if(!box)return;
+ if(!rows||!rows.length){box.innerHTML=`<p class="hint" style="margin-top:14px">${esc(t("ordersEmpty"))}</p>`;return}
+ box.innerHTML=(localOnly?`<p class="hint" style="margin-top:12px">${esc(t("ordersLocalNote"))}</p>`:"")
+  +rows.map(orderCardHTML).join("");
+}
+function renderAccount(){
+ const box=$("acctBox");if(!box)return;
+ if(!profile){
+  box.innerHTML=`<p style="color:var(--muted);margin-bottom:14px">${esc(t("loginToSee"))}</p>
+  <button type="button" class="btn btn-orange" id="acctLoginBtn" style="width:100%">👤 ${esc(t("loginBtn"))}</button>`;
+  const b=$("acctLoginBtn");if(b)b.onclick=()=>openLogin();
+  return;
+ }
+ const initial=esc((profile.name||"?").trim().charAt(0).toUpperCase()||"?");
+ box.innerHTML=`<div class="accthead"><div class="avatar" aria-hidden="true">${initial}</div>
+ <div><b>${esc(t("hello"))}, ${esc(profile.name||"")}</b><small dir="ltr">+91 ${esc(profile.phone)}</small></div>
+ <div class="sp"></div>
+ <button type="button" class="btn btn-ghost" id="acctEditBtn" style="min-height:48px;padding:10px 16px">${esc(t("editDetails"))}</button>
+ <button type="button" class="btn btn-ghost" id="acctLogoutBtn" style="min-height:48px;padding:10px 16px">${esc(t("logout"))}</button></div>
+ <div id="myOrdersList"></div>`;
+ $("acctEditBtn").onclick=()=>openLogin(true);
+ $("acctLogoutBtn").onclick=()=>{
+  profile=null;myOrdersCache=null;myOrdersPhone="";
+  try{localStorage.removeItem("rmrProfile")}catch(_){}
+  renderLoginBtn();renderAccount();showToast(t("logout"));
+ };
+ loadMyOrders();
+}
+/* ---- login modal ---- */
+let loginStep=1;
+function openLogin(edit){
+ const m=$("loginModal");if(!m)return;
+ loginStep=edit?2:1;
+ $("loginDetails").style.display=edit?"block":"none";
+ $("loginGo").textContent=edit?t("saveLoginBtn"):t("continueBtn");
+ $("loginMsg").textContent="";
+ if(profile){
+  $("loginPhone").value=profile.phone;$("loginName").value=profile.name||"";
+  $("loginAddress").value=profile.address||"";$("loginCity").value=profile.city||"";
+  $("loginPin").value=profile.pin||"";
+ }
+ m.classList.add("open");
+ setTimeout(()=>{try{(edit?$("loginName"):$("loginPhone")).focus()}catch(_){}},60);
+}
+function closeLogin(){$("loginModal").classList.remove("open")}
+$("acctBtn").onclick=()=>{
+ if(profile){document.getElementById("account").scrollIntoView({behavior:"smooth"})}
+ else openLogin();
+};
+$("loginClose").onclick=closeLogin;
+$("loginModal").addEventListener("click",e=>{if(e.target===$("loginModal"))closeLogin()});
+$("loginGo").onclick=async()=>{
+ const phone=normPhone($("loginPhone").value);
+ if(!bad("f-loginPhone",!phone))return;
+ if(loginStep===1){
+  /* pehle phone mein save profile, phir Supabase se (SQL ke baad) */
+  if(profile&&profile.phone===phone){
+   closeLogin();renderLoginBtn();renderAccount();prefillForms();
+   showToast(t("loginWelcome"));
+   document.getElementById("account").scrollIntoView({behavior:"smooth"});return;
+  }
+  $("loginGo").disabled=true;$("loginMsg").textContent=t("ordersLoading");
+  let found=null;
+  if(sb){
+   try{
+    const {data,error}=await sb.rpc("get_customer",{p_phone:phone});
+    if(!error&&data&&data.length)found=data[0];
+   }catch(_){found=null}
+  }
+  $("loginGo").disabled=false;
+  if(found&&found.name){
+   saveProfile({phone:phone,name:found.name,address:found.address,city:found.city,pin:found.pin},true);
+   closeLogin();renderAccount();showToast(t("loginWelcome"));
+   document.getElementById("account").scrollIntoView({behavior:"smooth"});return;
+  }
+  loginStep=2;
+  $("loginDetails").style.display="block";
+  $("loginGo").textContent=t("saveLoginBtn");
+  $("loginMsg").textContent=t("loginFirstTime");
+  setTimeout(()=>{try{$("loginName").focus()}catch(_){}},60);
+  return;
+ }
+ const name=$("loginName").value.trim(),address=$("loginAddress").value.trim(),
+  city=$("loginCity").value.trim(),pin=$("loginPin").value.trim();
+ let ok=true;
+ ok=bad("f-loginName",!name)&&ok;ok=bad("f-loginAddress",!address)&&ok;
+ ok=bad("f-loginCity",!city)&&ok;ok=bad("f-loginPin",!/^[1-9]\d{5}$/.test(pin))&&ok;
+ if(!ok)return;
+ saveProfile({phone:phone,name:name,address:address,city:city,pin:pin});
+ closeLogin();renderAccount();showToast(t("loginSaved"));
+ document.getElementById("account").scrollIntoView({behavior:"smooth"});
+};
+$("loginPhone").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginGo").click()});
+/* ---- product order modal ---- */
+let ordProduct=null,ordQty=1,ordPay="",ordSubmitting=false,ordLastKey="",ordLastRef="";
+function renderOrdSum(){
+ if(!ordProduct)return;
+ $("ordSum").innerHTML=`<div class="pic" aria-hidden="true">${esc(ordProduct.emoji||"🛍️")}</div>
+ <div><b>${esc(prodName(ordProduct))}</b><span class="now">${inr(ordProduct.price)}</span>
+ ${ordProduct.mrp>ordProduct.price?`<span style="color:var(--muted);text-decoration:line-through;margin-left:6px">${inr(ordProduct.mrp)}</span>`:""}</div>`;
+ $("qtyVal").textContent=ordQty;
+ $("ordTotal").textContent=inr(ordProduct.price*ordQty);
+ const ub=$("ordUpiBox");
+ if(ub){ub.innerHTML=(ordPay.indexOf("Online")===0&&upiId)?upiBoxHTML(ordProduct.price*ordQty):"";drawUpiQRs(ub)}
+}
+function openOrder(id){
+ ordProduct=PRODUCTS.find(p=>p.id===id)||null;if(!ordProduct)return;
+ ordQty=1;ordLastKey="";
+ $("ordConfirm").innerHTML="";
+ prefillForms();renderOrdSum();
+ $("orderModal").classList.add("open");
+}
+function closeOrder(){$("orderModal").classList.remove("open")}
+$("ordClose").onclick=closeOrder;
+$("orderModal").addEventListener("click",e=>{if(e.target===$("orderModal"))closeOrder()});
+$("qtyMinus").onclick=()=>{if(ordQty>1){ordQty--;renderOrdSum()}};
+$("qtyPlus").onclick=()=>{if(ordQty<10){ordQty++;renderOrdSum()}};
+document.querySelectorAll("[data-ppay]").forEach(b=>b.onclick=()=>{
+ ordPay=b.dataset.ppay;
+ document.querySelectorAll("[data-ppay]").forEach(x=>x.classList.toggle("sel",x===b));
+ renderOrdSum();
+});
+$("ordSubmit").onclick=()=>{
+ if(ordSubmitting||!ordProduct)return;
+ const name=$("ordName").value.trim(),phone=normPhone($("ordPhone").value),
+  address=$("ordAddress").value.trim(),city=$("ordCity").value.trim(),
+  pin=$("ordPin").value.trim(),model=$("ordModel").value.trim();
+ let ok=true;
+ ok=bad("f-ordName",!name)&&ok;ok=bad("f-ordPhone",!phone)&&ok;
+ ok=bad("f-ordAddress",!address)&&ok;ok=bad("f-ordCity",!city)&&ok;
+ ok=bad("f-ordPin",!/^[1-9]\d{5}$/.test(pin))&&ok;ok=bad("f-ordPay",!ordPay)&&ok;
+ if(!ok){const f=$("orderModal").querySelector(".field.bad input,.field.bad textarea");if(f)f.focus();return}
+ ordSubmitting=true;$("ordSubmit").disabled=true;
+ setTimeout(()=>{ordSubmitting=false;$("ordSubmit").disabled=false},2500);
+ const total=ordProduct.price*ordQty;
+ const key=[ordProduct.id,ordQty,name,phone,address,city,pin,ordPay].join("|");
+ if(key!==ordLastKey){ordLastKey=key;ordLastRef="RMR-"+Math.random().toString(36).slice(2,8).toUpperCase()}
+ const hi=lang==="hi";
+ const lines=hi
+  ?[`🛒 नया उत्पाद ऑर्डर (${ordLastRef})`,"",`नाम: ${name}`,`मोबाइल: +91 ${phone}`,
+    `उत्पाद: ${ordProduct.name_hi||ordProduct.name_en} × ${ordQty}`,`कुल राशि: ${inr(total)}`,
+    model?`फ़ोन मॉडल: ${model}`:null,
+    `पता: ${address}`,`शहर: ${city} - ${pin}`,
+    `भुगतान: ${ordPay.indexOf("Online")===0?"ऑनलाइन (UPI)":"नकद"} (डिलीवरी के बाद)`]
+  :[`🛒 New Product Order (${ordLastRef})`,"",`Name: ${name}`,`Mobile: +91 ${phone}`,
+    `Product: ${ordProduct.name_en} × ${ordQty}`,`Total: ${inr(total)}`,
+    model?`Phone model: ${model}`:null,
+    `Address: ${address}`,`City: ${city} - ${pin}`,
+    `Payment: ${ordPay} (payable after delivery)`];
+ const msg=lines.filter(Boolean).join("\n");
+ const today=new Date();
+ const prefDate=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+ if(sb){try{sb.from("bookings").insert({
+   ref:ordLastRef,customer_name:name,phone:"+91"+phone,brand:"Product",model:ordProduct.name_en,
+   colour:null,service:"Product: "+ordProduct.name_en,
+   problem:`Qty ${ordQty} × ${inr(ordProduct.price)} = ${inr(total)}${model?" · Phone model: "+model:""}`,
+   address:address,city:city,state:(profile&&profile.state)||null,pin:pin,landmark:null,maps_link:null,
+   preferred_date:prefDate,preferred_time:null,
+   payment_mode:ordPay.indexOf("Online")===0?"online":"cash",final_amount:total
+  }).then(()=>{},()=>{})}catch(_){}}
+ try{saveProfile({phone:phone,name:name,address:address,city:city,pin:pin});
+     saveLocalRef(ordLastRef,phone,"Product: "+ordProduct.name_en);
+     myOrdersCache=null;renderAccount()}catch(_){}
+ $("ordConfirm").innerHTML=`<div style="background:#f0fdf4;border:1.5px solid var(--green);border-radius:16px;padding:16px;margin:0 0 14px"><b>${esc(t("orderConfirmH"))}</b><pre style="white-space:pre-wrap;font:inherit;color:var(--muted);margin:10px 0">${esc(msg)}</pre><p>${esc(t("orderConfirmP"))}</p></div>`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+renderProducts();renderLoginBtn();renderAccount();prefillForms();
+
+
 try{const savedLang=localStorage.getItem("rmrLang");if(savedLang==="hi"||savedLang==="en")lang=savedLang}catch(_){}
 /* live settings from Supabase (fallback: hardcoded prices upar wale).
    Cached settings pehle paint se pehle lagte hain, taaki customer ko
@@ -705,6 +1101,9 @@ function applySettings(data){
   data.forEach(row=>{
    if(row.key==="services"&&Array.isArray(row.value)){
     row.value.forEach(v=>{const svc=SERVICES.find(x=>(x.db||x.id)===v.id||x.id===v.id);if(svc){if(typeof v.price==="number"&&v.price>=0)svc.price=v.price;svc.on=v.on!==false}});
+   }
+   if(row.key==="products"&&Array.isArray(row.value)){
+    PRODUCTS=row.value.map(normProduct).filter(Boolean);
    }
    if(row.key==="business"&&row.value){
     const b=row.value;
@@ -723,7 +1122,7 @@ function applySettings(data){
   });
   const sel=$("service").value;
   if(sel&&!visibleServices().some(x=>x.id===sel))$("service").value="";
-  renderServices();fillSelects();renderChat();renderUpiBox();
+  renderServices();renderProducts();fillSelects();renderChat();renderUpiBox();
   if(lastTrack){try{renderTrack(lastTrack)}catch(_){}}
 }
 try{const cachedSettings=JSON.parse(localStorage.getItem("rmrSettings")||"null");if(cachedSettings)applySettings(cachedSettings)}catch(_){}
@@ -809,6 +1208,8 @@ loadSettings();
   }
   [
    ["#services>h2","#services>.sub"],
+   ["#shop>h2","#shop>.sub"],
+   ["#account>h2","#account>.sub",".acctbox"],
    ["#book>h2","#book>.sub","#bookForm"],
    ["#track>h2","#track>.sub",".trackbox"],
    ["#reviews>h2","#reviews>.sub",".revbox"],
@@ -827,6 +1228,7 @@ loadSettings();
    }
   }
   registerDynamic(document.getElementById("svcGrid"),".svc");
+  registerDynamic(document.getElementById("prodGrid"),".prod");
   registerDynamic(document.getElementById("revList"),".revavg,.rev,.revempty");
  }catch(_){/* Animation kabhi booking/content ko block na kare. */}
 })();

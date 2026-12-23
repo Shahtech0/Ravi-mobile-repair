@@ -92,6 +92,14 @@ a{color:var(--blue);font-weight:600}
 .anim .reveal.in{opacity:1;transform:none}
 @media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.wrap{padding:14px 14px 56px}header b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.anim .reveal{opacity:1;transform:none}}
+
+.prodrow{border:1.5px solid var(--border);border-radius:16px;padding:12px;margin:10px 0;background:#fffdf9}
+.prodrow .grid2{display:grid;grid-template-columns:64px 1fr;gap:8px}
+.prodrow .grid3{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:center;margin-top:8px}
+.prodrow input{min-height:48px;padding:10px}
+.prodrow label{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.delbtn{background:#ffe1e2;color:var(--red);border:0;border-radius:12px;width:48px;height:48px;font-size:18px;cursor:pointer}
+@media(max-width:520px){.prodrow .grid3{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -162,10 +170,18 @@ a{color:var(--blue);font-weight:600}
 <p class="muted">Naye reviews pehle yahan aate hain. Approve karoge tabhi customer website par dikhenge.</p>
 <div id="revAdmin"><p class="muted">Load ho raha hai…</p></div>
 
+<h2>👥 Customers</h2>
+<p class="muted">Website par login karne wale customers yahan dikhenge — naam, number, address aur unke orders.</p>
+<div id="custAdmin"><p class="muted">Load ho raha hai…</p></div>
+
 <h2>⚙️ Website Control</h2>
 <div class="card reveal">
 <p class="muted" style="margin-top:0">Yahan price badloge to customer website par apne aap badal jayega. Service band (OFF) karne se wo website par dikhegi nahi.</p>
 <div id="svcEdit"></div>
+<h2 style="margin-top:22px">🛒 Shop Products</h2>
+<p class="muted">Ye products customer website ke Shop section mein dikhenge. Price/MRP badlo, band (OFF) karo ya naya product jodo — phir neeche Save dabao.</p>
+<div id="prodEdit"></div>
+<button type="button" class="btn btn-ghost full" id="addProdBtn">➕ Naya product jodo</button>
 <label for="bizName">Business name</label><input id="bizName">
 <label for="bizPhone">Phone / WhatsApp number</label><input id="bizPhone" inputmode="tel" placeholder="+918146766541">
 <label for="bizUpi">UPI ID</label><input id="bizUpi" placeholder="tumhara@upi">
@@ -189,7 +205,14 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 const SVC_NAMES={screen:"Screen / Display",battery:"Battery",charging:"Charging Pin / Port",speaker_mic:"Speaker / Mic",software:"Software",camera:"Camera",water_damage:"Water Damage",glass_cover:"Tempered Glass + Cover"};
 const STATUS_LABEL={new:"New",accepted:"Accepted",on_the_way:"On the way",repairing:"Repairing",completed:"Completed",cancelled:"Cancelled"};
-let orders=[],settings={services:[],business:{}};
+let orders=[],settings={services:[],business:{},products:null};
+const DEFAULT_PRODUCTS=[
+{id:"glass",name_en:"Tempered Glass",name_hi:"टेम्पर्ड ग्लास",price:149,mrp:299,on:true,emoji:"🛡️"},
+{id:"cover",name_en:"Mobile Cover",name_hi:"मोबाइल कवर",price:299,mrp:499,on:true,emoji:"📱"},
+{id:"charger",name_en:"Fast Charger",name_hi:"फ़ास्ट चार्जर",price:399,mrp:799,on:true,emoji:"⚡"},
+{id:"cable",name_en:"USB Cable",name_hi:"USB केबल",price:199,mrp:399,on:true,emoji:"🔌"},
+{id:"earbuds",name_en:"Wireless Earbuds",name_hi:"वायरलेस ईयरबड्स",price:999,mrp:1999,on:true,emoji:"🎧"},
+{id:"neckband",name_en:"Neckband",name_hi:"नेकबैंड",price:599,mrp:999,on:true,emoji:"🎵"}];
 
 function showAdmin(on){
  $("loginBox").classList.toggle("hidden",on);
@@ -225,7 +248,7 @@ async function loadAll(){
  orders=b.data||[];
  if(s.data)s.data.forEach(r=>{settings[r.key]=r.value});
  $("topMsg").textContent="";
- renderDashboard();renderSales();renderOrders();renderSettings();loadReviews();
+ renderDashboard();renderSales();renderOrders();renderSettings();loadReviews();loadCustomers();
 }
 function isoLocal(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function received(o){return o.payment_status==="received"?Number(o.final_amount||0):0}
@@ -271,14 +294,17 @@ function payLine(o){
 }
 function waMsg(o,kind){
  const name=(o.customer_name||"").split(" ")[0]||"";
- const svc=SVC_NAMES_HI[o.service]||SVC_NAMES[o.service]||o.service||"मरम्मत";
+ const isProd=String(o.service||"").indexOf("Product: ")===0;
+ const svc=isProd?"उत्पाद: "+String(o.service).slice(9):(SVC_NAMES_HI[o.service]||SVC_NAMES[o.service]||o.service||"मरम्मत");
  const track="\n\n📦 अपना ऑर्डर यहाँ ट्रैक करें: "+TRACK_URL+"\nबुकिंग संदर्भ नंबर: "+o.ref;
  const head="नमस्ते "+name+" जी, मैं रवि मोबाइल रिपेयर से रवि बोल रहा हूँ।\n";
  switch(kind){
   case "accepted":return head+"✅ आपकी बुकिंग ("+o.ref+") स्वीकार कर ली गई है — "+svc+"।\nमैं शीघ्र ही WhatsApp पर समय की पुष्टि करूँगा।"+track;
   case "on_the_way":return head+"🛵 मैं आपके घर के लिए निकल गया हूँ ("+o.ref+" — "+svc+")। मैं शीघ्र पहुँचूँगा, कृपया अपना फ़ोन पास रखें।"+track;
   case "repairing":return head+"🔧 आपके फ़ोन की मरम्मत शुरू हो गई है ("+o.ref+" — "+svc+")। कार्य पूरा होते ही मैं आपको सूचित करूँगा।"+track;
-  case "completed":return head+"✅ आपके फ़ोन की मरम्मत पूरी हो गई है ("+o.ref+" — "+svc+")।\n"+payLine(o)+"\n🛡️ इस मरम्मत पर 7 दिन की सेवा गारंटी है — यदि वही समस्या पुनः आए, तो बिना सेवा शुल्क के उसकी जाँच की जाएगी।"+track;
+  case "completed":return isProd
+   ?head+"✅ आपका ऑर्डर पहुँचा दिया गया है ("+o.ref+" — "+svc+")।\n"+payLine(o)+"\nधन्यवाद! 🙏"+track
+   :head+"✅ आपके फ़ोन की मरम्मत पूरी हो गई है ("+o.ref+" — "+svc+")।\n"+payLine(o)+"\n🛡️ इस मरम्मत पर 7 दिन की सेवा गारंटी है — यदि वही समस्या पुनः आए, तो बिना सेवा शुल्क के उसकी जाँच की जाएगी।"+track;
   case "cancelled":return head+"❌ क्षमा चाहता हूँ, आपकी बुकिंग ("+o.ref+" — "+svc+") रद्द करनी पड़ रही है।\nपुनः बुकिंग करने के लिए यह लिंक है: "+TRACK_URL+"\nअथवा कॉल करें: 81467 66541";
   case "pay_received":return head+"💰 आपका भुगतान मिल गया है"+(amtTxt(o)?" ("+amtTxt(o)+")":"")+" — बुकिंग "+o.ref+"। धन्यवाद! 🙏"+track;
   case "pay_pending":return head+"💵 बुकिंग "+o.ref+" का भुगतान"+(amtTxt(o)?" "+amtTxt(o):"")+" अभी बाकी है"+(o.payment_mode==="online"?" (ऑनलाइन UPI)":" (नकद)")+"।\nकृपया अपनी सुविधा अनुसार भुगतान कर दें। धन्यवाद!"+track;
@@ -362,20 +388,106 @@ function renderSettings(){
  const b=settings.business||{};
  $("bizName").value=b.name||"";$("bizPhone").value=b.phone||"";
  $("bizUpi").value=b.upi_id||"";$("bizArea").value=b.area||"";$("bizHours").value=b.hours||"";$("bizBanner").value=b.banner||"";
+ renderProdEdit();
 }
 $("saveSettingsBtn").onclick=async()=>{
  const svcs=(Array.isArray(settings.services)?settings.services:[]).map((s,i)=>({
   id:s.id,price:Number($("svcPrice"+i).value||0),on:$("svcOn"+i).checked
  }));
  const business={name:$("bizName").value.trim(),phone:$("bizPhone").value.trim(),upi_id:$("bizUpi").value.trim(),area:$("bizArea").value.trim(),hours:$("bizHours").value.trim(),banner:$("bizBanner").value.trim()};
+ const products=collectProducts();
+ if(!products){$("setMsg").textContent="Product ka naam aur sahi price bharo, phir save karo.";return}
  $("saveSettingsBtn").disabled=true;$("setMsg").textContent="Save ho raha hai…";
  const r1=await sb.from("settings").upsert({key:"services",value:svcs,updated_at:new Date().toISOString()});
  const r2=r1.error?r1:await sb.from("settings").upsert({key:"business",value:business,updated_at:new Date().toISOString()});
+ const r3=r2.error?r2:await sb.from("settings").upsert({key:"products",value:products,updated_at:new Date().toISOString()});
  $("saveSettingsBtn").disabled=false;
- if(r2.error){$("setMsg").textContent="Save nahi hua: "+r2.error.message;return}
- settings.services=svcs;settings.business=business;
+ if(r3.error){$("setMsg").textContent="Save nahi hua: "+r3.error.message;return}
+ settings.services=svcs;settings.business=business;settings.products=products;
  $("setMsg").textContent="✓ Save ho gaya — customer website par naya price dikhega.";
 };
+
+/* ---- shop products editor (settings key: products) ---- */
+function prodRows(){
+ const list=Array.isArray(settings.products)?settings.products:DEFAULT_PRODUCTS;
+ return list.map(p=>({id:p.id||"",name_en:p.name_en||p.name||"",name_hi:p.name_hi||"",price:p.price==null?"":p.price,mrp:p.mrp==null?"":p.mrp,on:p.on!==false,emoji:p.emoji||"🛍️"}));
+}
+function renderProdEdit(rows){
+ const box=$("prodEdit");if(!box)return;
+ const list=rows||prodRows();
+ box.innerHTML=list.map((p,i)=>`<div class="prodrow" data-i="${i}">
+  <div class="grid2">
+   <div><label>Icon</label><input class="pEmoji" maxlength="4" value="${esc(p.emoji)}" aria-label="Product icon"></div>
+   <div><label>Product name (English)</label><input class="pNameEn" value="${esc(p.name_en)}" placeholder="e.g. Tempered Glass"></div>
+  </div>
+  <label style="margin-top:8px">Product name (Hindi)</label><input class="pNameHi" value="${esc(p.name_hi)}" placeholder="जैसे टेम्पर्ड ग्लास">
+  <div class="grid3">
+   <div><label>Price ₹</label><input class="pPrice" type="number" min="0" inputmode="numeric" value="${esc(p.price)}"></div>
+   <div><label>MRP ₹ (purani price)</label><input class="pMrp" type="number" min="0" inputmode="numeric" value="${esc(p.mrp)}"></div>
+   <label class="switch" aria-label="On off"><input type="checkbox" class="pOn"${p.on?" checked":""}><i></i></label>
+   <button type="button" class="delbtn pDel" aria-label="Product delete karo">🗑️</button>
+  </div>
+  <input type="hidden" class="pId" value="${esc(p.id)}">
+ </div>`).join("")||'<p class="muted">Koi product nahi hai. Neeche se naya product jodo.</p>';
+ box.querySelectorAll(".pDel").forEach(b=>b.onclick=()=>{
+  const rowsNow=collectProducts(true);
+  const idx=Number(b.closest(".prodrow").dataset.i);
+  rowsNow.splice(idx,1);
+  renderProdEdit(rowsNow);
+ });
+}
+function collectProducts(lenient){
+ const rows=[...document.querySelectorAll("#prodEdit .prodrow")];
+ const out=[];
+ for(const r of rows){
+  const name_en=r.querySelector(".pNameEn").value.trim();
+  const price=Number(r.querySelector(".pPrice").value);
+  if(!name_en||!(price>=0)){if(lenient){out.push({id:r.querySelector(".pId").value,name_en:name_en,name_hi:r.querySelector(".pNameHi").value.trim(),price:r.querySelector(".pPrice").value,mrp:r.querySelector(".pMrp").value,on:r.querySelector(".pOn").checked,emoji:r.querySelector(".pEmoji").value.trim()||"🛍️"});continue}return null}
+  out.push({
+   id:r.querySelector(".pId").value||name_en.toLowerCase().replace(/[^a-z0-9]+/g,"-"),
+   name_en:name_en,
+   name_hi:r.querySelector(".pNameHi").value.trim()||name_en,
+   price:price,
+   mrp:Math.max(0,Number(r.querySelector(".pMrp").value)||0),
+   on:r.querySelector(".pOn").checked,
+   emoji:r.querySelector(".pEmoji").value.trim()||"🛍️"
+  });
+ }
+ return out;
+}
+$("addProdBtn").onclick=()=>{
+ const rows=collectProducts(true)||[];
+ rows.push({id:"",name_en:"",name_hi:"",price:"",mrp:"",on:true,emoji:"🛍️"});
+ renderProdEdit(rows);
+ const inputs=document.querySelectorAll("#prodEdit .pNameEn");
+ if(inputs.length)inputs[inputs.length-1].focus();
+};
+/* ---- customers list (customers table; SQL ke baad) ---- */
+let customers=[];
+async function loadCustomers(){
+ const box=$("custAdmin");if(!box||!sb)return;
+ try{
+  const {data,error}=await sb.from("customers").select("*").order("created_at",{ascending:false}).limit(200);
+  if(error){box.innerHTML='<div class="card"><p class="muted">Customers abhi setup nahi hue. Supabase SQL Editor mein <b>supabase-shop-login.sql</b> chalao, phir yahan login karne wale customers dikhenge. Tab tak customer login phone mein hi save hota hai.</p></div>';return}
+  customers=data||[];
+ }catch(_){customers=[]}
+ renderCustomers();
+}
+function renderCustomers(){
+ const box=$("custAdmin");if(!box)return;
+ if(!customers.length){box.innerHTML='<div class="card"><p class="muted">Abhi koi customer login nahi hua. Customer website par login karega to yahan dikhega.</p></div>';return}
+ box.innerHTML=customers.map(c=>{
+  const digits=String(c.phone||"").replace(/\D/g,"").slice(-10);
+  const mine=orders.filter(o=>String(o.phone||"").replace(/\D/g,"").slice(-10)===digits);
+  const spent=mine.reduce((a,o)=>a+received(o),0);
+  return `<article class="order">
+   <p><b>${esc(c.name||"")}</b> · <a href="tel:+91${esc(digits)}" dir="ltr">+91 ${esc(digits)}</a></p>
+   <p>📍 ${esc(c.address||"")}, ${esc(c.city||"")} - ${esc(c.pin||"")}</p>
+   <p>🧾 Orders: <b>${mine.length}</b> · Kamai (received): <b>${inr(spent)}</b></p>
+   <div class="warow"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/91${esc(digits)}">💬 WhatsApp karo</a></div>
+  </article>`;
+ }).join("");
+}
 let reviews=[];
 async function loadReviews(){
  const box=$("revAdmin");if(!box||!sb)return;
