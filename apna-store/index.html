@@ -75,7 +75,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 14px 6px;l
 .backbtn{border:0;background:var(--pl);color:var(--pd);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;flex:0 0 auto}
 .detail-photo{position:relative;margin-top:14px;background:linear-gradient(145deg,#f3efff,#e9e2ff);border:1px solid var(--line);border-radius:24px;height:min(72vw,360px);display:flex;align-items:center;justify-content:center;font-size:118px;overflow:hidden}
 .detail-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.detail-off{position:absolute;top:14px;left:14px;z-index:2;background:var(--p);color:#fff;font-weight:900;padding:7px 11px;border-radius:99px}
+.detail-off{position:absolute;top:12px;left:12px;z-index:2;background:var(--p);color:#fff;font-size:12px;line-height:1;font-weight:900;padding:6px 9px;border-radius:99px;white-space:nowrap;max-width:calc(100% - 24px)}
 .detail-cat{display:inline-block;background:var(--pl);color:var(--pd);font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;margin-top:16px}
 .detail h2{font-size:26px;margin:10px 0 6px;line-height:1.25}.detail-cap{color:var(--mut);line-height:1.6;margin:0 0 14px;font-size:15px}
 .detail-pricebox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -88,6 +88,44 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 14px 6px;l
 .rel-row{display:grid;grid-auto-flow:column;grid-auto-columns:44%;gap:12px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.rel-row::-webkit-scrollbar{display:none}
 .rel-row .card{padding-bottom:16px}.rel-row .price{padding-right:0}
 @media(max-width:380px){.detail-in{padding-left:12px;padding-right:12px}.detail-top{margin:0 -12px;padding:10px 12px}.detail h2{font-size:23px}.detail-photo{font-size:92px}}
+.catstrip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}.catstrip::-webkit-scrollbar{display:none}
+.catitem{flex:0 0 74px;border:0;background:transparent;cursor:pointer;text-align:center;color:var(--mut);font-size:11px;font-weight:800;line-height:1.25;padding:2px 1px}
+.catitem .ci{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 5px;background:#fff;border:1.5px solid var(--line);border-radius:18px;font-size:25px}
+.catitem.on{color:var(--pd)}.catitem.on .ci{background:var(--pl);border-color:var(--p);box-shadow:0 0 0 2px #ddd6fe}
+.carousel{position:relative}.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px}.car-track::-webkit-scrollbar{display:none}
+.car-track .hero{flex:0 0 100%;scroll-snap-align:start;min-height:218px}
+.car-dots{display:flex;justify-content:center;gap:6px;padding:9px 0 2px}.car-dots button{width:7px;height:7px;border:0;border-radius:99px;background:#d6cdea;padding:0;cursor:pointer;transition:all .2s}.car-dots button.on{width:22px;background:var(--p)}
+.deals-row{display:flex;gap:12px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.deals-row::-webkit-scrollbar{display:none}
+.deals-row .card{flex:0 0 44%;max-width:230px}
+.wishbtn{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.96);color:#8b7fb8;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(46,16,101,.10)}
+.wishbtn.on{color:#e11d48;border-color:#fecdd3;background:#fff1f2}
+.detail-wish{top:12px;right:12px;width:44px;height:44px;font-size:25px}
+.acc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:26px 0 16px}
+.acc-hello{font-size:27px;line-height:1.2;font-weight:900;min-width:0;overflow-wrap:anywhere}
+.acc-hello small{display:block;color:var(--mut);font-size:13px;font-weight:600;margin-top:5px;line-height:1.45}
+.helpbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;color:var(--pd);border-radius:99px;padding:10px 15px;font-weight:900;font-size:14px;text-decoration:none}
+.acc-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 14px}
+.acc-card{position:relative;width:100%;min-width:0;border:1px solid var(--line);background:#fff;border-radius:18px;padding:18px 12px;text-align:center;color:inherit;font:inherit;font-weight:900;font-size:16px;cursor:pointer;overflow-wrap:anywhere}
+.acc-card .aic{display:block;font-size:32px;line-height:1;margin-bottom:9px;color:var(--p)}
+.acc-card small{display:block;color:var(--mut);font-size:12px;font-weight:600;line-height:1.4;margin-top:5px}
+.acc-count{position:absolute;top:10px;right:10px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--p);color:#fff;font-size:12px;font-weight:900;line-height:22px}
+.acc-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.acc-panel h3{margin:0 0 8px;font-size:18px}
+.profile-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.profile-row:last-child{border-bottom:0;padding-bottom:2px}
+.profile-row span{color:var(--mut);font-weight:700}.profile-row b{overflow-wrap:anywhere}
+.acc-sec-h{font-size:20px;margin:24px 0 10px;scroll-margin-top:84px}
+.logoutbtn{width:100%;border:1.5px solid #fecdd3;background:#fff1f2;color:#be123c;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer;margin:4px 0 8px}
+@media(max-width:380px){.acc-hello{font-size:24px}.acc-card{font-size:15px;padding:16px 8px}.profile-row{grid-template-columns:96px minmax(0,1fr)}}
+.cartbadge{position:absolute;top:1px;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#dc2626;color:#fff;font-size:11px;font-weight:900;line-height:19px;display:none}
+nav.bottom a{position:relative}
+.cartview{position:fixed;inset:0;z-index:71;background:#faf7ff;overflow-y:auto;display:none}.cartview.open{display:block}
+.cartitem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}
+.cartitem .thumb{width:58px;height:58px;flex:0 0 auto;border-radius:13px;background:linear-gradient(145deg,#f3efff,#e9e2ff);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;position:relative}
+.cartitem .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cartitem .grow{flex:1;min-width:0}.cartqty{display:flex;align-items:center;gap:8px;margin-top:7px}.cartqty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--p);background:#fff;color:var(--p);font-weight:900;cursor:pointer}
+.removeBtn{border:0;background:transparent;color:#dc2626;font-weight:800;cursor:pointer;padding:6px 0}
+.detail-actions{grid-template-columns:1fr 1fr 1fr}.detail-actions .btn{font-size:13px;line-height:1.25;min-height:52px}.btn-cart{background:#fff;color:var(--pd);border:1.5px solid var(--p)}
 @media(max-width:430px){.wrap{padding:0 12px}.hbar{gap:6px;padding:10px 14px !important}.hbar img{width:38px;height:38px}.brand b{font-size:17px}.pills button{padding:5px 8px;font-size:11.5px}.loginbtn{padding:7px 10px;font-size:12.5px;max-width:112px}}@media(max-width:380px){.hbar{gap:5px;padding:10px 14px !important}.hbar img{width:36px;height:36px}.brand b{font-size:16px}.brand small{font-size:10.5px}.hero h1{font-size:24px}.pills button{padding:5px 7px}.loginbtn{padding:7px 9px;font-size:12px}}@media(max-width:340px){.hbar{gap:4px;padding:9px 14px !important}.hbar img{width:30px;height:30px;border-radius:9px}.brand b{font-size:14px}.brand small{font-size:9px}.pills{padding:2px}.pills button{padding:4px 5px;font-size:10.5px}.loginbtn{padding:6px 7px;font-size:11px;max-width:88px}}
 </style></head><body>
 <header><div class="wrap hbar">
@@ -99,6 +137,15 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 14px 6px;l
 <main class="wrap">
 <section id="home">
 <div class="search">🔍<input id="search" data-i-ph="searchPh" placeholder="Search covers, chargers, earbuds…"></div>
+<div class="catstrip" id="categories" aria-label="Categories">
+<button class="catitem on" data-cat="all"><span class="ci">🛍️</span><span data-i="catAll">All</span></button>
+<button class="catitem" data-cat="mobile"><span class="ci">📱</span><span data-i="catMobile">Mobile Accessories</span></button>
+<button class="catitem" data-cat="stationery"><span class="ci">✏️</span><span data-i="catStationery">Stationery</span></button>
+<button class="catitem" data-cat="earbuds"><span class="ci">🎧</span><span data-i="catEarbuds">Earbuds</span></button>
+<button class="catitem" data-cat="speaker"><span class="ci">🔊</span><span data-i="catSpeaker">Speaker</span></button>
+<button class="catitem" data-cat="charger"><span class="ci">🔌</span><span data-i="catCharger">Charger</span></button>
+</div>
+<div class="carousel"><div class="car-track" id="carTrack">
 <div class="hero">
 <div class="in"><span class="badge" data-i="badge">🏠 HOME DELIVERY</span>
 <h1 data-i="heroH">Mobile Accessories at Your Home</h1>
@@ -106,12 +153,22 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 14px 6px;l
 <div class="hbtns"><a class="btn btn-w" href="#shop" data-i="orderNow">Order Now →</a>
 <a class="btn btn-g" id="heroWa" target="_blank" rel="noopener">WhatsApp</a>
 <a class="btn btn-o" id="heroCall" data-i="call">📞 Call</a></div><div class="hero-icons" aria-hidden="true"><span>📱</span><span>🎧</span><span>🔌</span><span>🛡️</span></div></div></div>
+<div class="hero"><div class="in"><span class="badge" data-i="offer2Badge">✏️ STATIONERY</span>
+<h1 data-i="offer2H">Stationery at Your Home</h1><p data-i="offer2P">Copies, pens and school essentials — order easily and pay after delivery.</p>
+<div class="hbtns"><button class="btn btn-w" onclick="goCategory('stationery')" data-i="shopStationery">Shop Stationery →</button></div>
+<div class="hero-icons" aria-hidden="true"><span>📚</span><span>✏️</span><span>🖊️</span><span>🎒</span></div></div></div>
+<div class="hero"><div class="in"><span class="badge" data-i="offer3Badge">🔥 BEST DEALS</span>
+<h1 data-i="offer3H">Big Savings, Fixed Prices</h1><p data-i="offer3P">See today’s best discounts on mobile accessories. Pay only after delivery.</p>
+<div class="hbtns"><a class="btn btn-w" href="#deals" data-i="viewDeals">View Deals →</a></div>
+<div class="hero-icons" aria-hidden="true"><span>🎧</span><span>🔊</span><span>🔌</span><span>💵</span></div></div></div>
+</div><div class="car-dots" id="carDots"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button></div></div>
 <div class="trust">
 <div>🏠 <span data-i="t1">Home Delivery</span><small data-i="t1s">In your area</small></div>
 <div>💵 <span data-i="t2">Pay After Delivery</span><small data-i="t2s">Cash or UPI</small></div>
 <div>💬 <span data-i="t3">Easy Support</span><small data-i="t3s">WhatsApp &amp; Call</small></div>
 </div>
 </section>
+<section id="deals"><h2 class="sec" data-i="dealsH">🔥 Best Deals</h2><p class="sub" data-i="dealsSub">Top discounts — tap a product to see details.</p><div class="deals-row" id="dealsRow"></div></section>
 <section id="shop"><h2 class="sec" data-i="popH">Popular Products</h2><p class="sub" data-i="popSub">Fixed prices. Order on WhatsApp and pay after delivery.</p>
 <div class="chips" id="catChips"><button class="chip on" data-cat="all" data-i="catAll">All</button><button class="chip" data-cat="mobile" data-i="catMobile">Mobile Accessories</button><button class="chip" data-cat="stationery" data-i="catStationery">Stationery</button></div>
 <div class="grid" id="grid"></div><p class="sub" id="shopEmpty" style="display:none" data-i="empty">No products found.</p></section>
@@ -120,8 +177,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 14px 6px;l
 <label data-i="mobL">Mobile number</label><input id="trackPhone" inputmode="numeric" maxlength="10" data-i-ph="mobPh" placeholder="10-digit mobile number">
 <div style="height:14px"></div><button class="btn btn-p" id="trackBtn" data-i="trackBtn">View Status</button>
 <div id="trackOut" style="margin-top:12px"></div></div></section>
-<section id="account"><h2 class="sec" data-i="accH">👤 My Account</h2><p class="sub" data-i="accSub">Login once with your mobile number — your details stay saved and your orders appear here.</p>
-<div id="accOut"></div></section>
+<section id="account"><div id="accOut"></div></section>
 <section id="reviews"><h2 class="sec" data-i="revH">⭐ Customer Reviews</h2><p class="sub" data-i="revSub">Real reviews from our customers.</p>
 <div id="revList"></div>
 <div class="panel"><b data-i="revFormH">Share your review</b>
@@ -130,18 +186,19 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 14px 6px;l
 <label data-i="revTextL">Your review</label><textarea id="revText" rows="3"></textarea>
 <div class="err" id="revErr"></div><button class="btn btn-p" id="revBtn" data-i="revBtn">⭐ Submit Review</button></div></section>
 </main>
-<footer><b>Apna Store</b> — <span data-i="foot">Mobile accessories, home delivery</span><br><span id="footArea">Haibowal, Ludhiana</span> • <span id="footHours">9 AM – 8:30 PM</span><br><a id="footPhone" href="tel:+918146766541">+91 81467 66541</a></footer>
+<footer><b>Apna Store</b> — <span data-i="foot">Mobile accessories, home delivery</span><br><span id="footArea">Haibowal, Ludhiana</span> • <span id="footHours">9 AM – 8:30 PM</span><br><a id="footPhone" href="tel:+918146766541">+91 81467 66541</a><br><a href="#track" data-i="navTrack">Track</a></footer>
 <nav class="bottom"><div class="row">
 <a href="#home" data-nav="home" class="on"><span class="ic">🏠</span><span data-i="navHome">Home</span></a>
-<a href="#shop" data-nav="shop"><span class="ic">🛍️</span><span data-i="navShop">Shop</span></a>
-<a href="#track" data-nav="track"><span class="ic">📦</span><span data-i="navTrack">Track</span></a>
+<a href="#categories" data-nav="categories"><span class="ic">▦</span><span data-i="navCategories">Categories</span></a>
+<a href="#cart" data-nav="cart" onclick="openCart();return false"><span class="ic">🛒</span><span class="cartbadge" id="cartBadge">0</span><span data-i="navCart">Cart</span></a>
 <a href="#account" data-nav="account"><span class="ic">👤</span><span data-i="navAcc">Account</span></a>
 </div></nav>
 <div class="detail" id="detail" aria-hidden="true"><div class="detail-in" id="detailIn"></div></div>
+<div class="cartview" id="cartView" aria-hidden="true"><div class="detail-in" id="cartIn"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="ordModal"><div class="sheet"><button class="x" data-close="ordModal">✕</button>
 <h3 id="ordTitle">Order</h3><p class="sub" id="ordPrice"></p>
-<div class="qty"><span data-i="qty">Quantity</span><button id="qMinus">−</button><b id="qVal">1</b><button id="qPlus">+</button><span style="margin-left:auto" ><span data-i="total">Total</span>: <b id="ordTotal"></b></span></div>
+<div class="qty" id="qtyRow"><span data-i="qty">Quantity</span><button id="qMinus">−</button><b id="qVal">1</b><button id="qPlus">+</button><span style="margin-left:auto" ><span data-i="total">Total</span>: <b id="ordTotal"></b></span></div>
 <label data-i="nameL">Your name</label><input id="oName">
 <label data-i="mobL">Mobile number</label><input id="oPhone" inputmode="numeric" maxlength="10">
 <label data-i="modelL">Your phone model (optional)</label><input id="oModel" data-i-ph="modelPh" placeholder="e.g. Redmi Note 13">
@@ -182,19 +239,26 @@ let products=[
 {ic:"🔊",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Speaker",name_hi:"स्पीकर",desc_en:"Bluetooth speaker",desc_hi:"ब्लूटूथ स्पीकर",price:299,mrp:599,on:true}];
 let biz={name:"Apna Store",phone:"+918146766541",area:"Haibowal, Ludhiana",hours:"9 AM – 8:30 PM",upi_id:""};
 const T={
-en:{tagline:"Accessories • Home Delivery",login:"Login",searchPh:"Search covers, chargers, earbuds…",badge:"🏠 HOME DELIVERY",heroH:"Mobile Accessories at Your Home",heroP:"Covers, chargers, earbuds and more — delivered to your doorstep. Pay after delivery.",orderNow:"Order Now →",call:"📞 Call",t1:"Home Delivery",t1s:"In your area",t2:"Pay After Delivery",t2s:"Cash or UPI",t3:"Easy Support",t3s:"WhatsApp & Call",popH:"Popular Products",popSub:"Fixed prices. Order on WhatsApp and pay after delivery.",empty:"No products found.",trackH:"📦 Track Your Order",trackSub:"Enter your order reference and mobile number to see the status.",refL:"Order reference",refPh:"e.g. APS-XXXXXX",mobL:"Mobile number",mobPh:"10-digit mobile number",trackBtn:"View Status",accH:"👤 My Account",accSub:"Login once with your mobile number — your details stay saved and your orders appear here.",revH:"⭐ Customer Reviews",revSub:"Real reviews from our customers.",revFormH:"Share your review",nameL:"Your name",revStarsL:"Your rating",revTextL:"Your review",revBtn:"⭐ Submit Review",foot:"Mobile accessories, home delivery",navHome:"Home",navShop:"Shop",navTrack:"Track",navAcc:"Account",qty:"Quantity",total:"Total",modelL:"Your phone model (optional)",modelPh:"e.g. Redmi Note 13",addrL:"Full address",cityL:"City",pinL:"PIN code",payL:"Payment method",cash:"💵 Cash",online:"📱 Online (UPI)",payHint:"Payment is due only after delivery.",place:"💬 Place Order on WhatsApp",loginH:"👤 Customer Login",loginSub:"No password needed — your mobile number is your ID.",continueB:"Continue",firstTime:"First time here — please add your name and address once.",saveLogin:"Save & Login",off:"OFF",hello:"Hello",logout:"Logout",myOrders:"My Orders",loginToSee:"Please login to see your orders here.",ordersEmpty:"No orders yet. Order a product and it will appear here.",loading:"Loading…",revNone:"Our first reviews are on the way — yours could be the first!",revThanks:"Thank you! Your review will appear after approval. 🙏",ePhone:"Please enter a valid 10-digit mobile number",eName:"Please enter your name",eAddr:"Please enter your address",ePin:"Please enter a valid 6-digit PIN code",eStars:"Please select a star rating",eRev:"Please write a few words",trackNeed:"Please enter the order reference and a valid mobile number.",trackNotFound:"No order found for this reference and number. Please check and try again.",confirmH:"Your order is ready! ✓",confirmP:"Please tap Send on WhatsApp — we will confirm your order there.",upiT:"Pay by UPI Scanner",upiNote:"Please pay only after delivery — do not pay now.",stNew:"Order received",stAccepted:"Order accepted",stOnWay:"Out for delivery",stRepairing:"Preparing your order",stCompleted:"Delivered ✓",stCancelled:"Order cancelled",payReceived:"💰 Payment received — thank you!",payPending:"💵 Payment pending — payable after delivery.",updOrder:"🔔 Order {ref}: {status}",updPay:"🔔 Order {ref}: {payment}",catAll:"All",catMobile:"Mobile Accessories",catStationery:"Stationery",back:"Back",youSave:"You save",waOrder:"💬 WhatsApp",delInfo:"🏠 Home delivery in your area",payInfo:"💵 Cash or UPI — pay after delivery",supportInfo:"💬 WhatsApp and call support",related:"Related Products"},
-hi:{tagline:"एक्सेसरीज़ • घर पर डिलीवरी",login:"लॉगिन करें",searchPh:"कवर, चार्जर, ईयरबड्स खोजें…",badge:"🏠 घर पर डिलीवरी",heroH:"मोबाइल एक्सेसरीज़ आपके घर पर",heroP:"कवर, चार्जर, ईयरबड्स और बहुत कुछ — आपके घर तक पहुँचाया जाएगा। डिलीवरी के बाद भुगतान करें।",orderNow:"अभी ऑर्डर करें →",call:"📞 कॉल करें",t1:"घर पर डिलीवरी",t1s:"आपके क्षेत्र में",t2:"डिलीवरी के बाद भुगतान",t2s:"नकद या UPI",t3:"आसान सहायता",t3s:"व्हाट्सऐप और कॉल",popH:"लोकप्रिय उत्पाद",popSub:"निश्चित मूल्य। WhatsApp पर ऑर्डर करें और डिलीवरी के बाद भुगतान करें।",empty:"कोई उत्पाद नहीं मिला।",trackH:"📦 अपना ऑर्डर ट्रैक करें",trackSub:"अपना ऑर्डर संदर्भ नंबर और मोबाइल नंबर डालकर स्थिति देखें।",refL:"ऑर्डर संदर्भ नंबर",refPh:"जैसे APS-XXXXXX",mobL:"मोबाइल नंबर",mobPh:"10 अंकों का मोबाइल नंबर",trackBtn:"स्थिति देखें",accH:"👤 मेरा खाता",accSub:"अपने मोबाइल नंबर से एक बार लॉगिन करें — आपकी जानकारी सेव रहेगी और आपके ऑर्डर यहाँ दिखाई देंगे।",revH:"⭐ ग्राहकों की समीक्षाएँ",revSub:"हमारे ग्राहकों की वास्तविक समीक्षाएँ।",revFormH:"अपनी समीक्षा साझा करें",nameL:"आपका नाम",revStarsL:"आपकी रेटिंग",revTextL:"आपकी समीक्षा",revBtn:"⭐ समीक्षा भेजें",foot:"मोबाइल एक्सेसरीज़, घर पर डिलीवरी",navHome:"होम",navShop:"खरीदें",navTrack:"ट्रैक करें",navAcc:"खाता",qty:"मात्रा",total:"कुल राशि",modelL:"आपके फ़ोन का मॉडल (वैकल्पिक)",modelPh:"जैसे Redmi Note 13",addrL:"पूरा पता",cityL:"शहर",pinL:"पिन कोड",payL:"भुगतान का तरीका",cash:"💵 नकद",online:"📱 ऑनलाइन (UPI)",payHint:"भुगतान केवल डिलीवरी के बाद करना है।",place:"💬 WhatsApp पर ऑर्डर करें",loginH:"👤 ग्राहक लॉगिन",loginSub:"पासवर्ड की आवश्यकता नहीं है — आपका मोबाइल नंबर ही आपकी पहचान है।",continueB:"आगे बढ़ें",firstTime:"पहली बार आए हैं — कृपया अपना नाम और पता एक बार जोड़ दें।",saveLogin:"सेव करके लॉगिन करें",off:"छूट",hello:"नमस्ते",logout:"लॉगआउट",myOrders:"मेरे ऑर्डर",loginToSee:"अपने ऑर्डर यहाँ देखने के लिए कृपया लॉगिन करें।",ordersEmpty:"अभी कोई ऑर्डर नहीं है। उत्पाद ऑर्डर करें, वह यहाँ दिखाई देगा।",loading:"लोड हो रहा है…",revNone:"हमारी पहली समीक्षाएँ शीघ्र आ रही हैं — पहली समीक्षा आपकी हो सकती है!",revThanks:"धन्यवाद! आपकी समीक्षा स्वीकृति के बाद दिखाई देगी। 🙏",ePhone:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें",eName:"कृपया अपना नाम लिखें",eAddr:"कृपया अपना पता लिखें",ePin:"कृपया सही 6 अंकों का पिन कोड लिखें",eStars:"कृपया स्टार रेटिंग चुनें",eRev:"कृपया कुछ शब्द लिखें",trackNeed:"कृपया ऑर्डर संदर्भ नंबर और सही मोबाइल नंबर डालें।",trackNotFound:"इस संदर्भ नंबर और मोबाइल नंबर पर कोई ऑर्डर नहीं मिला। कृपया जाँच करके पुनः प्रयास करें।",confirmH:"आपका ऑर्डर तैयार है! ✓",confirmP:"कृपया WhatsApp पर 'भेजें' दबाएँ — हम वहाँ आपके ऑर्डर की पुष्टि करेंगे।",upiT:"UPI स्कैनर द्वारा भुगतान करें",upiNote:"कृपया डिलीवरी के बाद ही भुगतान करें — अभी भुगतान न करें।",stNew:"ऑर्डर मिल गया है",stAccepted:"ऑर्डर स्वीकार कर लिया गया है",stOnWay:"डिलीवरी के लिए निकल गया है",stRepairing:"आपका ऑर्डर तैयार किया जा रहा है",stCompleted:"डिलीवरी हो गई ✓",stCancelled:"ऑर्डर रद्द कर दिया गया है",payReceived:"💰 भुगतान मिल गया है — धन्यवाद!",payPending:"💵 भुगतान बाकी है — डिलीवरी के बाद देना है।",updOrder:"🔔 ऑर्डर {ref}: {status}",updPay:"🔔 ऑर्डर {ref}: {payment}",catAll:"सभी",catMobile:"मोबाइल एक्सेसरीज़",catStationery:"स्टेशनरी",back:"वापस जाएँ",youSave:"आपकी बचत",waOrder:"💬 WhatsApp",delInfo:"🏠 आपके क्षेत्र में घर पर डिलीवरी",payInfo:"💵 नकद या UPI — डिलीवरी के बाद भुगतान करें",supportInfo:"💬 व्हाट्सऐप और कॉल सहायता",related:"संबंधित उत्पाद"}};
-let lang="en";const $=id=>document.getElementById(id);
+en:{tagline:"Accessories • Home Delivery",login:"Login",searchPh:"Search covers, chargers, earbuds…",badge:"🏠 HOME DELIVERY",heroH:"Mobile Accessories at Your Home",heroP:"Covers, chargers, earbuds and more — delivered to your doorstep. Pay after delivery.",orderNow:"Order Now →",call:"📞 Call",t1:"Home Delivery",t1s:"In your area",t2:"Pay After Delivery",t2s:"Cash or UPI",t3:"Easy Support",t3s:"WhatsApp & Call",popH:"Popular Products",popSub:"Fixed prices. Order on WhatsApp and pay after delivery.",empty:"No products found.",trackH:"📦 Track Your Order",trackSub:"Enter your order reference and mobile number to see the status.",refL:"Order reference",refPh:"e.g. APS-XXXXXX",mobL:"Mobile number",mobPh:"10-digit mobile number",trackBtn:"View Status",accH:"👤 My Account",accSub:"Login once with your mobile number — your details stay saved and your orders appear here.",revH:"⭐ Customer Reviews",revSub:"Real reviews from our customers.",revFormH:"Share your review",nameL:"Your name",revStarsL:"Your rating",revTextL:"Your review",revBtn:"⭐ Submit Review",foot:"Mobile accessories, home delivery",navHome:"Home",navShop:"Shop",navTrack:"Track",navAcc:"Account",qty:"Quantity",total:"Total",modelL:"Your phone model (optional)",modelPh:"e.g. Redmi Note 13",addrL:"Full address",cityL:"City",pinL:"PIN code",payL:"Payment method",cash:"💵 Cash",online:"📱 Online (UPI)",payHint:"Payment is due only after delivery.",place:"💬 Place Order on WhatsApp",loginH:"👤 Customer Login",loginSub:"No password needed — your mobile number is your ID.",continueB:"Continue",firstTime:"First time here — please add your name and address once.",saveLogin:"Save & Login",off:"OFF",hello:"Hello",logout:"Logout",myOrders:"My Orders",loginToSee:"Please login to see your orders here.",ordersEmpty:"No orders yet. Order a product and it will appear here.",loading:"Loading…",revNone:"Our first reviews are on the way — yours could be the first!",revThanks:"Thank you! Your review will appear after approval. 🙏",ePhone:"Please enter a valid 10-digit mobile number",eName:"Please enter your name",eAddr:"Please enter your address",ePin:"Please enter a valid 6-digit PIN code",eStars:"Please select a star rating",eRev:"Please write a few words",trackNeed:"Please enter the order reference and a valid mobile number.",trackNotFound:"No order found for this reference and number. Please check and try again.",confirmH:"Your order is ready! ✓",confirmP:"Please tap Send on WhatsApp — we will confirm your order there.",upiT:"Pay by UPI Scanner",upiNote:"Please pay only after delivery — do not pay now.",stNew:"Order received",stAccepted:"Order accepted",stOnWay:"Out for delivery",stRepairing:"Preparing your order",stCompleted:"Delivered ✓",stCancelled:"Order cancelled",payReceived:"💰 Payment received — thank you!",payPending:"💵 Payment pending — payable after delivery.",updOrder:"🔔 Order {ref}: {status}",updPay:"🔔 Order {ref}: {payment}",catAll:"All",catMobile:"Mobile Accessories",catStationery:"Stationery",back:"Back",youSave:"You save",waOrder:"💬 WhatsApp",delInfo:"🏠 Home delivery in your area",payInfo:"💵 Cash or UPI — pay after delivery",supportInfo:"💬 WhatsApp and call support",related:"Related Products",navCategories:"Categories",navCart:"Cart",catEarbuds:"Earbuds",catSpeaker:"Speaker",catCharger:"Charger",dealsH:"🔥 Best Deals",dealsSub:"Top discounts — tap a product to see details.",offer2Badge:"✏️ STATIONERY",offer2H:"Stationery at Your Home",offer2P:"Copies, pens and school essentials — order easily and pay after delivery.",shopStationery:"Shop Stationery →",offer3Badge:"🔥 BEST DEALS",offer3H:"Big Savings, Fixed Prices",offer3P:"See today’s best discounts on mobile accessories. Pay only after delivery.",viewDeals:"View Deals →",addCart:"🛒 Add to Cart",addedCart:"Added to cart ✓",cartH:"My Cart",cartEmpty:"Your cart is empty. Add a product to get started.",remove:"Remove",checkout:"Place Order",orderBtn:"Order",cartTotal:"Cart total",hey:"Hey",guest:"Guest",guestSub:"Login to see your orders and saved details.",help:"Help",wishlist:"Wishlist",viewOrders:"View your orders",savedProducts:"Your saved products",wishlistEmpty:"Your wishlist is empty. Tap the heart on a product to save it here.",addWish:"Add to wishlist",removeWish:"Remove from wishlist",addedWish:"Saved to wishlist ♥",removedWish:"Removed from wishlist",profileH:"Profile Details"},
+hi:{tagline:"एक्सेसरीज़ • घर पर डिलीवरी",login:"लॉगिन करें",searchPh:"कवर, चार्जर, ईयरबड्स खोजें…",badge:"🏠 घर पर डिलीवरी",heroH:"मोबाइल एक्सेसरीज़ आपके घर पर",heroP:"कवर, चार्जर, ईयरबड्स और बहुत कुछ — आपके घर तक पहुँचाया जाएगा। डिलीवरी के बाद भुगतान करें।",orderNow:"अभी ऑर्डर करें →",call:"📞 कॉल करें",t1:"घर पर डिलीवरी",t1s:"आपके क्षेत्र में",t2:"डिलीवरी के बाद भुगतान",t2s:"नकद या UPI",t3:"आसान सहायता",t3s:"व्हाट्सऐप और कॉल",popH:"लोकप्रिय उत्पाद",popSub:"निश्चित मूल्य। WhatsApp पर ऑर्डर करें और डिलीवरी के बाद भुगतान करें।",empty:"कोई उत्पाद नहीं मिला।",trackH:"📦 अपना ऑर्डर ट्रैक करें",trackSub:"अपना ऑर्डर संदर्भ नंबर और मोबाइल नंबर डालकर स्थिति देखें।",refL:"ऑर्डर संदर्भ नंबर",refPh:"जैसे APS-XXXXXX",mobL:"मोबाइल नंबर",mobPh:"10 अंकों का मोबाइल नंबर",trackBtn:"स्थिति देखें",accH:"👤 मेरा खाता",accSub:"अपने मोबाइल नंबर से एक बार लॉगिन करें — आपकी जानकारी सेव रहेगी और आपके ऑर्डर यहाँ दिखाई देंगे।",revH:"⭐ ग्राहकों की समीक्षाएँ",revSub:"हमारे ग्राहकों की वास्तविक समीक्षाएँ।",revFormH:"अपनी समीक्षा साझा करें",nameL:"आपका नाम",revStarsL:"आपकी रेटिंग",revTextL:"आपकी समीक्षा",revBtn:"⭐ समीक्षा भेजें",foot:"मोबाइल एक्सेसरीज़, घर पर डिलीवरी",navHome:"होम",navShop:"खरीदें",navTrack:"ट्रैक करें",navAcc:"खाता",qty:"मात्रा",total:"कुल राशि",modelL:"आपके फ़ोन का मॉडल (वैकल्पिक)",modelPh:"जैसे Redmi Note 13",addrL:"पूरा पता",cityL:"शहर",pinL:"पिन कोड",payL:"भुगतान का तरीका",cash:"💵 नकद",online:"📱 ऑनलाइन (UPI)",payHint:"भुगतान केवल डिलीवरी के बाद करना है।",place:"💬 WhatsApp पर ऑर्डर करें",loginH:"👤 ग्राहक लॉगिन",loginSub:"पासवर्ड की आवश्यकता नहीं है — आपका मोबाइल नंबर ही आपकी पहचान है।",continueB:"आगे बढ़ें",firstTime:"पहली बार आए हैं — कृपया अपना नाम और पता एक बार जोड़ दें।",saveLogin:"सेव करके लॉगिन करें",off:"छूट",hello:"नमस्ते",logout:"लॉगआउट",myOrders:"मेरे ऑर्डर",loginToSee:"अपने ऑर्डर यहाँ देखने के लिए कृपया लॉगिन करें।",ordersEmpty:"अभी कोई ऑर्डर नहीं है। उत्पाद ऑर्डर करें, वह यहाँ दिखाई देगा।",loading:"लोड हो रहा है…",revNone:"हमारी पहली समीक्षाएँ शीघ्र आ रही हैं — पहली समीक्षा आपकी हो सकती है!",revThanks:"धन्यवाद! आपकी समीक्षा स्वीकृति के बाद दिखाई देगी। 🙏",ePhone:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें",eName:"कृपया अपना नाम लिखें",eAddr:"कृपया अपना पता लिखें",ePin:"कृपया सही 6 अंकों का पिन कोड लिखें",eStars:"कृपया स्टार रेटिंग चुनें",eRev:"कृपया कुछ शब्द लिखें",trackNeed:"कृपया ऑर्डर संदर्भ नंबर और सही मोबाइल नंबर डालें।",trackNotFound:"इस संदर्भ नंबर और मोबाइल नंबर पर कोई ऑर्डर नहीं मिला। कृपया जाँच करके पुनः प्रयास करें।",confirmH:"आपका ऑर्डर तैयार है! ✓",confirmP:"कृपया WhatsApp पर 'भेजें' दबाएँ — हम वहाँ आपके ऑर्डर की पुष्टि करेंगे।",upiT:"UPI स्कैनर द्वारा भुगतान करें",upiNote:"कृपया डिलीवरी के बाद ही भुगतान करें — अभी भुगतान न करें।",stNew:"ऑर्डर मिल गया है",stAccepted:"ऑर्डर स्वीकार कर लिया गया है",stOnWay:"डिलीवरी के लिए निकल गया है",stRepairing:"आपका ऑर्डर तैयार किया जा रहा है",stCompleted:"डिलीवरी हो गई ✓",stCancelled:"ऑर्डर रद्द कर दिया गया है",payReceived:"💰 भुगतान मिल गया है — धन्यवाद!",payPending:"💵 भुगतान बाकी है — डिलीवरी के बाद देना है।",updOrder:"🔔 ऑर्डर {ref}: {status}",updPay:"🔔 ऑर्डर {ref}: {payment}",catAll:"सभी",catMobile:"मोबाइल एक्सेसरीज़",catStationery:"स्टेशनरी",back:"वापस जाएँ",youSave:"आपकी बचत",waOrder:"💬 WhatsApp",delInfo:"🏠 आपके क्षेत्र में घर पर डिलीवरी",payInfo:"💵 नकद या UPI — डिलीवरी के बाद भुगतान करें",supportInfo:"💬 व्हाट्सऐप और कॉल सहायता",related:"संबंधित उत्पाद",navCategories:"श्रेणियाँ",navCart:"कार्ट",catEarbuds:"ईयरबड्स",catSpeaker:"स्पीकर",catCharger:"चार्जर",dealsH:"🔥 सर्वोत्तम ऑफ़र",dealsSub:"सबसे अधिक छूट — विवरण देखने के लिए उत्पाद पर टैप करें।",offer2Badge:"✏️ स्टेशनरी",offer2H:"स्टेशनरी आपके घर पर",offer2P:"कॉपी, पेन और स्कूल का आवश्यक सामान — आसानी से ऑर्डर करें और डिलीवरी के बाद भुगतान करें।",shopStationery:"स्टेशनरी खरीदें →",offer3Badge:"🔥 सर्वोत्तम ऑफ़र",offer3H:"बड़ी बचत, निश्चित मूल्य",offer3P:"मोबाइल एक्सेसरीज़ पर आज की सबसे अच्छी छूट देखें। भुगतान केवल डिलीवरी के बाद करें।",viewDeals:"ऑफ़र देखें →",addCart:"🛒 कार्ट में जोड़ें",addedCart:"कार्ट में जोड़ दिया गया ✓",cartH:"मेरा कार्ट",cartEmpty:"आपका कार्ट खाली है। शुरू करने के लिए कोई उत्पाद जोड़ें।",remove:"हटाएँ",checkout:"ऑर्डर करें",orderBtn:"ऑर्डर करें",cartTotal:"कार्ट की कुल राशि",hey:"नमस्ते",guest:"अतिथि",guestSub:"अपने ऑर्डर और सेव की गई जानकारी देखने के लिए लॉगिन करें।",help:"सहायता",wishlist:"विशलिस्ट",viewOrders:"अपने ऑर्डर देखें",savedProducts:"आपके सेव किए गए उत्पाद",wishlistEmpty:"आपकी विशलिस्ट खाली है। किसी उत्पाद को यहाँ सेव करने के लिए उस पर बने दिल पर टैप करें।",addWish:"विशलिस्ट में जोड़ें",removeWish:"विशलिस्ट से हटाएँ",addedWish:"विशलिस्ट में सेव कर लिया गया है ♥",removedWish:"विशलिस्ट से हटा दिया गया है",profileH:"प्रोफ़ाइल विवरण"}};
+let lang="en";try{const savedLang=localStorage.getItem("apnaLang");if(savedLang==="hi"||savedLang==="en")lang=savedLang}catch(_){}const $=id=>document.getElementById(id);
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 let profile=null;try{profile=JSON.parse(localStorage.getItem("apnaProfile")||"null")}catch(_){}
+let wishlist=[];try{wishlist=JSON.parse(localStorage.getItem("apnaWishlist")||"[]");if(!Array.isArray(wishlist))wishlist=[]}catch(_){wishlist=[]}
+const isWished=p=>!!p&&wishlist.includes(p.name_en);
+function saveWishlist(){try{localStorage.setItem("apnaWishlist",JSON.stringify(wishlist))}catch(_){}}
+window.toggleWish=function(i){const p=products[i];if(!p)return;const on=isWished(p);
+wishlist=on?wishlist.filter(n=>n!==p.name_en):wishlist.concat(p.name_en);saveWishlist();
+renderProducts();renderAccount();if($("detail").classList.contains("open"))renderDetail();
+showToast(t(on?"removedWish":"addedWish"))};
 let toastTimer=null;
 function showToast(msg){const el=$("toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3200)}
-function setLang(l){lang=l;$("langEn").classList.toggle("on",l==="en");$("langHi").classList.toggle("on",l==="hi");
+function setLang(l){lang=l;try{localStorage.setItem("apnaLang",l)}catch(_){}document.documentElement.lang=l;$("langEn").classList.toggle("on",l==="en");$("langHi").classList.toggle("on",l==="hi");
 document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});
 document.querySelectorAll("[data-i-ph]").forEach(e=>{e.placeholder=t(e.dataset.iPh)});
-applyFooter();renderProducts();renderLoginBtn();renderAccount();renderReviews();if($("detail").classList.contains("open"))renderDetail()}
+applyFooter();renderProducts();renderLoginBtn();renderAccount();renderReviews();renderCart();if($("detail").classList.contains("open"))renderDetail()}
 $("langEn").onclick=()=>setLang("en");$("langHi").onclick=()=>setLang("hi");
 let activeCat="all",detI=-1,detQty=1;
 const catOf=p=>p&&p.category==="stationery"?"stationery":"mobile";
@@ -203,19 +267,30 @@ const pDesc=p=>lang==="hi"?(p.desc_hi||p.desc_en||""):(p.desc_en||p.desc_hi||"")
 const pCap=p=>lang==="hi"?(p.caption_hi||p.caption_en||pDesc(p)):(p.caption_en||p.caption_hi||pDesc(p));
 const photoImg=p=>p&&/^https?:\/\//.test(p.photo||"")?`<img src="${esc(p.photo)}" alt="${esc(pName(p))}" loading="lazy" onerror="this.remove()">`:"";
 function cardHTML(p,i,plus){const off=p.mrp>p.price?Math.round((1-p.price/p.mrp)*100):0;
-return `<div class="card" onclick="openDetail(${i})">${off?`<span class="off">${off}% ${t("off")}</span>`:""}<div class="pimg">${esc(p.ic||"🛍️")}${photoImg(p)}</div>
+return `<div class="card" onclick="openDetail(${i})"><button class="wishbtn ${isWished(p)?"on":""}" onclick="event.stopPropagation();toggleWish(${i})" aria-label="${esc(t(isWished(p)?"removeWish":"addWish"))}" aria-pressed="${isWished(p)}">${isWished(p)?"♥":"♡"}</button>${off?`<span class="off">${off}% ${t("off")}</span>`:""}<div class="pimg">${esc(p.ic||"🛍️")}${photoImg(p)}</div>
 <h3>${esc(pName(p))}</h3><div class="desc">${esc(pDesc(p))}</div>
 <div class="price">${inr(p.price)} ${p.mrp>p.price?`<span class="mrp">${inr(p.mrp)}</span>`:""}</div>
-${plus?`<button class="plus" onclick="event.stopPropagation();openOrder(${i})" aria-label="Order">+</button>`:""}</div>`}
+${plus?`<button class="plus" onclick="event.stopPropagation();addToCart(${i},1)" aria-label="${esc(t("addCart"))}" title="${esc(t("addCart"))}">+</button>`:""}</div>`}
+function catMatch(p){if(activeCat==="all")return true;if(activeCat==="mobile"||activeCat==="stationery")return catOf(p)===activeCat;
+const n=((p.name_en||"")+" "+(p.desc_en||"")).toLowerCase();
+if(activeCat==="earbuds")return /earbud|neckband/.test(n);
+if(activeCat==="speaker")return /speaker/.test(n);
+if(activeCat==="charger")return /charger/.test(n);return true}
+window.goCategory=function(c){activeCat=c;renderProducts();document.getElementById("shop").scrollIntoView({behavior:"smooth"})};
 function renderProducts(){const q=($("search").value||"").toLowerCase();
 document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("on",b.dataset.cat===activeCat));
-const list=products.filter(p=>p.on!==false&&(activeCat==="all"||catOf(p)===activeCat)&&((p.name_en||"")+" "+(p.name_hi||"")+" "+(p.desc_en||"")+" "+(p.desc_hi||"")+" "+(p.caption_en||"")+" "+(p.caption_hi||"")).toLowerCase().includes(q));
+const deals=products.filter(p=>p.on!==false&&p.mrp>p.price).sort((a,b)=>(1-b.price/b.mrp)-(1-a.price/a.mrp)).slice(0,8);
+const dr=$("dealsRow");if(dr)dr.innerHTML=deals.map(p=>cardHTML(p,products.indexOf(p),true)).join("");
+const list=products.filter(p=>p.on!==false&&catMatch(p)&&((p.name_en||"")+" "+(p.name_hi||"")+" "+(p.desc_en||"")+" "+(p.desc_hi||"")+" "+(p.caption_en||"")+" "+(p.caption_hi||"")).toLowerCase().includes(q));
 $("shopEmpty").style.display=list.length?"none":"block";
 $("grid").innerHTML=list.map(p=>cardHTML(p,products.indexOf(p),true)).join("")}
-document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderProducts()});
-window.openDetail=function(i){if(!products[i])return;detI=i;detQty=1;renderDetail();
-$("detail").classList.add("open");$("detail").setAttribute("aria-hidden","false");$("detail").scrollTop=0;document.body.style.overflow="hidden"};
-window.closeDetail=function(){$("detail").classList.remove("open");$("detail").setAttribute("aria-hidden","true");document.body.style.overflow=""};
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderProducts();if(b.classList.contains("catitem"))document.getElementById("shop").scrollIntoView({behavior:"smooth"})});
+function showDetail(){$("detail").classList.add("open");$("detail").setAttribute("aria-hidden","false");$("detail").scrollTop=0;document.body.style.overflow="hidden"}
+function hideDetail(){$("detail").classList.remove("open");$("detail").setAttribute("aria-hidden","true");if(!$("cartView").classList.contains("open"))document.body.style.overflow=""}
+window.openDetail=function(i){if(!products[i])return;detI=i;detQty=1;renderDetail();showDetail();
+try{history.pushState({apnaDetail:i},"","#product-"+i)}catch(_){}};
+window.closeDetail=function(){if(history.state&&history.state.apnaDetail!==undefined){history.back()}else hideDetail()};
+addEventListener("popstate",e=>{if(e.state&&e.state.apnaDetail!==undefined&&products[e.state.apnaDetail]){detI=e.state.apnaDetail;detQty=1;renderDetail();showDetail()}else hideDetail()});
 window.detQtyCh=function(d){detQty=Math.min(20,Math.max(1,detQty+d));renderDetail()};
 window.orderFromDetail=function(){openOrder(detI,detQty)};
 window.waFromDetail=function(){const p=products[detI];if(!p)return;const total=p.price*detQty;
@@ -227,26 +302,57 @@ const off=p.mrp>p.price?Math.round((1-p.price/p.mrp)*100):0,save=p.mrp>p.price?p
 const rel=products.map((x,i)=>({x,i})).filter(o=>o.x.on!==false&&o.i!==detI)
 .sort((u,v)=>(catOf(v.x)===catOf(p))-(catOf(u.x)===catOf(p))).slice(0,6);
 $("detailIn").innerHTML=`<div class="detail-top"><button class="backbtn" onclick="closeDetail()" aria-label="${esc(t("back"))}">←</button><span>${esc(t("back"))}</span></div>
-<div class="detail-photo">${off?`<span class="detail-off">${off}% ${t("off")}</span>`:""}${esc(p.ic||"🛍️")}${photoImg(p)}</div>
+<div class="detail-photo">${off?`<span class="detail-off">${off}% ${t("off")}</span>`:""}<button class="wishbtn detail-wish ${isWished(p)?"on":""}" onclick="toggleWish(detI)" aria-label="${esc(t(isWished(p)?"removeWish":"addWish"))}" aria-pressed="${isWished(p)}">${isWished(p)?"♥":"♡"}</button>${esc(p.ic||"🛍️")}${photoImg(p)}</div>
 <span class="detail-cat">${esc(t(catOf(p)==="stationery"?"catStationery":"catMobile"))}</span>
 <h2>${esc(pName(p))}</h2><p class="detail-cap">${esc(pCap(p))}</p>
 <div class="detail-pricebox"><div class="detail-price">${inr(p.price)} ${p.mrp>p.price?`<span class="mrp">${inr(p.mrp)}</span>`:""}</div>
 ${save?`<span class="save">${esc(t("youSave"))} ${inr(save)} (${off}%)</span>`:""}
 <div class="qty"><span>${esc(t("qty"))}</span><button onclick="detQtyCh(-1)">−</button><b>${detQty}</b><button onclick="detQtyCh(1)">+</button><span style="margin-left:auto">${esc(t("total"))}: <b>${inr(p.price*detQty)}</b></span></div></div>
-<div class="detail-actions"><button class="btn btn-p" style="width:auto" onclick="orderFromDetail()">${esc(t("orderNow"))}</button>
+<div class="detail-actions"><button class="btn btn-cart" onclick="addToCart(detI,detQty)">${esc(t("addCart"))}</button><button class="btn btn-p" style="width:auto" onclick="orderFromDetail()">${esc(t("orderNow"))}</button>
 <button class="btn btn-wa" onclick="waFromDetail()">${esc(t("waOrder"))}</button></div>
 <div class="info-list"><div>${esc(t("delInfo"))}</div><div>${esc(t("payInfo"))}</div><div>${esc(t("supportInfo"))}</div></div>
 ${rel.length?`<h2 class="sec">${esc(t("related"))}</h2><div class="rel-row">${rel.map(o=>cardHTML(o.x,o.i,false)).join("")}</div>`:""}`}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("cartView").classList.contains("open"))closeCart();else closeDetail()}});
 $("search").addEventListener("input",renderProducts);
-let ordP=null,ordQty=1,ordPay="cash",ordRef="",ordKey="";
-window.openOrder=function(i,qty){ordP=products[i];ordQty=Math.min(20,Math.max(1,qty||1));ordPay="cash";ordRef="";ordKey="";
+let cart=[];try{cart=JSON.parse(localStorage.getItem("apnaCart")||"[]");if(!Array.isArray(cart))cart=[]}catch(_){cart=[]}
+function saveCart(){try{localStorage.setItem("apnaCart",JSON.stringify(cart))}catch(_){}updateCartBadge()}
+function cartItems(){return cart.map(c=>{const p=products.find(x=>x.name_en===c.name);return p&&p.on!==false?{p:p,qty:Math.min(20,Math.max(1,c.qty||1))}:null}).filter(Boolean)}
+function cartTotal(){return cartItems().reduce((sum,x)=>sum+x.p.price*x.qty,0)}
+function updateCartBadge(){const n=cart.reduce((sum,c)=>sum+(c.qty||0),0),b=$("cartBadge");if(b){b.textContent=n;b.style.display=n?"block":"none"}}
+window.addToCart=function(i,qty){const p=products[i];if(!p)return;const found=cart.find(c=>c.name===p.name_en);
+if(found)found.qty=Math.min(20,(found.qty||1)+(qty||1));else cart.push({name:p.name_en,qty:qty||1});
+saveCart();renderCart();showToast(t("addedCart"))};
+window.cartQtyCh=function(name,d){const c=cart.find(x=>x.name===name);if(!c)return;c.qty=(c.qty||1)+d;
+if(c.qty<1)cart=cart.filter(x=>x.name!==name);else c.qty=Math.min(20,c.qty);saveCart();renderCart()};
+window.removeFromCart=function(name){cart=cart.filter(x=>x.name!==name);saveCart();renderCart()};
+window.openCart=function(){renderCart();$("cartView").classList.add("open");$("cartView").setAttribute("aria-hidden","false");$("cartView").scrollTop=0;document.body.style.overflow="hidden";
+document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav==="cart"))};
+window.closeCart=function(){$("cartView").classList.remove("open");$("cartView").setAttribute("aria-hidden","true");if(!$("detail").classList.contains("open"))document.body.style.overflow="";onScroll()};
+function renderCart(){updateCartBadge();const el=$("cartIn");if(!el)return;const items=cartItems();
+el.innerHTML=`<div class="detail-top"><button class="backbtn" onclick="closeCart()" aria-label="${esc(t("back"))}">←</button><span>🛒 ${esc(t("cartH"))}</span></div>
+${items.length?items.map(x=>`<div class="cartitem"><div class="thumb">${esc(x.p.ic||"🛍️")}${photoImg(x.p)}</div><div class="grow"><b>${esc(pName(x.p))}</b>
+<div style="color:var(--mut);font-size:13px">${inr(x.p.price)} ${x.p.mrp>x.p.price?`<span class="mrp">${inr(x.p.mrp)}</span>`:""}</div>
+<div class="cartqty"><button onclick="cartQtyCh(decodeURIComponent('${encodeURIComponent(x.p.name_en).replace(/'/g,'%27')}'),-1)">−</button><b>${x.qty}</b><button onclick="cartQtyCh(decodeURIComponent('${encodeURIComponent(x.p.name_en).replace(/'/g,'%27')}'),1)">+</button><b style="margin-left:auto">${inr(x.p.price*x.qty)}</b></div>
+<button class="removeBtn" onclick="removeFromCart(decodeURIComponent('${encodeURIComponent(x.p.name_en).replace(/'/g,'%27')}'))">${esc(t("remove"))}</button></div></div>`).join("")+
+`<div class="detail-pricebox" style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:18px"><span>${esc(t("cartTotal"))}</span><b>${inr(cartTotal())}</b></div>
+<p class="sub" style="margin:8px 0 0">${esc(t("payInfo"))}</p></div>
+<button class="btn btn-p" style="margin-top:14px" onclick="openCartOrder()">${esc(t("checkout"))} • ${inr(cartTotal())}</button>`
+:`<div class="panel" style="margin-top:16px;text-align:center"><div style="font-size:52px">🛒</div><p class="sub">${esc(t("cartEmpty"))}</p><button class="btn btn-p" onclick="closeCart();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">${esc(t("orderNow"))}</button></div>`}`}
+let ordP=null,ordQty=1,ordPay="cash",ordRef="",ordKey="",cartOrder=null;
+window.openOrder=function(i,qty){cartOrder=null;$("qtyRow").style.display="flex";ordP=products[i];ordQty=Math.min(20,Math.max(1,qty||1));ordPay="cash";ordRef="";ordKey="";
 $("ordTitle").textContent="🛒 "+(lang==="hi"?(ordP.name_hi||ordP.name_en):ordP.name_en);
 $("ordConfirm").innerHTML="";$("ordErr").textContent="";
 if(profile){$("oName").value=profile.name||"";$("oPhone").value=profile.phone||"";$("oAddr").value=profile.address||"";$("oCity").value=profile.city||"Ludhiana";$("oPin").value=profile.pin||""}
 updOrd();$("ordModal").classList.add("open");document.querySelector("#ordModal .sheet").scrollTop=0};
-function updOrd(){if(!ordP)return;$("qVal").textContent=ordQty;const total=ordP.price*ordQty;
-$("ordPrice").textContent=inr(ordP.price);$("ordTotal").textContent=inr(total);
+window.openCartOrder=function(){const items=cartItems();if(!items.length){showToast(t("cartEmpty"));return}
+cartOrder=items;ordQty=1;ordPay="cash";ordRef="";ordKey="";
+ordP={name_en:"Cart Order",name_hi:"कार्ट ऑर्डर",price:cartTotal()};
+$("qtyRow").style.display="none";$("ordTitle").textContent="🛒 "+t("cartH");
+$("ordConfirm").innerHTML="";$("ordErr").textContent="";
+if(profile){$("oName").value=profile.name||"";$("oPhone").value=profile.phone||"";$("oAddr").value=profile.address||"";$("oCity").value=profile.city||"Ludhiana";$("oPin").value=profile.pin||""}
+updOrd();$("ordModal").classList.add("open");document.querySelector("#ordModal .sheet").scrollTop=0};
+function updOrd(){if(!ordP)return;$("qVal").textContent=ordQty;const total=cartOrder?cartTotal():ordP.price*ordQty;
+$("ordPrice").textContent=cartOrder?cartOrder.map(x=>pName(x.p)+" × "+x.qty).join(", "):inr(ordP.price);$("ordTotal").textContent=inr(total);
 $("payCash").classList.toggle("on",ordPay==="cash");$("payOnline").classList.toggle("on",ordPay==="online");
 $("ordUpi").innerHTML=(ordPay==="online"&&biz.upi_id)?upiHTML(total):"";drawQR()}
 $("qMinus").onclick=()=>{ordQty=Math.max(1,ordQty-1);updOrd()};
@@ -262,23 +368,24 @@ addr=$("oAddr").value.trim(),city=$("oCity").value.trim()||"Ludhiana",pin=$("oPi
 const err=m=>{$("ordErr").textContent=m};
 if(!name)return err(t("eName"));if(!/^[6-9]\d{9}$/.test(phone))return err(t("ePhone"));
 if(!addr)return err(t("eAddr"));if(!/^\d{6}$/.test(pin))return err(t("ePin"));err("");
-const total=ordP.price*ordQty,key=[ordP.name_en,ordQty,phone,addr].join("|");
+const total=cartOrder?cartTotal():ordP.price*ordQty,key=[cartOrder?cartOrder.map(x=>x.p.name_en+"x"+x.qty).join(","):ordP.name_en,ordQty,phone,addr].join("|");
 if(key!==ordKey){ordKey=key;ordRef="APS-"+Math.random().toString(36).slice(2,8).toUpperCase()}
 const hi=lang==="hi";
 const lines=hi?[`🛒 नया ऑर्डर — अपना स्टोर (${ordRef})`,"",`नाम: ${name}`,`मोबाइल: +91 ${phone}`,
-`उत्पाद: ${ordP.name_hi||ordP.name_en} × ${ordQty}`,`कुल राशि: ${inr(total)}`,model?`फ़ोन मॉडल: ${model}`:null,
+cartOrder?`उत्पाद: ${cartOrder.map(x=>(x.p.name_hi||x.p.name_en)+" × "+x.qty).join(", ")}`:`उत्पाद: ${ordP.name_hi||ordP.name_en} × ${ordQty}`,`कुल राशि: ${inr(total)}`,model?`फ़ोन मॉडल: ${model}`:null,
 `पता: ${addr}`,`शहर: ${city} - ${pin}`,`भुगतान: ${ordPay==="online"?"ऑनलाइन (UPI)":"नकद"} (डिलीवरी के बाद)`]
 :[`🛒 New Order — Apna Store (${ordRef})`,"",`Name: ${name}`,`Mobile: +91 ${phone}`,
-`Product: ${ordP.name_en} × ${ordQty}`,`Total: ${inr(total)}`,model?`Phone model: ${model}`:null,
+cartOrder?`Products: ${cartOrder.map(x=>x.p.name_en+" × "+x.qty).join(", ")}`:`Product: ${ordP.name_en} × ${ordQty}`,`Total: ${inr(total)}`,model?`Phone model: ${model}`:null,
 `Address: ${addr}`,`City: ${city} - ${pin}`,`Payment: ${ordPay==="online"?"Online (UPI)":"Cash"} (payable after delivery)`];
 const msg=lines.filter(Boolean).join("\n");
 const today=new Date(),pref=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
 if(sb){try{await sb.from("bookings").insert({ref:ordRef,customer_name:name,phone:"+91"+phone,brand:"Apna Store",
-model:ordP.name_en,colour:null,service:"Product: "+ordP.name_en,
-problem:`Qty ${ordQty} × ${inr(ordP.price)} = ${inr(total)}${model?" · Phone model: "+model:""}`,
+model:cartOrder?cartOrder.map(x=>x.p.name_en).join(", "):ordP.name_en,colour:null,service:"Product: "+(cartOrder?cartOrder.map(x=>x.p.name_en).join(", "):ordP.name_en),
+problem:cartOrder?cartOrder.map(x=>x.p.name_en+" × "+x.qty+" = "+inr(x.p.price*x.qty)).join("; ")+` · Total ${inr(total)}${model?" · Phone model: "+model:""}`:`Qty ${ordQty} × ${inr(ordP.price)} = ${inr(total)}${model?" · Phone model: "+model:""}`,
 address:addr,city:city,state:null,pin:pin,landmark:null,maps_link:null,preferred_date:pref,preferred_time:null,
 payment_mode:ordPay,final_amount:total})}catch(_){}}
 saveProfile({phone:phone,name:name,address:addr,city:city,pin:pin});
+if(cartOrder){cart=[];saveCart();renderCart();cartOrder=null}
 $("ordConfirm").innerHTML=`<div style="background:#f0fdf4;border:1.5px solid var(--grn);border-radius:16px;padding:14px;margin:12px 0"><b>${t("confirmH")}</b><pre style="white-space:pre-wrap;font:inherit;margin:8px 0">${esc(msg)}</pre><p style="margin:0">${t("confirmP")}</p></div>`;
 window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");myOrdersCache=null;renderLoginBtn();renderAccount()};
 function saveProfile(p){profile=p;try{localStorage.setItem("apnaProfile",JSON.stringify(p))}catch(_){}
@@ -317,14 +424,33 @@ function toastOrderChanges(oldRows,newRows){
 const ST={new:"stNew",accepted:"stAccepted",on_the_way:"stOnWay",repairing:"stRepairing",completed:"stCompleted",cancelled:"stCancelled"};
 function orderHTML(o){return `<div class="orderitem"><b>${esc(o.service||"")}</b> <span class="st">${t(ST[o.status]||"stNew")}</span>
 <div style="color:var(--mut);font-size:13px;margin-top:5px">${esc(o.ref||"")} • ${o.final_amount!=null?inr(o.final_amount):""} • ${o.payment_status==="received"?t("payReceived"):t("payPending")}</div></div>`}
-async function renderAccount(){const el=$("accOut");
-if(!profile){el.innerHTML=`<div class="panel"><p class="sub">${t("loginToSee")}</p><button class="btn btn-p" onclick="document.getElementById('loginBtn').click()">${t("login")}</button></div>`;return}
-el.innerHTML=`<div class="panel"><b>${t("hello")}, ${esc(profile.name||"")} 👋</b>
-<div style="color:var(--mut);font-size:13px;margin:5px 0">+91 ${esc(profile.phone)} • ${esc(profile.address||"")} ${esc(profile.city||"")} ${esc(profile.pin||"")}</div>
-<button class="btn" style="background:var(--pl);color:var(--pd)" id="logoutBtn">${t("logout")}</button></div>
-<h3 style="margin:18px 0 4px">🧾 ${t("myOrders")}</h3><div id="myOrders"><p class="sub">${t("loading")}</p></div>`;
-$("logoutBtn").onclick=()=>{profile=null;myOrdersCache=null;myOrdersPhone="";try{localStorage.removeItem("apnaProfile")}catch(_){}renderLoginBtn();renderAccount()};
-loadMyOrders(false)}
+window.scrollToAcc=function(id){const e=$(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};
+async function renderAccount(){const el=$("accOut");if(!el)return;
+const wished=products.map((p,i)=>({p,i})).filter(o=>o.p.on!==false&&isWished(o.p));
+const orderCount=(profile&&myOrdersCache&&myOrdersPhone===profile.phone)?myOrdersCache.length:null;
+const helpMsg=lang==="hi"?"नमस्ते अपना स्टोर, मुझे सहायता चाहिए।":"Hello Apna Store, I need help with my order.";
+const name=profile?(profile.name||""):t("guest");
+el.innerHTML=`<div class="acc-head"><div class="acc-hello">${esc(t("hey"))}, ${esc(name)}<small>${esc(profile?t("accSub"):t("guestSub"))}</small></div>
+<a class="helpbtn" href="https://wa.me/${WA}?text=${encodeURIComponent(helpMsg)}" target="_blank" rel="noopener">🎧 ${esc(t("help"))}</a></div>
+<div class="acc-cards">
+<button class="acc-card" onclick="${profile?"scrollToAcc('accOrders')":"document.getElementById('loginBtn').click()"}"><span class="aic">📦</span>${esc(t("myOrders"))}${orderCount!==null?`<span class="acc-count">${orderCount}</span>`:""}<small>${esc(t("viewOrders"))}</small></button>
+<button class="acc-card" onclick="scrollToAcc('accWishlist')"><span class="aic" style="color:#e11d48">♥</span>${esc(t("wishlist"))}<span class="acc-count">${wished.length}</span><small>${esc(t("savedProducts"))}</small></button>
+</div>
+${profile?`<div class="acc-panel"><h3>👤 ${esc(t("profileH"))}</h3>
+<div class="profile-row"><span>${esc(t("nameL"))}</span><b>${esc(profile.name||"")}</b></div>
+<div class="profile-row"><span>${esc(t("mobL"))}</span><b>+91 ${esc(profile.phone||"")}</b></div>
+<div class="profile-row"><span>${esc(t("addrL"))}</span><b>${esc(profile.address||"")}</b></div>
+<div class="profile-row"><span>${esc(t("cityL"))}</span><b>${esc(profile.city||"")}</b></div>
+<div class="profile-row"><span>${esc(t("pinL"))}</span><b>${esc(profile.pin||"")}</b></div></div>`
+:`<div class="acc-panel"><p class="sub" style="margin:0 0 12px">${esc(t("loginToSee"))}</p><button class="btn btn-p" onclick="document.getElementById('loginBtn').click()">${esc(t("login"))}</button></div>`}
+<h3 class="acc-sec-h" id="accOrders">🧾 ${esc(t("myOrders"))}</h3>
+<div id="myOrders">${profile?`<p class="sub">${esc(t("loading"))}</p>`:`<p class="sub">${esc(t("loginToSee"))}</p>`}</div>
+<h3 class="acc-sec-h" id="accWishlist">♥ ${esc(t("wishlist"))}</h3>
+${wished.length?`<div class="grid">${wished.map(o=>cardHTML(o.p,o.i,true)).join("")}</div>`
+:`<div class="acc-panel" style="text-align:center"><div style="font-size:44px;color:#e11d48">♡</div><p class="sub">${esc(t("wishlistEmpty"))}</p><button class="btn btn-p" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">${esc(t("orderNow"))}</button></div>`}
+${profile?`<button class="logoutbtn" id="logoutBtn">${esc(t("logout"))}</button>`:""}`;
+if(profile){$("logoutBtn").onclick=()=>{profile=null;myOrdersCache=null;myOrdersPhone="";try{localStorage.removeItem("apnaProfile")}catch(_){}renderLoginBtn();renderAccount()};
+loadMyOrders(false)}}
 async function loadMyOrders(force){
 const mo=$("myOrders");if(!mo||!profile)return;
 if(!force&&myOrdersCache&&myOrdersPhone===profile.phone){renderMyOrdersList(myOrdersCache);return}
@@ -336,7 +462,8 @@ if(rows===null){if(prevRows)renderMyOrdersList(prevRows);return}
 if(force)toastOrderChanges(prevRows,rows);
 myOrdersCache=rows;myOrdersPhone=profile.phone;renderMyOrdersList(rows)}
 function renderMyOrdersList(rows){const mo=$("myOrders");if(!mo)return;
-mo.innerHTML=rows.length?rows.map(orderHTML).join(""):`<p class="sub">${t("ordersEmpty")}</p>`}
+mo.innerHTML=rows.length?rows.map(orderHTML).join(""):`<p class="sub">${t("ordersEmpty")}</p>`;
+const card=document.querySelector(".acc-cards .acc-card");if(card&&!card.querySelector(".acc-count")){const b=document.createElement("span");b.className="acc-count";b.textContent=rows.length;card.appendChild(b)}else if(card)card.querySelector(".acc-count").textContent=rows.length}
 $("trackBtn").onclick=async()=>{const ref=$("trackRef").value.trim().toUpperCase(),
 phone=$("trackPhone").value.replace(/\D/g,"").slice(-10),out=$("trackOut");
 if(!ref||!/^[6-9]\d{9}$/.test(phone)){out.innerHTML=`<p class="err">${t("trackNeed")}</p>`;return}
@@ -390,17 +517,24 @@ try{const {data}=await sb.from("settings").select("key,value");
 if(r.key==="apna_business"&&r.value)biz=Object.assign(biz,r.value);
 if(r.key==="business"&&r.value&&r.value.upi_id&&!biz.upi_id)biz.upi_id=r.value.upi_id});
 applyFooter();
-renderProducts();if($("detail").classList.contains("open"))renderDetail()}catch(_){}}
+renderProducts();renderCart();renderAccount();if($("detail").classList.contains("open"))renderDetail()}catch(_){}}
 async function loadReviews(){if(!sb){revCache=[];renderReviews();return}
 try{const {data}=await sb.from("reviews").select("customer_name,rating,review,service,created_at")
 .eq("approved",true).eq("service","Apna Store").order("created_at",{ascending:false}).limit(30);
 revCache=data||[]}catch(_){revCache=[]}renderReviews()}
 $("heroWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello Apna Store, I would like to order a product.");
 $("heroCall").href="tel:+"+WA;
+const carTrack=$("carTrack"),carDots=[...document.querySelectorAll("#carDots button")];let carIdx=0;
+function goSlide(i){carIdx=(i+3)%3;if(carTrack)carTrack.scrollTo({left:carIdx*carTrack.clientWidth,behavior:"smooth"});
+carDots.forEach((d,j)=>d.classList.toggle("on",j===carIdx))}
+carDots.forEach((d,i)=>d.onclick=()=>goSlide(i));
+if(carTrack)carTrack.addEventListener("scroll",()=>{const i=Math.round(carTrack.scrollLeft/Math.max(1,carTrack.clientWidth));
+if(i!==carIdx){carIdx=Math.min(2,Math.max(0,i));carDots.forEach((d,j)=>d.classList.toggle("on",j===carIdx))}},{passive:true});
+setInterval(()=>{if(!document.hidden&&!$("detail").classList.contains("open")&&!$("cartView").classList.contains("open"))goSlide(carIdx+1)},4500);
 const secs=["home","shop","track","account"];
 function onScroll(){let cur="home";secs.forEach(id=>{const e=$(id);
 if(e&&e.getBoundingClientRect().top<window.innerHeight*0.45)cur=id});
-document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===cur))}
+const navCur=cur==="shop"||cur==="track"?"categories":cur;document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===navCur))}
 addEventListener("scroll",onScroll,{passive:true});
-paintStars();setLang("en");loadSettings();loadReviews();onScroll();
+paintStars();setLang(lang);renderCart();loadSettings();loadReviews();onScroll();
 </script></body></html>
