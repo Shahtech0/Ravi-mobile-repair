@@ -209,7 +209,7 @@ nav.bottom a{position:relative}
 <div style="display:flex;justify-content:space-between;align-items:center;background:#faf7ff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:10px 0;font-size:17px"><span data-i="total">Total</span><b id="ordTotalLine"></b></div>
 <label data-i="nameL">Your name</label><input id="oName">
 <label data-i="mobL">Mobile number</label><input id="oPhone" inputmode="numeric" maxlength="10">
-<div id="modelRow"><label id="modelLabel">Your phone model (optional)</label><input id="oModel" list="phoneModels" data-i-ph="modelSearchPh" placeholder="Search model, e.g. Redmi Note 13" autocomplete="off"><datalist id="phoneModels"></datalist><p class="model-hint" id="modelHint" data-i="modelHint">Choose from the list, or type your model if it is not listed.</p></div>
+<div id="modelRow"><label id="modelLabel">Your phone model (optional)</label><input id="oModel" list="phoneModels" maxlength="60" data-i-ph="modelSearchPh" placeholder="Search model, e.g. Redmi Note 13" autocomplete="off"><datalist id="phoneModels"></datalist><p class="model-hint" id="modelHint" data-i="modelHint">Choose from the list, or type your model if it is not listed.</p></div>
 <label data-i="addrL">Full address</label><textarea id="oAddr" rows="2"></textarea>
 <label data-i="cityL">City</label><input id="oCity" value="Ludhiana">
 <label data-i="pinL">PIN code</label><input id="oPin" inputmode="numeric" maxlength="6">
@@ -343,14 +343,14 @@ const pCap=p=>lang==="hi"?(p.caption_hi||autoHindi(p.caption_en)||pDesc(p)):(p.c
 const photoImg=p=>p&&/^https?:\/\//.test(p.photo||"")?`<img src="${esc(p.photo)}" alt="${esc(pName(p))}" loading="lazy" onerror="this.remove()">`:"";
 const pIcon=p=>/cable/i.test(p&&p.name_en||"")?"🔗":/mobile stand|phone stand/i.test(p&&p.name_en||"")?"🧍":((p&&p.ic)||"🛍️");
 const PHONE_MODELS=["Samsung Galaxy A14","Samsung Galaxy A15","Samsung Galaxy A34","Samsung Galaxy A54","Samsung Galaxy M14","Samsung Galaxy M34","Samsung Galaxy F14","Samsung Galaxy F34","Samsung Galaxy S23","Samsung Galaxy S24","Redmi 12","Redmi 13C","Redmi Note 12","Redmi Note 13","Redmi Note 13 Pro","Redmi Note 14","Poco M6","Poco X6","Poco X6 Pro","Realme 11","Realme 12","Realme 13","Realme Narzo 60","Realme C53","Realme C55","Vivo T2","Vivo T3","Vivo V29","Vivo V30","Vivo Y28","Vivo Y100","Oppo A58","Oppo A78","Oppo Reno 11","Oppo Reno 12","iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15","iPhone 16","OnePlus Nord CE 3","OnePlus Nord CE 4","OnePlus 12R","Motorola G54","Motorola G64","Motorola Edge 40","Motorola Edge 50","Infinix Hot 40","Infinix Note 40","Tecno Spark 20","Tecno Camon 30","iQOO Z9","iQOO Neo 9","Nothing Phone 2a","Google Pixel 7a","Google Pixel 8"];
-const needsModel=p=>!!p&&/tempered glass|mobile cover|back cover|phone cover/i.test(p.name_en||"")||!!p&&/टेम्पर्ड ग्लास|मोबाइल कवर/.test(p.name_hi||"");
-function modelSugHTML(q){const v=String(q||"").trim().toLowerCase();const list=PHONE_MODELS.filter(m=>!v||m.toLowerCase().includes(v)).slice(0,8);
+const needsModel=p=>!!p&&(/tempered|screen guard|\bglass\b|\bcover\b/i.test(p.name_en||"")||/ग्लास|कवर/.test(p.name_hi||""));
+function modelSugHTML(q){const v=String(q||"").trim().toLowerCase();const toks=v.split(/\s+/).filter(Boolean);const list=PHONE_MODELS.filter(m=>toks.every(tok=>m.toLowerCase().includes(tok))).slice(0,8);
 return list.map(m=>`<button type="button" onclick="pickModel(decodeURIComponent('${encodeURIComponent(m).replace(/'/g,"%27")}'))">📱 ${esc(m)}</button>`).join("")}
 window.detModelInput=function(v){detModel=v;try{localStorage.setItem("apnaPhoneModel",v)}catch(_){}const el=$("detModelList");if(el)el.innerHTML=modelSugHTML(v)};
 window.pickModel=function(m){detModel=m;try{localStorage.setItem("apnaPhoneModel",m)}catch(_){}const inp=$("detModel");if(inp)inp.value=m;const el=$("detModelList");if(el)el.innerHTML=""};
 function requireDetModel(){const p=products[detI];if(!needsModel(p))return true;detModel=($("detModel")?$("detModel").value:detModel).trim();
 if(detModel)return true;showToast(()=>t("eModel"));const inp=$("detModel");if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>inp.focus(),350)}return false}
-function modelPickerHTML(){return `<div class="modelbox"><label for="detModel">📱 ${esc(t("modelReq"))}</label><input id="detModel" value="${esc(detModel)}" placeholder="${esc(t("modelSearchPh"))}" autocomplete="off" oninput="detModelInput(this.value)"><div class="model-list" id="detModelList">${detModel?"":modelSugHTML("")}</div><p class="model-hint">${esc(t("modelHint"))}</p></div>`}
+function modelPickerHTML(){return `<div class="modelbox"><label for="detModel">📱 ${esc(t("modelReq"))}</label><input id="detModel" value="${esc(detModel)}" placeholder="${esc(t("modelSearchPh"))}" autocomplete="off" maxlength="60" onfocus="detModelInput(this.value)" oninput="detModelInput(this.value)"><div class="model-list" id="detModelList"></div><p class="model-hint">${esc(t("modelHint"))}</p></div>`}
 {const dl=$("phoneModels");if(dl)dl.innerHTML=PHONE_MODELS.map(m=>`<option value="${esc(m)}"></option>`).join("")}
 function cardHTML(p,i,plus){const off=p.mrp>p.price?Math.round((1-p.price/p.mrp)*100):0;
 return `<div class="card" onclick="openDetail(${i})"><button class="wishbtn ${isWished(p)?"on":""}" onclick="event.stopPropagation();toggleWish(decodeURIComponent('${encodeURIComponent(p.name_en||"").replace(/'/g,"%27")}'))" aria-label="${esc(t(isWished(p)?"removeWish":"addWish"))}" aria-pressed="${isWished(p)}">${isWished(p)?"♥":"♡"}</button>${off?`<span class="off">${off}% ${t("off")}</span>`:""}<div class="pimg">${esc(pIcon(p))}${photoImg(p)}</div>
@@ -425,7 +425,7 @@ function saveCart(){try{localStorage.setItem("apnaCart",JSON.stringify(cart))}ca
 function cartItems(){return cart.map(c=>{const p=products.find(x=>x.name_en===c.name);return p&&p.on!==false?{p:p,qty:Math.min(20,Math.max(1,c.qty||1)),model:c.model||""}:null}).filter(Boolean)}
 function cartTotal(){return cartItems().reduce((sum,x)=>sum+x.p.price*x.qty,0)}
 function updateCartBadge(){const n=cart.reduce((sum,c)=>sum+(c.qty||0),0),b=$("cartBadge");if(b){b.textContent=n;b.style.display=n?"block":"none"}}
-window.addToCart=function(i,qty,model){const p=products[i];if(!p)return;model=String(model||"").trim();
+window.addToCart=function(i,qty,model){const p=products[i];if(!p)return;if(i===detI&&$("detail").classList.contains("open")&&$("detModel"))model=$("detModel").value;model=String(model||"").trim();
 if(needsModel(p)&&!model){if(i===detI&&$("detail").classList.contains("open")){requireDetModel()}else{openDetail(i);setTimeout(()=>requireDetModel(),80)}return}
 const found=cart.find(c=>c.name===p.name_en&&(c.model||"").toLowerCase()===model.toLowerCase());
 if(found)found.qty=Math.min(20,(found.qty||1)+(qty||1));else cart.push({name:p.name_en,qty:qty||1,model:model});
@@ -474,19 +474,19 @@ return `<div class="upibox"><b>📱 ${t("upiT")}</b><div style="color:#b45309;fo
 function drawQR(){document.querySelectorAll("[data-qr]").forEach(el=>{if(typeof qrcode!=="function")return;
 try{const qr=qrcode(0,"M");qr.addData(el.dataset.qr);qr.make();el.innerHTML=qr.createSvgTag({cellSize:5,margin:8,scalable:true})}catch(_){}})}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("open"));
-$("placeBtn").onclick=async()=>{const name=$("oName").value.trim(),phone=$("oPhone").value.replace(/\D/g,"").slice(-10),
+let placingOrder=false;$("placeBtn").onclick=async()=>{if(placingOrder)return;const name=$("oName").value.trim(),phone=$("oPhone").value.replace(/\D/g,"").slice(-10),
 addr=$("oAddr").value.trim(),city=$("oCity").value.trim()||"Ludhiana",pin=$("oPin").value.trim(),model=$("oModel").value.trim();
 const err=m=>{$("ordErr").textContent=m};
 if(!name)return err(t("eName"));if(!/^[6-9]\d{9}$/.test(phone))return err(t("ePhone"));
-if(!addr)return err(t("eAddr"));if(!/^\d{6}$/.test(pin))return err(t("ePin"));if(ordModelReq&&!model){err(t("eModel"));$("oModel").focus();return}err("");
+if(!addr)return err(t("eAddr"));if(!/^\d{6}$/.test(pin))return err(t("ePin"));if(ordModelReq&&!model){err(t("eModel"));$("oModel").focus();return}err("");placingOrder=true;$("placeBtn").disabled=true;
 const total=cartOrder?cartTotal():ordP.price*ordQty,key=[cartOrder?cartOrder.map(x=>x.p.name_en+"("+(x.model||model)+")x"+x.qty).join(","):ordP.name_en+"("+model+")",ordQty,phone,addr].join("|");
 if(key!==ordKey){ordKey=key;ordRef="APS-"+Math.random().toString(36).slice(2,8).toUpperCase()}
 const hi=lang==="hi";
 const lines=hi?[`🛒 नया ऑर्डर — अपना स्टोर (${ordRef})`,"",`नाम: ${name}`,`मोबाइल: +91 ${phone}`,
-cartOrder?`उत्पाद: ${cartOrder.map(x=>(x.p.name_hi||autoHindi(x.p.name_en))+((x.model||(needsModel(x.p)?model:""))?` (मॉडल: ${x.model||model})`:"")+" × "+x.qty).join(", ")}`:`उत्पाद: ${ordP.name_hi||autoHindi(ordP.name_en)}${model?` (मॉडल: ${model})`:""} × ${ordQty}`,`कुल राशि: ${inr(total)}`,(!cartOrder&&model&&!needsModel(ordP))?`फ़ोन मॉडल: ${model}`:null,
+cartOrder?`उत्पाद: ${cartOrder.map(x=>(x.p.name_hi||autoHindi(x.p.name_en))+((x.model||(needsModel(x.p)?model:""))?` (मॉडल: ${x.model||model})`:"")+" × "+x.qty).join(", ")}`:`उत्पाद: ${ordP.name_hi||autoHindi(ordP.name_en)}${model?` (मॉडल: ${model})`:""} × ${ordQty}`,`कुल राशि: ${inr(total)}`,(cartOrder&&model&&!cartOrder.some(x=>needsModel(x.p)))?`फ़ोन मॉडल: ${model}`:null,
 `पता: ${addr}`,`शहर: ${city} - ${pin}`,`भुगतान: ${ordPay==="online"?"ऑनलाइन (UPI)":"नकद"} (डिलीवरी के बाद)`]
 :[`🛒 New Order — Apna Store (${ordRef})`,"",`Name: ${name}`,`Mobile: +91 ${phone}`,
-cartOrder?`Products: ${cartOrder.map(x=>x.p.name_en+((x.model||(needsModel(x.p)?model:""))?` (Model: ${x.model||model})`:"")+" × "+x.qty).join(", ")}`:`Product: ${ordP.name_en}${model?` (Model: ${model})`:""} × ${ordQty}`,`Total: ${inr(total)}`,(!cartOrder&&model&&!needsModel(ordP))?`Phone model: ${model}`:null,
+cartOrder?`Products: ${cartOrder.map(x=>x.p.name_en+((x.model||(needsModel(x.p)?model:""))?` (Model: ${x.model||model})`:"")+" × "+x.qty).join(", ")}`:`Product: ${ordP.name_en}${model?` (Model: ${model})`:""} × ${ordQty}`,`Total: ${inr(total)}`,(cartOrder&&model&&!cartOrder.some(x=>needsModel(x.p)))?`Phone model: ${model}`:null,
 `Address: ${addr}`,`City: ${city} - ${pin}`,`Payment: ${ordPay==="online"?"Online (UPI)":"Cash"} (payable after delivery)`];
 const msg=lines.filter(Boolean).join("\n");
 const today=new Date(),pref=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
@@ -498,7 +498,7 @@ payment_mode:ordPay,final_amount:total})}catch(_){}}
 if(model){detModel=model;try{localStorage.setItem("apnaPhoneModel",model)}catch(_){}}saveProfile({phone:phone,name:name,address:addr,city:city,pin:pin});
 if(cartOrder){cart=[];saveCart();renderCart();cartOrder=null}
 $("ordConfirm").innerHTML=`<div style="background:#f0fdf4;border:1.5px solid var(--grn);border-radius:16px;padding:14px;margin:12px 0"><b>${t("confirmH")}</b><pre style="white-space:pre-wrap;font:inherit;margin:8px 0">${esc(msg)}</pre><p style="margin:0">${t("confirmP")}</p></div>`;
-window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");myOrdersCache=null;renderLoginBtn();renderAccount()};
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");myOrdersCache=null;renderLoginBtn();renderAccount();placingOrder=false;$("placeBtn").disabled=false};
 function saveProfile(p){profile=p;try{localStorage.setItem("apnaProfile",JSON.stringify(p))}catch(_){}
 if(sb){try{sb.rpc("upsert_customer",{p_phone:p.phone,p_name:p.name,p_address:p.address,p_city:p.city,p_pin:p.pin}).then(()=>{},()=>{})}catch(_){}}}
 function renderLoginBtn(){$("loginBtn").textContent=profile?("👤 "+(profile.name||"").split(" ")[0]):t("login")}
