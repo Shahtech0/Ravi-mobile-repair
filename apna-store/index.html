@@ -120,6 +120,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 14px 6px;l
 .cartbadge{position:absolute;top:1px;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#dc2626;color:#fff;font-size:11px;font-weight:900;line-height:19px;display:none}
 nav.bottom a{position:relative}
 .cartview{position:fixed;inset:0;z-index:71;background:#faf7ff;overflow-y:auto;display:none}.cartview.open{display:block}
+.accpage{z-index:69}.accpage .detail-in{padding-bottom:calc(36px + env(safe-area-inset-bottom))}.accpage h2.sec{margin-top:20px}.accpage .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acc-tiles .acc-card{min-height:118px}.acc-help-actions{display:grid;gap:10px;margin:14px 0}.acc-help-actions .btn{justify-content:center;padding:15px}.accpage .panel{margin-top:14px}button.helpbtn{font:inherit;cursor:pointer}
 .cartitem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}
 .cartitem .thumb{width:58px;height:58px;flex:0 0 auto;border-radius:13px;background:linear-gradient(145deg,#f3efff,#e9e2ff);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;position:relative}
 .cartitem .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -186,7 +187,7 @@ nav.bottom a{position:relative}
 <label data-i="revTextL">Your review</label><textarea id="revText" rows="3"></textarea>
 <div class="err" id="revErr"></div><button class="btn btn-p" id="revBtn" data-i="revBtn">⭐ Submit Review</button></div></section>
 </main>
-<footer><b>Apna Store</b> — <span data-i="foot">Mobile accessories, home delivery</span><br><span id="footArea">Haibowal, Ludhiana</span> • <span id="footHours">9 AM – 8:30 PM</span><br><a id="footPhone" href="tel:+918146766541">+91 81467 66541</a><br><a href="#track" data-i="navTrack">Track</a></footer>
+<footer><b>Apna Store</b> — <span data-i="foot">Mobile accessories, home delivery</span><br><span id="footArea">Haibowal, Ludhiana</span> • <span id="footHours">9 AM – 8:30 PM</span><br><a id="footPhone" href="tel:+918146766541">+91 81467 66541</a><br><a href="#account-track" onclick="openAccPage('track');return false" data-i="navTrack">Track</a></footer>
 <nav class="bottom"><div class="row">
 <a href="#home" data-nav="home" class="on"><span class="ic">🏠</span><span data-i="navHome">Home</span></a>
 <a href="#categories" data-nav="categories"><span class="ic">▦</span><span data-i="navCategories">Categories</span></a>
@@ -195,6 +196,7 @@ nav.bottom a{position:relative}
 </div></nav>
 <div class="detail" id="detail" aria-hidden="true"><div class="detail-in" id="detailIn"></div></div>
 <div class="cartview" id="cartView" aria-hidden="true"><div class="detail-in" id="cartIn"></div></div>
+<div class="detail accpage" id="accPage" aria-hidden="true"><div class="detail-in" id="accPageIn"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="ordModal"><div class="sheet"><button class="x" data-close="ordModal">✕</button>
 <h3 id="ordTitle">Order</h3><p class="sub" id="ordPrice"></p>
@@ -230,18 +232,18 @@ const SB_URL="https://zjonyohkmrrwvvrxhaca.supabase.co",SB_KEY="sb_publishable_X
 let sb=null;try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(_){sb=null}
 const WA="918146766541";
 const defaultStationery=[
-{ic:"🖊️",category:"stationery",photo:"",caption_en:"A smooth-writing ball pen for everyday notes, school and office work.",caption_hi:"रोज़ के नोट्स, स्कूल और कार्यालय के काम के लिए सुगम लेखन वाला बॉल पेन।",name_en:"Ball Pen",name_hi:"बॉल पेन",desc_en:"Smooth writing ball pen",desc_hi:"सुगम लेखन वाला बॉल पेन",price:20,mrp:40,on:true},
+{ic:"🖊️",category:"stationery",photo:"https://br-ar.pl/wp-content/uploads/2018/09/19586-08d.jpg",caption_en:"A smooth-writing ball pen for everyday notes, school and office work.",caption_hi:"रोज़ के नोट्स, स्कूल और कार्यालय के काम के लिए सुगम लेखन वाला बॉल पेन।",name_en:"Ball Pen",name_hi:"बॉल पेन",desc_en:"Smooth writing ball pen",desc_hi:"सुगम लेखन वाला बॉल पेन",price:20,mrp:40,on:true},
 {ic:"🖋️",category:"stationery",photo:"",caption_en:"A smooth gel ink pen that gives clean, dark and comfortable writing.",caption_hi:"साफ़, गहरी और आरामदायक लिखावट देने वाला सुगम जेल इंक पेन।",name_en:"Gel Pen",name_hi:"जेल पेन",desc_en:"Smooth gel ink pen",desc_hi:"सुगम जेल इंक पेन",price:30,mrp:50,on:true},
 {ic:"✏️",category:"stationery",photo:"",caption_en:"A good-quality pencil for writing, drawing and school work.",caption_hi:"लेखन, चित्रकारी और स्कूल के काम के लिए अच्छी गुणवत्ता वाली पेंसिल।",name_en:"Pencil",name_hi:"पेंसिल",desc_en:"Writing and drawing pencil",desc_hi:"लेखन और चित्रकारी के लिए पेंसिल",price:10,mrp:20,on:true},
-{ic:"🖍️",category:"stationery",photo:"",caption_en:"A bright highlighter to mark important lines in books and notes.",caption_hi:"किताबों और नोट्स में महत्वपूर्ण पंक्तियों को चिह्नित करने के लिए चमकीला हाइलाइटर।",name_en:"Highlighter",name_hi:"हाइलाइटर",desc_en:"Bright text highlighter",desc_hi:"चमकीला टेक्स्ट हाइलाइटर",price:40,mrp:80,on:true},
-{ic:"✒️",category:"stationery",photo:"",caption_en:"A permanent marker for clear marking on paper, cardboard and other surfaces.",caption_hi:"कागज़, गत्ते और अन्य सतहों पर स्पष्ट निशान लगाने के लिए परमानेंट मार्कर।",name_en:"Permanent Marker",name_hi:"परमानेंट मार्कर",desc_en:"Long-lasting permanent marker",desc_hi:"लंबे समय तक चलने वाला परमानेंट मार्कर",price:50,mrp:100,on:true},
-{ic:"🧴",category:"stationery",photo:"",caption_en:"An easy-to-use glue stick for paper craft, projects and school work.",caption_hi:"कागज़ की कला, प्रोजेक्ट और स्कूल के काम के लिए आसानी से उपयोग होने वाली ग्लू स्टिक।",name_en:"Glue Stick",name_hi:"ग्लू स्टिक",desc_en:"Easy-to-use glue stick",desc_hi:"आसानी से उपयोग होने वाली ग्लू स्टिक",price:40,mrp:70,on:true},
-{ic:"⭕",category:"stationery",photo:"",caption_en:"Strong adhesive tape for packing, sticking and everyday repairs.",caption_hi:"पैकिंग, चिपकाने और रोज़ की मरम्मत के लिए मज़बूत चिपकने वाला टेप।",name_en:"Tape",name_hi:"टेप",desc_en:"Strong adhesive tape",desc_hi:"मज़बूत चिपकने वाला टेप",price:30,mrp:60,on:true},
+{ic:"🖍️",category:"stationery",photo:"https://cdn.insales-shop.ru/r/sRplE59kBEA/rs:fit:1000:0:1/q:100/plain/images/products/1/1863/855664455/21ce41fb57282516e4637a6c4fdc5250_xl.jpg@jpg",caption_en:"A bright highlighter to mark important lines in books and notes.",caption_hi:"किताबों और नोट्स में महत्वपूर्ण पंक्तियों को चिह्नित करने के लिए चमकीला हाइलाइटर।",name_en:"Highlighter",name_hi:"हाइलाइटर",desc_en:"Bright text highlighter",desc_hi:"चमकीला टेक्स्ट हाइलाइटर",price:40,mrp:80,on:true},
+{ic:"✒️",category:"stationery",photo:"https://images.tovaropediya.ru/images/products/77/6e/2c/ca/71/776e2cca71f29ee05ca64f5ccb321fc4.jpg",caption_en:"A permanent marker for clear marking on paper, cardboard and other surfaces.",caption_hi:"कागज़, गत्ते और अन्य सतहों पर स्पष्ट निशान लगाने के लिए परमानेंट मार्कर।",name_en:"Permanent Marker",name_hi:"परमानेंट मार्कर",desc_en:"Long-lasting permanent marker",desc_hi:"लंबे समय तक चलने वाला परमानेंट मार्कर",price:50,mrp:100,on:true},
+{ic:"🧴",category:"stationery",photo:"https://media.baamboozle.com/uploads/images/456882/1635135266_19809.jpeg",caption_en:"An easy-to-use glue stick for paper craft, projects and school work.",caption_hi:"कागज़ की कला, प्रोजेक्ट और स्कूल के काम के लिए आसानी से उपयोग होने वाली ग्लू स्टिक।",name_en:"Glue Stick",name_hi:"ग्लू स्टिक",desc_en:"Easy-to-use glue stick",desc_hi:"आसानी से उपयोग होने वाली ग्लू स्टिक",price:40,mrp:70,on:true},
+{ic:"⭕",category:"stationery",photo:"https://images.nexusapp.co/assets/af/f1/0f/751071886.jpg",caption_en:"Strong adhesive tape for packing, sticking and everyday repairs.",caption_hi:"पैकिंग, चिपकाने और रोज़ की मरम्मत के लिए मज़बूत चिपकने वाला टेप।",name_en:"Tape",name_hi:"टेप",desc_en:"Strong adhesive tape",desc_hi:"मज़बूत चिपकने वाला टेप",price:30,mrp:60,on:true},
 {ic:"📏",category:"stationery",photo:"",caption_en:"A 30 cm scale for accurate measuring and straight lines.",caption_hi:"सटीक माप और सीधी रेखाओं के लिए 30 सेंटीमीटर का स्केल।",name_en:"Scale",name_hi:"स्केल",desc_en:"30 cm ruler scale",desc_hi:"30 सेंटीमीटर का स्केल",price:30,mrp:50,on:true},
 {ic:"🧽",category:"stationery",photo:"",caption_en:"A soft eraser that removes pencil marks cleanly without tearing the paper.",caption_hi:"कागज़ फाड़े बिना पेंसिल के निशान साफ़ करने वाला नरम रबर।",name_en:"Eraser",name_hi:"रबर",desc_en:"Soft pencil eraser",desc_hi:"नरम पेंसिल रबर",price:10,mrp:20,on:true},
 {ic:"🔺",category:"stationery",photo:"",caption_en:"A handy sharpener for a clean, fine pencil point.",caption_hi:"पेंसिल की साफ़ और बारीक नोक के लिए उपयोगी शार्पनर।",name_en:"Sharpener",name_hi:"शार्पनर",desc_en:"Pencil sharpener",desc_hi:"पेंसिल शार्पनर",price:15,mrp:30,on:true},
 {ic:"✂️",category:"stationery",photo:"",caption_en:"Sharp scissors for paper, craft and everyday cutting work.",caption_hi:"कागज़, कला और रोज़ के काटने के काम के लिए तेज़ धार वाली कैंची।",name_en:"Scissors",name_hi:"कैंची",desc_en:"Sharp cutting scissors",desc_hi:"तेज़ धार वाली कैंची",price:60,mrp:120,on:true},
-{ic:"📓",category:"stationery",photo:"",caption_en:"A ruled notebook for school, college and daily notes.",caption_hi:"स्कूल, कॉलेज और रोज़ के नोट्स के लिए रूलदार नोटबुक।",name_en:"Notebook",name_hi:"नोटबुक",desc_en:"Ruled notebook",desc_hi:"रूलदार नोटबुक",price:60,mrp:100,on:true},
+{ic:"📓",category:"stationery",photo:"https://www.lexis.se/wp-content/uploads/2026/05/321713-3-3000px_1-scaled.jpg",caption_en:"A ruled notebook for school, college and daily notes.",caption_hi:"स्कूल, कॉलेज और रोज़ के नोट्स के लिए रूलदार नोटबुक।",name_en:"Notebook",name_hi:"नोटबुक",desc_en:"Ruled notebook",desc_hi:"रूलदार नोटबुक",price:60,mrp:100,on:true},
 {ic:"📒",category:"stationery",photo:"",caption_en:"A long register with ruled pages for accounts, records and notes.",caption_hi:"हिसाब, रिकॉर्ड और नोट्स के लिए रूलदार पृष्ठों वाला लंबा रजिस्टर।",name_en:"Register",name_hi:"रजिस्टर",desc_en:"Long ruled register",desc_hi:"लंबा रूलदार रजिस्टर",price:120,mrp:200,on:true},
 {ic:"📄",category:"stationery",photo:"",caption_en:"A4 size paper sheets for printing, projects and office use.",caption_hi:"प्रिंटिंग, प्रोजेक्ट और कार्यालय के उपयोग के लिए ए4 आकार की कागज़ की शीट।",name_en:"A4 Sheets",name_hi:"ए4 शीट",desc_en:"A4 size paper sheets",desc_hi:"ए4 आकार की कागज़ की शीट",price:150,mrp:250,on:true},
 {ic:"🌈",category:"stationery",photo:"",caption_en:"A colour pencil set for drawing, colouring and school art work.",caption_hi:"चित्रकारी, रंग भरने और स्कूल की कला के काम के लिए रंगीन पेंसिल का सेट।",name_en:"Colour Pencils",name_hi:"रंगीन पेंसिल",desc_en:"Colour pencil set",desc_hi:"रंगीन पेंसिल का सेट",price:80,mrp:150,on:true},
@@ -252,20 +254,20 @@ const defaultStationery=[
 {ic:"📐",category:"stationery",photo:"",caption_en:"A complete geometry box with essential instruments for maths work.",caption_hi:"गणित के काम के लिए आवश्यक उपकरणों वाला पूर्ण ज्योमेट्री बॉक्स।",name_en:"Geometry Box",name_hi:"ज्योमेट्री बॉक्स",desc_en:"Complete geometry box",desc_hi:"पूर्ण ज्योमेट्री बॉक्स",price:100,mrp:200,on:true},
 {ic:"🖍️",category:"stationery",photo:"",caption_en:"A wax crayons set with bright colours for children and art work.",caption_hi:"बच्चों और कला के काम के लिए चमकीले रंगों वाला मोम क्रेयॉन का सेट।",name_en:"Crayons",name_hi:"क्रेयॉन",desc_en:"Wax crayons set",desc_hi:"मोम क्रेयॉन का सेट",price:60,mrp:120,on:true}];
 let products=[
-{ic:"🛡️",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Tempered Glass",name_hi:"टेम्पर्ड ग्लास",desc_en:"Screen protection",desc_hi:"स्क्रीन सुरक्षा",price:149,mrp:299,on:true},
-{ic:"📱",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Mobile Cover",name_hi:"मोबाइल कवर",desc_en:"Back cover",desc_hi:"बैक कवर",price:299,mrp:499,on:true},
-{ic:"🔌",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Fast Charger",name_hi:"फ़ास्ट चार्जर",desc_en:"Fast charging adapter",desc_hi:"तेज़ चार्जिंग एडॉप्टर",price:399,mrp:799,on:true},
-{ic:"🧵",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"USB Cable",name_hi:"USB केबल",desc_en:"Charging cable",desc_hi:"चार्जिंग केबल",price:199,mrp:399,on:true},
-{ic:"🎧",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Wireless Earbuds",name_hi:"वायरलेस ईयरबड्स",desc_en:"Bluetooth earbuds",desc_hi:"ब्लूटूथ ईयरबड्स",price:999,mrp:1999,on:true},
-{ic:"🎵",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Neckband",name_hi:"नेकबैंड",desc_en:"Bluetooth neckband",desc_hi:"ब्लूटूथ नेकबैंड",price:300,mrp:999,on:true},
-{ic:"🔊",category:"mobile",photo:"",caption_en:"",caption_hi:"",name_en:"Speaker",name_hi:"स्पीकर",desc_en:"Bluetooth speaker",desc_hi:"ब्लूटूथ स्पीकर",price:299,mrp:599,on:true},
+{ic:"🛡️",category:"mobile",photo:"https://www.ishark.cz/wp-content/themes/ishark-phone/assets/images/accessories/glass-standard.jpg",caption_en:"",caption_hi:"",name_en:"Tempered Glass",name_hi:"टेम्पर्ड ग्लास",desc_en:"Screen protection",desc_hi:"स्क्रीन सुरक्षा",price:149,mrp:299,on:true},
+{ic:"📱",category:"mobile",photo:"https://img.sunsky-online.com/upload/store/product_l/EDA00799303A.jpg",caption_en:"",caption_hi:"",name_en:"Mobile Cover",name_hi:"मोबाइल कवर",desc_en:"Back cover",desc_hi:"बैक कवर",price:299,mrp:499,on:true},
+{ic:"🔌",category:"mobile",photo:"https://images3.joy-sourcing.com/product/s1400x0_jfsintlpro-000-da/t1/4294967296/983040/61098360330077/76085/691477c9E2f8e9d9c/b853b8a46c93f496.jpg!q100.webp",caption_en:"",caption_hi:"",name_en:"Fast Charger",name_hi:"फ़ास्ट चार्जर",desc_en:"Fast charging adapter",desc_hi:"तेज़ चार्जिंग एडॉप्टर",price:399,mrp:799,on:true},
+{ic:"🧵",category:"mobile",photo:"https://ss628.liverpool.com.mx/xl/1105389759.jpg",caption_en:"",caption_hi:"",name_en:"USB Cable",name_hi:"USB केबल",desc_en:"Charging cable",desc_hi:"चार्जिंग केबल",price:199,mrp:399,on:true},
+{ic:"🎧",category:"mobile",photo:"https://img-edg.joomcdn.net/29d691f6b84aca6f7d9c0eed6205438e3bd1c99c_original.jpeg",caption_en:"",caption_hi:"",name_en:"Wireless Earbuds",name_hi:"वायरलेस ईयरबड्स",desc_en:"Bluetooth earbuds",desc_hi:"ब्लूटूथ ईयरबड्स",price:999,mrp:1999,on:true},
+{ic:"🎵",category:"mobile",photo:"https://assets.benable.com/rec_object_photos/54276310/full_size/eb1ca96c10b32a3fc7b3.jpeg",caption_en:"",caption_hi:"",name_en:"Neckband",name_hi:"नेकबैंड",desc_en:"Bluetooth neckband",desc_hi:"ब्लूटूथ नेकबैंड",price:300,mrp:999,on:true},
+{ic:"🔊",category:"mobile",photo:"https://thai.wiredbluetoothheadphone.com/photo/ps65325339-tws_portable_bluetooth_speaker_sound_bass_remote_shutter_control_small_wireless_for_phones.jpg",caption_en:"",caption_hi:"",name_en:"Speaker",name_hi:"स्पीकर",desc_en:"Bluetooth speaker",desc_hi:"ब्लूटूथ स्पीकर",price:299,mrp:599,on:true},
 ...defaultStationery.map(p=>({...p}))];
-function mergeStationery(list){if(!Array.isArray(list)||!list.length)return products;return list.some(p=>p&&p.category==="stationery")?list:list.concat(defaultStationery.map(p=>({...p})))}
+const defaultPhotos={};products.forEach(p=>{if(p.photo)defaultPhotos[p.name_en]=p.photo});function withDefaultPhotos(list){return list.map(p=>p&&!(p.photo||"").trim()&&defaultPhotos[p.name_en]?{...p,photo:defaultPhotos[p.name_en]}:p)}function mergeStationery(list){if(!Array.isArray(list)||!list.length)return products;return withDefaultPhotos(list.some(p=>p&&p.category==="stationery")?list:list.concat(defaultStationery.map(p=>({...p}))))}
 
 let biz={name:"Apna Store",phone:"+918146766541",area:"Haibowal, Ludhiana",hours:"9 AM – 8:30 PM",upi_id:""};
 const T={
-en:{tagline:"Accessories • Home Delivery",login:"Login",searchPh:"Search products…",badge:"🏠 HOME DELIVERY",heroH:"Mobile Accessories at Your Home",heroP:"Covers, chargers, earbuds and more — delivered to your doorstep. Pay after delivery.",orderNow:"Order Now →",call:"📞 Call",t1:"Home Delivery",t1s:"In your area",t2:"Pay After Delivery",t2s:"Cash or UPI",t3:"Easy Support",t3s:"WhatsApp & Call",popH:"Popular Products",popSub:"Fixed prices. Order on WhatsApp and pay after delivery.",empty:"No products found.",trackH:"📦 Track Your Order",trackSub:"Enter your order reference and mobile number to see the status.",refL:"Order reference",refPh:"e.g. APS-XXXXXX",mobL:"Mobile number",mobPh:"10-digit mobile number",trackBtn:"View Status",accH:"👤 My Account",accSub:"Login once with your mobile number — your details stay saved and your orders appear here.",revH:"⭐ Customer Reviews",revSub:"Real reviews from our customers.",revFormH:"Share your review",nameL:"Your name",revStarsL:"Your rating",revTextL:"Your review",revBtn:"⭐ Submit Review",foot:"Mobile accessories, home delivery",navHome:"Home",navShop:"Shop",navTrack:"Track",navAcc:"Account",qty:"Quantity",total:"Total",modelL:"Your phone model (optional)",modelPh:"e.g. Redmi Note 13",addrL:"Full address",cityL:"City",pinL:"PIN code",payL:"Payment method",cash:"💵 Cash",online:"📱 Online (UPI)",payHint:"Payment is due only after delivery.",place:"💬 Place Order on WhatsApp",loginH:"👤 Customer Login",loginSub:"No password needed — your mobile number is your ID.",continueB:"Continue",firstTime:"First time here — please add your name and address once.",saveLogin:"Save & Login",off:"OFF",hello:"Hello",logout:"Logout",myOrders:"My Orders",loginToSee:"Please login to see your orders here.",ordersEmpty:"No orders yet. Order a product and it will appear here.",loading:"Loading…",revNone:"Our first reviews are on the way — yours could be the first!",revThanks:"Thank you! Your review will appear after approval. 🙏",ePhone:"Please enter a valid 10-digit mobile number",eName:"Please enter your name",eAddr:"Please enter your address",ePin:"Please enter a valid 6-digit PIN code",eStars:"Please select a star rating",eRev:"Please write a few words",trackNeed:"Please enter the order reference and a valid mobile number.",trackNotFound:"No order found for this reference and number. Please check and try again.",confirmH:"Your order is ready! ✓",confirmP:"Please tap Send on WhatsApp — we will confirm your order there.",upiT:"Pay by UPI Scanner",upiNote:"Please pay only after delivery — do not pay now.",stNew:"Order received",stAccepted:"Order accepted",stOnWay:"Out for delivery",stRepairing:"Preparing your order",stCompleted:"Delivered ✓",stCancelled:"Order cancelled",payReceived:"💰 Payment received — thank you!",payPending:"💵 Payment pending — payable after delivery.",updOrder:"🔔 Order {ref}: {status}",updPay:"🔔 Order {ref}: {payment}",catAll:"All",catMobile:"Mobile Accessories",catStationery:"Stationery",back:"Back",youSave:"You save",mrpLabel:"M.R.P.:",waOrder:"💬 WhatsApp",delInfo:"🏠 Home delivery in your area",payInfo:"💵 Cash or UPI — pay after delivery",supportInfo:"💬 WhatsApp and call support",related:"Related Products",navCategories:"Categories",navCart:"Cart",catEarbuds:"Earbuds",catSpeaker:"Speaker",catCharger:"Charger",dealsH:"🔥 Best Deals",dealsSub:"Top discounts — tap a product to see details.",offer2Badge:"✏️ STATIONERY",offer2H:"Stationery at Your Home",offer2P:"Copies, pens and school essentials — order easily and pay after delivery.",shopStationery:"Shop Stationery →",offer3Badge:"🔥 BEST DEALS",offer3H:"Big Savings, Fixed Prices",offer3P:"See today’s best discounts on mobile accessories. Pay only after delivery.",viewDeals:"View Deals →",addCart:"🛒 Add to Cart",addedCart:"Added to cart ✓",cartH:"My Cart",cartEmpty:"Your cart is empty. Add a product to get started.",remove:"Remove",checkout:"Place Order",orderBtn:"Order",cartTotal:"Cart total",hey:"Hey",guest:"Guest",guestSub:"Login to see your orders and saved details.",help:"Help",wishlist:"Wishlist",viewOrders:"View your orders",savedProducts:"Your saved products",wishlistEmpty:"Your wishlist is empty. Tap the heart on a product to save it here.",addWish:"Add to wishlist",removeWish:"Remove from wishlist",addedWish:"Saved to wishlist ♥",removedWish:"Removed from wishlist",profileH:"Profile Details",trustHelpMsg:"Hello Apna Store, I need help. Please assist me.",pageTitle:"Apna Store — Mobile Accessories and Stationery, Home Delivery"},
-hi:{tagline:"एक्सेसरीज़ • घर पर डिलीवरी",login:"लॉगिन करें",searchPh:"कवर, चार्जर, पेन, नोटबुक खोजें…",badge:"🏠 घर पर डिलीवरी",heroH:"मोबाइल एक्सेसरीज़ आपके घर पर",heroP:"कवर, चार्जर, ईयरबड्स और बहुत कुछ — आपके घर तक पहुँचाया जाएगा। डिलीवरी के बाद भुगतान करें।",orderNow:"अभी ऑर्डर करें →",call:"📞 कॉल करें",t1:"घर पर डिलीवरी",t1s:"आपके क्षेत्र में",t2:"डिलीवरी के बाद भुगतान",t2s:"नकद या UPI",t3:"आसान सहायता",t3s:"व्हाट्सऐप और कॉल",popH:"लोकप्रिय उत्पाद",popSub:"निश्चित मूल्य। WhatsApp पर ऑर्डर करें और डिलीवरी के बाद भुगतान करें।",empty:"कोई उत्पाद नहीं मिला।",trackH:"📦 अपना ऑर्डर ट्रैक करें",trackSub:"अपना ऑर्डर संदर्भ नंबर और मोबाइल नंबर डालकर स्थिति देखें।",refL:"ऑर्डर संदर्भ नंबर",refPh:"जैसे APS-XXXXXX",mobL:"मोबाइल नंबर",mobPh:"10 अंकों का मोबाइल नंबर",trackBtn:"स्थिति देखें",accH:"👤 मेरा खाता",accSub:"अपने मोबाइल नंबर से एक बार लॉगिन करें — आपकी जानकारी सेव रहेगी और आपके ऑर्डर यहाँ दिखाई देंगे।",revH:"⭐ ग्राहकों की समीक्षाएँ",revSub:"हमारे ग्राहकों की वास्तविक समीक्षाएँ।",revFormH:"अपनी समीक्षा साझा करें",nameL:"आपका नाम",revStarsL:"आपकी रेटिंग",revTextL:"आपकी समीक्षा",revBtn:"⭐ समीक्षा भेजें",foot:"मोबाइल एक्सेसरीज़, घर पर डिलीवरी",navHome:"होम",navShop:"खरीदें",navTrack:"ट्रैक करें",navAcc:"खाता",qty:"मात्रा",total:"कुल राशि",modelL:"आपके फ़ोन का मॉडल (वैकल्पिक)",modelPh:"जैसे Redmi Note 13",addrL:"पूरा पता",cityL:"शहर",pinL:"पिन कोड",payL:"भुगतान का तरीका",cash:"💵 नकद",online:"📱 ऑनलाइन (UPI)",payHint:"भुगतान केवल डिलीवरी के बाद करना है।",place:"💬 WhatsApp पर ऑर्डर करें",loginH:"👤 ग्राहक लॉगिन",loginSub:"पासवर्ड की आवश्यकता नहीं है — आपका मोबाइल नंबर ही आपकी पहचान है।",continueB:"आगे बढ़ें",firstTime:"पहली बार आए हैं — कृपया अपना नाम और पता एक बार जोड़ दें।",saveLogin:"सेव करके लॉगिन करें",off:"छूट",hello:"नमस्ते",logout:"लॉगआउट",myOrders:"मेरे ऑर्डर",loginToSee:"अपने ऑर्डर यहाँ देखने के लिए कृपया लॉगिन करें।",ordersEmpty:"अभी कोई ऑर्डर नहीं है। उत्पाद ऑर्डर करें, वह यहाँ दिखाई देगा।",loading:"लोड हो रहा है…",revNone:"हमारी पहली समीक्षाएँ शीघ्र आ रही हैं — पहली समीक्षा आपकी हो सकती है!",revThanks:"धन्यवाद! आपकी समीक्षा स्वीकृति के बाद दिखाई देगी। 🙏",ePhone:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें",eName:"कृपया अपना नाम लिखें",eAddr:"कृपया अपना पता लिखें",ePin:"कृपया सही 6 अंकों का पिन कोड लिखें",eStars:"कृपया स्टार रेटिंग चुनें",eRev:"कृपया कुछ शब्द लिखें",trackNeed:"कृपया ऑर्डर संदर्भ नंबर और सही मोबाइल नंबर डालें।",trackNotFound:"इस संदर्भ नंबर और मोबाइल नंबर पर कोई ऑर्डर नहीं मिला। कृपया जाँच करके पुनः प्रयास करें।",confirmH:"आपका ऑर्डर तैयार है! ✓",confirmP:"कृपया WhatsApp पर 'भेजें' दबाएँ — हम वहाँ आपके ऑर्डर की पुष्टि करेंगे।",upiT:"UPI स्कैनर द्वारा भुगतान करें",upiNote:"कृपया डिलीवरी के बाद ही भुगतान करें — अभी भुगतान न करें।",stNew:"ऑर्डर मिल गया है",stAccepted:"ऑर्डर स्वीकार कर लिया गया है",stOnWay:"डिलीवरी के लिए निकल गया है",stRepairing:"आपका ऑर्डर तैयार किया जा रहा है",stCompleted:"डिलीवरी हो गई ✓",stCancelled:"ऑर्डर रद्द कर दिया गया है",payReceived:"💰 भुगतान मिल गया है — धन्यवाद!",payPending:"💵 भुगतान बाकी है — डिलीवरी के बाद देना है।",updOrder:"🔔 ऑर्डर {ref}: {status}",updPay:"🔔 ऑर्डर {ref}: {payment}",catAll:"सभी",catMobile:"मोबाइल एक्सेसरीज़",catStationery:"स्टेशनरी",back:"वापस जाएँ",youSave:"आपकी बचत",mrpLabel:"एम.आर.पी.:",waOrder:"💬 WhatsApp",delInfo:"🏠 आपके क्षेत्र में घर पर डिलीवरी",payInfo:"💵 नकद या UPI — डिलीवरी के बाद भुगतान करें",supportInfo:"💬 व्हाट्सऐप और कॉल सहायता",related:"संबंधित उत्पाद",navCategories:"श्रेणियाँ",navCart:"कार्ट",catEarbuds:"ईयरबड्स",catSpeaker:"स्पीकर",catCharger:"चार्जर",dealsH:"🔥 सर्वोत्तम ऑफ़र",dealsSub:"सबसे अधिक छूट — विवरण देखने के लिए उत्पाद पर टैप करें।",offer2Badge:"✏️ स्टेशनरी",offer2H:"स्टेशनरी आपके घर पर",offer2P:"कॉपी, पेन और स्कूल का आवश्यक सामान — आसानी से ऑर्डर करें और डिलीवरी के बाद भुगतान करें।",shopStationery:"स्टेशनरी खरीदें →",offer3Badge:"🔥 सर्वोत्तम ऑफ़र",offer3H:"बड़ी बचत, निश्चित मूल्य",offer3P:"मोबाइल एक्सेसरीज़ पर आज की सबसे अच्छी छूट देखें। भुगतान केवल डिलीवरी के बाद करें।",viewDeals:"ऑफ़र देखें →",addCart:"🛒 कार्ट में जोड़ें",addedCart:"कार्ट में जोड़ दिया गया ✓",cartH:"मेरा कार्ट",cartEmpty:"आपका कार्ट खाली है। शुरू करने के लिए कोई उत्पाद जोड़ें।",remove:"हटाएँ",checkout:"ऑर्डर करें",orderBtn:"ऑर्डर करें",cartTotal:"कार्ट की कुल राशि",hey:"नमस्ते",guest:"अतिथि",guestSub:"अपने ऑर्डर और सेव की गई जानकारी देखने के लिए लॉगिन करें।",help:"सहायता",wishlist:"पसंदीदा सूची",viewOrders:"अपने ऑर्डर देखें",savedProducts:"आपके सेव किए गए उत्पाद",wishlistEmpty:"आपकी पसंदीदा सूची खाली है। किसी उत्पाद को यहाँ सेव करने के लिए उस पर बने दिल पर टैप करें।",addWish:"पसंदीदा सूची में जोड़ें",removeWish:"पसंदीदा सूची से हटाएँ",addedWish:"पसंदीदा सूची में सेव कर लिया गया है ♥",removedWish:"पसंदीदा सूची से हटा दिया गया है",profileH:"प्रोफ़ाइल विवरण",trustHelpMsg:"नमस्ते अपना स्टोर, मुझे सहायता चाहिए। कृपया मेरी सहायता करें।",pageTitle:"अपना स्टोर — मोबाइल एक्सेसरीज़ और स्टेशनरी, घर पर डिलीवरी"}};
+en:{tagline:"Accessories • Home Delivery",login:"Login",searchPh:"Search products…",badge:"🏠 HOME DELIVERY",heroH:"Mobile Accessories at Your Home",heroP:"Covers, chargers, earbuds and more — delivered to your doorstep. Pay after delivery.",orderNow:"Order Now →",call:"📞 Call",t1:"Home Delivery",t1s:"In your area",t2:"Pay After Delivery",t2s:"Cash or UPI",t3:"Easy Support",t3s:"WhatsApp & Call",popH:"Popular Products",popSub:"Fixed prices. Order on WhatsApp and pay after delivery.",empty:"No products found.",trackH:"📦 Track Your Order",trackSub:"Enter your order reference and mobile number to see the status.",refL:"Order reference",refPh:"e.g. APS-XXXXXX",mobL:"Mobile number",mobPh:"10-digit mobile number",trackBtn:"View Status",accH:"👤 My Account",accSub:"Login once with your mobile number — your details stay saved and your orders appear here.",revH:"⭐ Customer Reviews",revSub:"Real reviews from our customers.",revFormH:"Share your review",nameL:"Your name",revStarsL:"Your rating",revTextL:"Your review",revBtn:"⭐ Submit Review",foot:"Mobile accessories, home delivery",navHome:"Home",navShop:"Shop",navTrack:"Track",navAcc:"Account",qty:"Quantity",total:"Total",modelL:"Your phone model (optional)",modelPh:"e.g. Redmi Note 13",addrL:"Full address",cityL:"City",pinL:"PIN code",payL:"Payment method",cash:"💵 Cash",online:"📱 Online (UPI)",payHint:"Payment is due only after delivery.",place:"💬 Place Order on WhatsApp",loginH:"👤 Customer Login",loginSub:"No password needed — your mobile number is your ID.",continueB:"Continue",firstTime:"First time here — please add your name and address once.",saveLogin:"Save & Login",off:"OFF",hello:"Hello",logout:"Logout",myOrders:"My Orders",loginToSee:"Please login to see your orders here.",ordersEmpty:"No orders yet. Order a product and it will appear here.",loading:"Loading…",revNone:"Our first reviews are on the way — yours could be the first!",revThanks:"Thank you! Your review will appear after approval. 🙏",ePhone:"Please enter a valid 10-digit mobile number",eName:"Please enter your name",eAddr:"Please enter your address",ePin:"Please enter a valid 6-digit PIN code",eStars:"Please select a star rating",eRev:"Please write a few words",trackNeed:"Please enter the order reference and a valid mobile number.",trackNotFound:"No order found for this reference and number. Please check and try again.",confirmH:"Your order is ready! ✓",confirmP:"Please tap Send on WhatsApp — we will confirm your order there.",upiT:"Pay by UPI Scanner",upiNote:"Please pay only after delivery — do not pay now.",stNew:"Order received",stAccepted:"Order accepted",stOnWay:"Out for delivery",stRepairing:"Preparing your order",stCompleted:"Delivered ✓",stCancelled:"Order cancelled",payReceived:"💰 Payment received — thank you!",payPending:"💵 Payment pending — payable after delivery.",updOrder:"🔔 Order {ref}: {status}",updPay:"🔔 Order {ref}: {payment}",catAll:"All",catMobile:"Mobile Accessories",catStationery:"Stationery",back:"Back",youSave:"You save",mrpLabel:"M.R.P.:",waOrder:"💬 WhatsApp",delInfo:"🏠 Home delivery in your area",payInfo:"💵 Cash or UPI — pay after delivery",supportInfo:"💬 WhatsApp and call support",related:"Related Products",navCategories:"Categories",navCart:"Cart",catEarbuds:"Earbuds",catSpeaker:"Speaker",catCharger:"Charger",dealsH:"🔥 Best Deals",dealsSub:"Top discounts — tap a product to see details.",offer2Badge:"✏️ STATIONERY",offer2H:"Stationery at Your Home",offer2P:"Copies, pens and school essentials — order easily and pay after delivery.",shopStationery:"Shop Stationery →",offer3Badge:"🔥 BEST DEALS",offer3H:"Big Savings, Fixed Prices",offer3P:"See today’s best discounts on mobile accessories. Pay only after delivery.",viewDeals:"View Deals →",addCart:"🛒 Add to Cart",addedCart:"Added to cart ✓",cartH:"My Cart",cartEmpty:"Your cart is empty. Add a product to get started.",remove:"Remove",checkout:"Place Order",orderBtn:"Order",cartTotal:"Cart total",hey:"Hey",guest:"Guest",guestSub:"Login to see your orders and saved details.",help:"Help",wishlist:"Wishlist",viewOrders:"View your orders",savedProducts:"Your saved products",wishlistEmpty:"Your wishlist is empty. Tap the heart on a product to save it here.",addWish:"Add to wishlist",removeWish:"Remove from wishlist",addedWish:"Saved to wishlist ♥",removedWish:"Removed from wishlist",profileH:"Profile Details",trustHelpMsg:"Hello Apna Store, I need help. Please assist me.",accProfileSub:"Your saved name, mobile and address",accHelpSub:"WhatsApp and call support",accTrackSub:"Check your order status",accReviewsSub:"Read and share customer reviews",helpP:"Need help with an order or a product? Message us on WhatsApp or call us.",waHelpBtn:"💬 WhatsApp Support",pageTitle:"Apna Store — Mobile Accessories and Stationery, Home Delivery"},
+hi:{tagline:"एक्सेसरीज़ • घर पर डिलीवरी",login:"लॉगिन करें",searchPh:"कवर, चार्जर, पेन, नोटबुक खोजें…",badge:"🏠 घर पर डिलीवरी",heroH:"मोबाइल एक्सेसरीज़ आपके घर पर",heroP:"कवर, चार्जर, ईयरबड्स और बहुत कुछ — आपके घर तक पहुँचाया जाएगा। डिलीवरी के बाद भुगतान करें।",orderNow:"अभी ऑर्डर करें →",call:"📞 कॉल करें",t1:"घर पर डिलीवरी",t1s:"आपके क्षेत्र में",t2:"डिलीवरी के बाद भुगतान",t2s:"नकद या UPI",t3:"आसान सहायता",t3s:"व्हाट्सऐप और कॉल",popH:"लोकप्रिय उत्पाद",popSub:"निश्चित मूल्य। WhatsApp पर ऑर्डर करें और डिलीवरी के बाद भुगतान करें।",empty:"कोई उत्पाद नहीं मिला।",trackH:"📦 अपना ऑर्डर ट्रैक करें",trackSub:"अपना ऑर्डर संदर्भ नंबर और मोबाइल नंबर डालकर स्थिति देखें।",refL:"ऑर्डर संदर्भ नंबर",refPh:"जैसे APS-XXXXXX",mobL:"मोबाइल नंबर",mobPh:"10 अंकों का मोबाइल नंबर",trackBtn:"स्थिति देखें",accH:"👤 मेरा खाता",accSub:"अपने मोबाइल नंबर से एक बार लॉगिन करें — आपकी जानकारी सेव रहेगी और आपके ऑर्डर यहाँ दिखाई देंगे।",revH:"⭐ ग्राहकों की समीक्षाएँ",revSub:"हमारे ग्राहकों की वास्तविक समीक्षाएँ।",revFormH:"अपनी समीक्षा साझा करें",nameL:"आपका नाम",revStarsL:"आपकी रेटिंग",revTextL:"आपकी समीक्षा",revBtn:"⭐ समीक्षा भेजें",foot:"मोबाइल एक्सेसरीज़, घर पर डिलीवरी",navHome:"होम",navShop:"खरीदें",navTrack:"ट्रैक करें",navAcc:"खाता",qty:"मात्रा",total:"कुल राशि",modelL:"आपके फ़ोन का मॉडल (वैकल्पिक)",modelPh:"जैसे Redmi Note 13",addrL:"पूरा पता",cityL:"शहर",pinL:"पिन कोड",payL:"भुगतान का तरीका",cash:"💵 नकद",online:"📱 ऑनलाइन (UPI)",payHint:"भुगतान केवल डिलीवरी के बाद करना है।",place:"💬 WhatsApp पर ऑर्डर करें",loginH:"👤 ग्राहक लॉगिन",loginSub:"पासवर्ड की आवश्यकता नहीं है — आपका मोबाइल नंबर ही आपकी पहचान है।",continueB:"आगे बढ़ें",firstTime:"पहली बार आए हैं — कृपया अपना नाम और पता एक बार जोड़ दें।",saveLogin:"सेव करके लॉगिन करें",off:"छूट",hello:"नमस्ते",logout:"लॉगआउट",myOrders:"मेरे ऑर्डर",loginToSee:"अपने ऑर्डर यहाँ देखने के लिए कृपया लॉगिन करें।",ordersEmpty:"अभी कोई ऑर्डर नहीं है। उत्पाद ऑर्डर करें, वह यहाँ दिखाई देगा।",loading:"लोड हो रहा है…",revNone:"हमारी पहली समीक्षाएँ शीघ्र आ रही हैं — पहली समीक्षा आपकी हो सकती है!",revThanks:"धन्यवाद! आपकी समीक्षा स्वीकृति के बाद दिखाई देगी। 🙏",ePhone:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें",eName:"कृपया अपना नाम लिखें",eAddr:"कृपया अपना पता लिखें",ePin:"कृपया सही 6 अंकों का पिन कोड लिखें",eStars:"कृपया स्टार रेटिंग चुनें",eRev:"कृपया कुछ शब्द लिखें",trackNeed:"कृपया ऑर्डर संदर्भ नंबर और सही मोबाइल नंबर डालें।",trackNotFound:"इस संदर्भ नंबर और मोबाइल नंबर पर कोई ऑर्डर नहीं मिला। कृपया जाँच करके पुनः प्रयास करें।",confirmH:"आपका ऑर्डर तैयार है! ✓",confirmP:"कृपया WhatsApp पर 'भेजें' दबाएँ — हम वहाँ आपके ऑर्डर की पुष्टि करेंगे।",upiT:"UPI स्कैनर द्वारा भुगतान करें",upiNote:"कृपया डिलीवरी के बाद ही भुगतान करें — अभी भुगतान न करें।",stNew:"ऑर्डर मिल गया है",stAccepted:"ऑर्डर स्वीकार कर लिया गया है",stOnWay:"डिलीवरी के लिए निकल गया है",stRepairing:"आपका ऑर्डर तैयार किया जा रहा है",stCompleted:"डिलीवरी हो गई ✓",stCancelled:"ऑर्डर रद्द कर दिया गया है",payReceived:"💰 भुगतान मिल गया है — धन्यवाद!",payPending:"💵 भुगतान बाकी है — डिलीवरी के बाद देना है।",updOrder:"🔔 ऑर्डर {ref}: {status}",updPay:"🔔 ऑर्डर {ref}: {payment}",catAll:"सभी",catMobile:"मोबाइल एक्सेसरीज़",catStationery:"स्टेशनरी",back:"वापस जाएँ",youSave:"आपकी बचत",mrpLabel:"एम.आर.पी.:",waOrder:"💬 WhatsApp",delInfo:"🏠 आपके क्षेत्र में घर पर डिलीवरी",payInfo:"💵 नकद या UPI — डिलीवरी के बाद भुगतान करें",supportInfo:"💬 व्हाट्सऐप और कॉल सहायता",related:"संबंधित उत्पाद",navCategories:"श्रेणियाँ",navCart:"कार्ट",catEarbuds:"ईयरबड्स",catSpeaker:"स्पीकर",catCharger:"चार्जर",dealsH:"🔥 सर्वोत्तम ऑफ़र",dealsSub:"सबसे अधिक छूट — विवरण देखने के लिए उत्पाद पर टैप करें।",offer2Badge:"✏️ स्टेशनरी",offer2H:"स्टेशनरी आपके घर पर",offer2P:"कॉपी, पेन और स्कूल का आवश्यक सामान — आसानी से ऑर्डर करें और डिलीवरी के बाद भुगतान करें।",shopStationery:"स्टेशनरी खरीदें →",offer3Badge:"🔥 सर्वोत्तम ऑफ़र",offer3H:"बड़ी बचत, निश्चित मूल्य",offer3P:"मोबाइल एक्सेसरीज़ पर आज की सबसे अच्छी छूट देखें। भुगतान केवल डिलीवरी के बाद करें।",viewDeals:"ऑफ़र देखें →",addCart:"🛒 कार्ट में जोड़ें",addedCart:"कार्ट में जोड़ दिया गया ✓",cartH:"मेरा कार्ट",cartEmpty:"आपका कार्ट खाली है। शुरू करने के लिए कोई उत्पाद जोड़ें।",remove:"हटाएँ",checkout:"ऑर्डर करें",orderBtn:"ऑर्डर करें",cartTotal:"कार्ट की कुल राशि",hey:"नमस्ते",guest:"अतिथि",guestSub:"अपने ऑर्डर और सेव की गई जानकारी देखने के लिए लॉगिन करें।",help:"सहायता",wishlist:"पसंदीदा सूची",viewOrders:"अपने ऑर्डर देखें",savedProducts:"आपके सेव किए गए उत्पाद",wishlistEmpty:"आपकी पसंदीदा सूची खाली है। किसी उत्पाद को यहाँ सेव करने के लिए उस पर बने दिल पर टैप करें।",addWish:"पसंदीदा सूची में जोड़ें",removeWish:"पसंदीदा सूची से हटाएँ",addedWish:"पसंदीदा सूची में सेव कर लिया गया है ♥",removedWish:"पसंदीदा सूची से हटा दिया गया है",profileH:"प्रोफ़ाइल विवरण",trustHelpMsg:"नमस्ते अपना स्टोर, मुझे सहायता चाहिए। कृपया मेरी सहायता करें।",accProfileSub:"आपका सेव किया गया नाम, मोबाइल नंबर और पता",accHelpSub:"व्हाट्सऐप और कॉल सहायता",accTrackSub:"अपने ऑर्डर की स्थिति देखें",accReviewsSub:"ग्राहकों की समीक्षाएँ पढ़ें और साझा करें",helpP:"किसी ऑर्डर या उत्पाद के बारे में सहायता चाहिए? हमें व्हाट्सऐप पर संदेश भेजें या कॉल करें।",waHelpBtn:"💬 व्हाट्सऐप सहायता",pageTitle:"अपना स्टोर — मोबाइल एक्सेसरीज़ और स्टेशनरी, घर पर डिलीवरी"}};
 let lang="en";try{const savedLang=localStorage.getItem("apnaLang");if(savedLang==="hi"||savedLang==="en")lang=savedLang}catch(_){}const $=id=>document.getElementById(id);
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -313,11 +315,18 @@ $("shopEmpty").style.display=list.length?"none":"block";
 $("grid").innerHTML=list.map(p=>cardHTML(p,products.indexOf(p),true)).join("")}
 document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderProducts();if(b.classList.contains("catitem"))document.getElementById("deals").scrollIntoView({behavior:"smooth"})});
 function showDetail(){$("detail").classList.add("open");$("detail").setAttribute("aria-hidden","false");$("detail").scrollTop=0;document.body.style.overflow="hidden"}
-function hideDetail(){$("detail").classList.remove("open");$("detail").setAttribute("aria-hidden","true");if(!$("cartView").classList.contains("open"))document.body.style.overflow="";requestAnimationFrame(onScroll);setTimeout(onScroll,60)}
+function hideDetail(){$("detail").classList.remove("open");$("detail").setAttribute("aria-hidden","true");if(!$("cartView").classList.contains("open")&&!accPageName)document.body.style.overflow="";requestAnimationFrame(onScroll);setTimeout(onScroll,60)}
 window.openDetail=function(i){if(!products[i])return;detI=i;detQty=1;renderDetail();showDetail();
 try{history.pushState({apnaDetail:i},"","#product-"+i)}catch(_){}};
 window.closeDetail=function(){if(history.state&&history.state.apnaDetail!==undefined){history.back()}else hideDetail()};
-addEventListener("popstate",e=>{if(e.state&&e.state.apnaDetail!==undefined&&products[e.state.apnaDetail]){detI=e.state.apnaDetail;detQty=1;renderDetail();showDetail()}else hideDetail()});
+addEventListener("popstate",e=>{const st=e.state||{};
+if(st.apnaCart){if(st.apnaDetail!==undefined&&products[st.apnaDetail]){detI=st.apnaDetail;detQty=1;renderDetail();showDetail()}else hideDetail();
+if(st.apnaAcc&&accPageName!==st.apnaAcc){accPageName=st.apnaAcc;renderAccPage();showAccPage()}else if(!st.apnaAcc&&accPageName)hideAccPage();
+openCart(false);return}
+hideCart();
+if(st.apnaDetail!==undefined&&products[st.apnaDetail]){detI=st.apnaDetail;detQty=1;renderDetail();showDetail();return}
+hideDetail();
+if(st.apnaAcc){if(accPageName!==st.apnaAcc){accPageName=st.apnaAcc;renderAccPage();showAccPage()}else setNav("account")}else hideAccPage()});
 window.detQtyCh=function(d){detQty=Math.min(20,Math.max(1,detQty+d));renderDetail()};
 window.orderFromDetail=function(){openOrder(detI,detQty)};
 window.waFromDetail=function(){const p=products[detI];if(!p)return;const total=p.price*detQty;
@@ -339,7 +348,7 @@ ${save?`<span class="save">${esc(t("youSave"))} ${inr(save)} (${off}%)</span>`:"
 <button class="btn btn-wa" onclick="waFromDetail()">${esc(t("waOrder"))}</button></div>
 <div class="info-list"><div>${esc(t("delInfo"))}</div><div>${esc(t("payInfo"))}</div><div>${esc(t("supportInfo"))}</div></div>
 ${rel.length?`<h2 class="sec">${esc(t("related"))}</h2><div class="rel-row">${rel.map(o=>cardHTML(o.x,o.i,false)).join("")}</div>`:""}`}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("cartView").classList.contains("open"))closeCart();else closeDetail()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("cartView").classList.contains("open"))closeCart();else if($("detail").classList.contains("open"))closeDetail();else if(accPageName)closeAccPage()}});
 $("search").addEventListener("input",renderProducts);
 let cart=[];try{cart=JSON.parse(localStorage.getItem("apnaCart")||"[]");if(!Array.isArray(cart))cart=[]}catch(_){cart=[]}
 function saveCart(){try{localStorage.setItem("apnaCart",JSON.stringify(cart))}catch(_){}updateCartBadge()}
@@ -352,9 +361,12 @@ saveCart();renderCart();showToast(()=>t("addedCart"))};
 window.cartQtyCh=function(name,d){const c=cart.find(x=>x.name===name);if(!c)return;c.qty=(c.qty||1)+d;
 if(c.qty<1)cart=cart.filter(x=>x.name!==name);else c.qty=Math.min(20,c.qty);saveCart();renderCart()};
 window.removeFromCart=function(name){cart=cart.filter(x=>x.name!==name);saveCart();renderCart()};
-window.openCart=function(){renderCart();$("cartView").classList.add("open");$("cartView").setAttribute("aria-hidden","false");$("cartView").scrollTop=0;document.body.style.overflow="hidden";
-document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav==="cart"))};
-window.closeCart=function(){$("cartView").classList.remove("open");$("cartView").setAttribute("aria-hidden","true");if(!$("detail").classList.contains("open"))document.body.style.overflow="";onScroll()};
+window.openCart=function(push){renderCart();$("cartView").classList.add("open");$("cartView").setAttribute("aria-hidden","false");$("cartView").scrollTop=0;document.body.style.overflow="hidden";
+document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav==="cart"));
+if(push!==false){try{history.pushState({apnaCart:true,apnaAcc:accPageName||undefined,apnaDetail:$("detail").classList.contains("open")?detI:undefined},"","#cart")}catch(_){}}};
+function hideCart(){const v=$("cartView");if(!v)return;v.classList.remove("open");v.setAttribute("aria-hidden","true");if(!$("detail").classList.contains("open")&&!accPageName)document.body.style.overflow="";if(accPageName)setNav("account");else requestAnimationFrame(onScroll)}
+window.closeCart=function(){if(history.state&&history.state.apnaCart)history.back();else hideCart()};
+window.goShopFromCart=function(){closeCart();setTimeout(()=>document.getElementById("shop").scrollIntoView({behavior:"smooth"}),90)};
 function renderCart(){updateCartBadge();const el=$("cartIn");if(!el)return;const items=cartItems();
 el.innerHTML=`<div class="detail-top"><button class="backbtn" onclick="closeCart()" aria-label="${esc(t("back"))}">←</button><span>🛒 ${esc(t("cartH"))}</span></div>
 ${items.length?items.map(x=>`<div class="cartitem"><div class="thumb">${esc(x.p.ic||"🛍️")}${photoImg(x.p)}</div><div class="grow"><b>${esc(pName(x.p))}</b>
@@ -364,7 +376,7 @@ ${items.length?items.map(x=>`<div class="cartitem"><div class="thumb">${esc(x.p.
 `<div class="detail-pricebox" style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:18px"><span>${esc(t("cartTotal"))}</span><b>${inr(cartTotal())}</b></div>
 <p class="sub" style="margin:8px 0 0">${esc(t("payInfo"))}</p></div>
 <button class="btn btn-p" style="margin-top:14px" onclick="openCartOrder()">${esc(t("checkout"))} • ${inr(cartTotal())}</button>`
-:`<div class="panel" style="margin-top:16px;text-align:center"><div style="font-size:52px">🛒</div><p class="sub">${esc(t("cartEmpty"))}</p><button class="btn btn-p" onclick="closeCart();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">${esc(t("orderNow"))}</button></div>`}`}
+:`<div class="panel" style="margin-top:16px;text-align:center"><div style="font-size:52px">🛒</div><p class="sub">${esc(t("cartEmpty"))}</p><button class="btn btn-p" onclick="goShopFromCart()">${esc(t("orderNow"))}</button></div>`}`}
 let ordP=null,ordQty=1,ordPay="cash",ordRef="",ordKey="",cartOrder=null;
 window.openOrder=function(i,qty){cartOrder=null;$("qtyRow").style.display="flex";ordP=products[i];ordQty=Math.min(20,Math.max(1,qty||1));ordPay="cash";ordRef="";ordKey="";
 $("ordTitle").textContent="🛒 "+(lang==="hi"?(ordP.name_hi||ordP.name_en):ordP.name_en);
@@ -454,72 +466,120 @@ const ST={new:"stNew",accepted:"stAccepted",on_the_way:"stOnWay",repairing:"stRe
 function svcText(o){const raw=String(o.service||"");if(lang!=="hi")return raw;return raw.replace(/^Product:\s*/,"उत्पाद: ").split(", ").map(n=>{const p=products.find(x=>x.name_en===n);return p?(p.name_hi||n):n}).join(", ")}
 function orderHTML(o){return `<div class="orderitem"><b>${esc(svcText(o))}</b> <span class="st">${t(ST[o.status]||"stNew")}</span>
 <div style="color:var(--mut);font-size:13px;margin-top:5px">${esc(o.ref||"")} • ${o.final_amount!=null?inr(o.final_amount):""} • ${o.payment_status==="received"?t("payReceived"):t("payPending")}</div></div>`}
-window.scrollToAcc=function(id){const e=$(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};
-async function renderAccount(){const el=$("accOut");if(!el)return;
-const wished=products.map((p,i)=>({p,i})).filter(o=>o.p.on!==false&&isWished(o.p));
-const orderCount=(profile&&myOrdersCache&&myOrdersPhone===profile.phone)?myOrdersCache.length:null;
-const helpMsg=lang==="hi"?"नमस्ते अपना स्टोर, मुझे सहायता चाहिए।":"Hello Apna Store, I need help with my order.";
-const name=profile?(profile.name||""):t("guest");
-el.innerHTML=`<div class="acc-head"><div class="acc-hello">${esc(t("hey"))}, ${esc(name)}<small>${esc(profile?t("accSub"):t("guestSub"))}</small></div>
-<a class="helpbtn" href="https://wa.me/${WA}?text=${encodeURIComponent(helpMsg)}" target="_blank" rel="noopener">🎧 ${esc(t("help"))}</a></div>
-<div class="acc-cards">
-<button class="acc-card" onclick="${profile?"scrollToAcc('accOrders')":"document.getElementById('loginBtn').click()"}"><span class="aic">📦</span>${esc(t("myOrders"))}${orderCount!==null?`<span class="acc-count">${orderCount}</span>`:""}<small>${esc(t("viewOrders"))}</small></button>
-<button class="acc-card" onclick="scrollToAcc('accWishlist')"><span class="aic" style="color:#e11d48">♥</span>${esc(t("wishlist"))}<span class="acc-count">${wished.length}</span><small>${esc(t("savedProducts"))}</small></button>
-</div>
-${profile?`<div class="acc-panel"><h3>👤 ${esc(t("profileH"))}</h3>
-<div class="profile-row"><span>${esc(t("nameL"))}</span><b>${esc(profile.name||"")}</b></div>
+let accPageName=null,ordersLoading=false;
+const ACC_PAGES=["orders","wishlist","profile","help","track","reviews"];
+function accTitle(name){return {orders:"🧾 "+t("myOrders"),wishlist:"♥ "+t("wishlist"),profile:"👤 "+t("profileH"),help:"🎧 "+t("help"),track:t("trackH"),reviews:t("revH")}[name]||t("navAcc")}
+function showAccPage(){const v=$("accPage");v.classList.add("open");v.setAttribute("aria-hidden","false");v.scrollTop=0;document.body.style.overflow="hidden";setNav("account")}
+function hideAccPage(){accPageName=null;const v=$("accPage");if(v){v.classList.remove("open");v.setAttribute("aria-hidden","true")}if(!$("detail").classList.contains("open")&&!$("cartView").classList.contains("open"))document.body.style.overflow="";requestAnimationFrame(onScroll);setTimeout(onScroll,60)}
+window.openAccPage=function(name,push){if(!ACC_PAGES.includes(name))return;accPageName=name;renderAccPage();showAccPage();
+if(push!==false){try{history.pushState({apnaAcc:name},"","#account-"+name)}catch(_){}}};
+window.closeAccPage=function(){if(history.state&&history.state.apnaAcc)history.back();else hideAccPage()};
+window.goShopFromAcc=function(){closeAccPage();setTimeout(()=>document.getElementById("shop").scrollIntoView({behavior:"smooth"}),90)};
+window.logoutAcc=function(){profile=null;myOrdersCache=null;myOrdersPhone="";try{localStorage.removeItem("apnaProfile")}catch(_){}renderLoginBtn();renderAccount()};
+function accTop(name){return `<div class="detail-top"><button class="backbtn" onclick="closeAccPage()" aria-label="${esc(t("back"))}">←</button><span>${esc(accTitle(name))}</span></div>`}
+function loginPromptHTML(){return `<div class="acc-panel" style="text-align:center"><div style="font-size:44px">👤</div><p class="sub">${esc(t("guestSub"))}</p><button class="btn btn-p" onclick="document.getElementById('loginBtn').click()">${esc(t("login"))}</button></div>`}
+function profileHTML(){if(!profile)return loginPromptHTML();
+return `<div class="acc-panel"><div class="profile-row"><span>${esc(t("nameL"))}</span><b>${esc(profile.name||"")}</b></div>
 <div class="profile-row"><span>${esc(t("mobL"))}</span><b>+91 ${esc(profile.phone||"")}</b></div>
 <div class="profile-row"><span>${esc(t("addrL"))}</span><b>${esc(profile.address||"")}</b></div>
 <div class="profile-row"><span>${esc(t("cityL"))}</span><b>${esc(profile.city||"")}</b></div>
-<div class="profile-row"><span>${esc(t("pinL"))}</span><b>${esc(profile.pin||"")}</b></div></div>`
-:`<div class="acc-panel"><p class="sub" style="margin:0 0 12px">${esc(t("loginToSee"))}</p><button class="btn btn-p" onclick="document.getElementById('loginBtn').click()">${esc(t("login"))}</button></div>`}
-<h3 class="acc-sec-h" id="accOrders">🧾 ${esc(t("myOrders"))}</h3>
-<div id="myOrders">${profile?`<p class="sub">${esc(t("loading"))}</p>`:`<p class="sub">${esc(t("loginToSee"))}</p>`}</div>
-<h3 class="acc-sec-h" id="accWishlist">♥ ${esc(t("wishlist"))}</h3>
-${wished.length?`<div class="grid">${wished.map(o=>cardHTML(o.p,o.i,true)).join("")}</div>`
-:`<div class="acc-panel" style="text-align:center"><div style="font-size:44px;color:#e11d48">♡</div><p class="sub">${esc(t("wishlistEmpty"))}</p><button class="btn btn-p" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">${esc(t("orderNow"))}</button></div>`}
-${profile?`<button class="logoutbtn" id="logoutBtn">${esc(t("logout"))}</button>`:""}`;
-if(profile){$("logoutBtn").onclick=()=>{profile=null;myOrdersCache=null;myOrdersPhone="";try{localStorage.removeItem("apnaProfile")}catch(_){}renderLoginBtn();renderAccount()};
-loadMyOrders(false)}}
-async function loadMyOrders(force){
-const mo=$("myOrders");if(!mo||!profile)return;
+<div class="profile-row"><span>${esc(t("pinL"))}</span><b>${esc(profile.pin||"")}</b></div></div>
+<button class="logoutbtn" onclick="logoutAcc()">${esc(t("logout"))}</button>`}
+function ordersHTML(){if(!profile)return loginPromptHTML();
+const cached=(myOrdersCache&&myOrdersPhone===profile.phone)?myOrdersCache:null;
+return `<p class="sub" style="margin-top:14px">${esc(t("viewOrders"))}</p><div id="myOrders">${cached?(cached.length?cached.map(orderHTML).join(""):`<p class="sub">${esc(t("ordersEmpty"))}</p>`):`<p class="sub">${esc(t("loading"))}</p>`}</div>`}
+function wishlistHTML(){const wished=products.map((p,i)=>({p,i})).filter(o=>o.p.on!==false&&isWished(o.p));
+return `<p class="sub" style="margin-top:14px">${esc(t("savedProducts"))}</p>${wished.length?`<div class="grid">${wished.map(o=>cardHTML(o.p,o.i,true)).join("")}</div>`
+:`<div class="acc-panel" style="text-align:center"><div style="font-size:44px;color:#e11d48">♡</div><p class="sub">${esc(t("wishlistEmpty"))}</p><button class="btn btn-p" onclick="goShopFromAcc()">${esc(t("orderNow"))}</button></div>`}`}
+function helpHTML(){const helpMsg=t("trustHelpMsg");
+return `<div class="panel"><p class="sub" style="margin:0">${esc(t("helpP"))}</p>
+<div class="acc-help-actions"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(helpMsg)}" target="_blank" rel="noopener">${esc(t("waHelpBtn"))}</a>
+<a class="btn btn-cart" href="tel:+${WA}">${esc(t("call"))}</a></div></div>
+<div class="info-list" style="margin-top:14px"><div>${esc(t("delInfo"))}</div><div>${esc(t("payInfo"))}</div><div>${esc(t("supportInfo"))}</div></div>`}
+function trackHTML(){return `<p class="sub" style="margin-top:14px">${esc(t("trackSub"))}</p>
+<div class="panel"><label>${esc(t("refL"))}</label><input id="accTrackRef" placeholder="${esc(t("refPh"))}" style="text-transform:uppercase">
+<label>${esc(t("mobL"))}</label><input id="accTrackPhone" inputmode="numeric" maxlength="10" placeholder="${esc(t("mobPh"))}">
+<div style="height:14px"></div><button class="btn btn-p" id="accTrackBtn">${esc(t("trackBtn"))}</button>
+<div id="accTrackOut" style="margin-top:12px"></div></div>`}
+function reviewsHTML(){return `<p class="sub" style="margin-top:14px">${esc(t("revSub"))}</p><div id="aRevList">${reviewsListHTML()}</div>
+<div class="panel"><b>${esc(t("revFormH"))}</b>
+<label>${esc(t("nameL"))}</label><input id="aRevName">
+<label>${esc(t("revStarsL"))}</label><div class="stars" id="aRevStars">☆☆☆☆☆</div>
+<label>${esc(t("revTextL"))}</label><textarea id="aRevText" rows="3"></textarea>
+<div class="err" id="aRevErr"></div><button class="btn btn-p" id="aRevBtn">${esc(t("revBtn"))}</button></div>`}
+function renderAccPage(preserve){if(!accPageName)return;const el=$("accPageIn");if(!el)return;
+const oldScroll=$("accPage").scrollTop;
+const oldTrackRef=$("accTrackRef")?$("accTrackRef").value:($("trackRef")?$("trackRef").value:"");
+const oldTrackPhone=$("accTrackPhone")?$("accTrackPhone").value:($("trackPhone")&&$("trackPhone").value?$("trackPhone").value:(profile?profile.phone:""));
+const oldTrackOut=$("accTrackOut")?$("accTrackOut").innerHTML:"";
+const oldRevName=$("aRevName")?$("aRevName").value:"",oldRevText=$("aRevText")?$("aRevText").value:"",oldRevErr=$("aRevErr")?$("aRevErr").innerHTML:"";
+const body={orders:ordersHTML,wishlist:wishlistHTML,profile:profileHTML,help:helpHTML,track:trackHTML,reviews:reviewsHTML}[accPageName]();
+el.innerHTML=accTop(accPageName)+body;
+if(accPageName==="orders"&&profile)loadMyOrders(false);
+if(accPageName==="track"){$("accTrackRef").value=oldTrackRef;$("accTrackPhone").value=oldTrackPhone;$("accTrackOut").innerHTML=oldTrackOut;
+$("accTrackBtn").onclick=()=>doTrack("accTrackRef","accTrackPhone","accTrackOut")}
+if(accPageName==="reviews"){$("aRevName").value=oldRevName;$("aRevText").value=oldRevText;$("aRevErr").innerHTML=oldRevErr;paintStars();
+$("aRevStars").onclick=e=>{const r=$("aRevStars").getBoundingClientRect();revRating=Math.min(5,Math.max(1,Math.ceil((e.clientX-r.left)/r.width*5)));paintStars()};
+$("aRevBtn").onclick=()=>submitReview("aRevName","aRevText","aRevErr")}
+if(preserve)$("accPage").scrollTop=oldScroll}
+async function renderAccount(){const el=$("accOut");if(!el)return;
+const wished=products.map((p,i)=>({p,i})).filter(o=>o.p.on!==false&&isWished(o.p));
+const orderCount=(profile&&myOrdersCache&&myOrdersPhone===profile.phone)?myOrdersCache.length:null;
+const name=profile?(profile.name||""):t("guest");
+el.innerHTML=`<div class="acc-head"><div class="acc-hello">${esc(t("hey"))}, ${esc(name)}<small>${esc(profile?t("accSub"):t("guestSub"))}</small></div>
+<button class="helpbtn" onclick="openAccPage('help')">🎧 ${esc(t("help"))}</button></div>
+<div class="acc-cards acc-tiles">
+<button class="acc-card" onclick="openAccPage('orders')"><span class="aic">📦</span>${esc(t("myOrders"))}<span class="acc-count" id="accOrderCount" style="display:${orderCount===null?"none":"block"}">${orderCount===null?"":orderCount}</span><small>${esc(t("viewOrders"))}</small></button>
+<button class="acc-card" onclick="openAccPage('wishlist')"><span class="aic" style="color:#e11d48">♥</span>${esc(t("wishlist"))}<span class="acc-count">${wished.length}</span><small>${esc(t("savedProducts"))}</small></button>
+<button class="acc-card" onclick="openAccPage('profile')"><span class="aic">👤</span>${esc(t("profileH"))}<small>${esc(t("accProfileSub"))}</small></button>
+<button class="acc-card" onclick="openAccPage('help')"><span class="aic">🎧</span>${esc(t("help"))}<small>${esc(t("accHelpSub"))}</small></button>
+<button class="acc-card" onclick="openAccPage('track')"><span class="aic">🚚</span>${esc(t("navTrack"))}<small>${esc(t("accTrackSub"))}</small></button>
+<button class="acc-card" onclick="openAccPage('reviews')"><span class="aic">⭐</span>${esc(t("revH").replace(/^⭐\s*/,""))}<small>${esc(t("accReviewsSub"))}</small></button>
+</div>
+${profile?`<button class="logoutbtn" onclick="logoutAcc()">${esc(t("logout"))}</button>`
+:`<div class="acc-panel"><p class="sub" style="margin:0 0 12px">${esc(t("loginToSee"))}</p><button class="btn btn-p" onclick="document.getElementById('loginBtn').click()">${esc(t("login"))}</button></div>`}`;
+if(profile)loadMyOrders(false);
+if(accPageName)renderAccPage(true)}
+async function loadMyOrders(force){if(!profile||ordersLoading)return;
 if(!force&&myOrdersCache&&myOrdersPhone===profile.phone){renderMyOrdersList(myOrdersCache);return}
 const prevRows=(myOrdersCache&&myOrdersPhone===profile.phone)?myOrdersCache:null;
-let rows=null;
-if(sb){try{const {data,error}=await sb.rpc("my_orders",{p_phone:profile.phone});
+ordersLoading=true;let rows=null;
+try{if(sb){try{const {data,error}=await sb.rpc("my_orders",{p_phone:profile.phone});
 if(!error&&Array.isArray(data))rows=data.filter(o=>String(o.service||"").indexOf("Product:")===0)}catch(_){}}
 if(rows===null){if(prevRows)renderMyOrdersList(prevRows);return}
 if(force)toastOrderChanges(prevRows,rows);
-myOrdersCache=rows;myOrdersPhone=profile.phone;renderMyOrdersList(rows)}
-function renderMyOrdersList(rows){const mo=$("myOrders");if(!mo)return;
-mo.innerHTML=rows.length?rows.map(orderHTML).join(""):`<p class="sub">${t("ordersEmpty")}</p>`;
-const card=document.querySelector(".acc-cards .acc-card");if(card&&!card.querySelector(".acc-count")){const b=document.createElement("span");b.className="acc-count";b.textContent=rows.length;card.appendChild(b)}else if(card)card.querySelector(".acc-count").textContent=rows.length}
-$("trackBtn").onclick=async()=>{const ref=$("trackRef").value.trim().toUpperCase(),
-phone=$("trackPhone").value.replace(/\D/g,"").slice(-10),out=$("trackOut");
-if(!ref||!/^[6-9]\d{9}$/.test(phone)){out.innerHTML=`<p class="err">${t("trackNeed")}</p>`;return}
-out.innerHTML=`<p class="sub">${t("loading")}</p>`;let row=null;
+myOrdersCache=rows;myOrdersPhone=profile.phone;renderMyOrdersList(rows)}finally{ordersLoading=false}}
+function renderMyOrdersList(rows){const mo=$("myOrders");
+if(mo)mo.innerHTML=rows.length?rows.map(orderHTML).join(""):`<p class="sub">${esc(t("ordersEmpty"))}</p>`;
+const badge=$("accOrderCount");if(badge){badge.textContent=rows.length;badge.style.display="block"}}
+async function doTrack(refId,phoneId,outId){const ref=$(refId).value.trim().toUpperCase(),
+phone=$(phoneId).value.replace(/\D/g,"").slice(-10),out=$(outId);
+if(!ref||!/^[6-9]\d{9}$/.test(phone)){out.innerHTML=`<p class="err">${esc(t("trackNeed"))}</p>`;return}
+out.innerHTML=`<p class="sub">${esc(t("loading"))}</p>`;let row=null;
 if(sb){try{const {data}=await sb.rpc("track_booking",{p_ref:ref,p_phone:phone});if(data&&data.length)row=data[0]}catch(_){}}
-lastTrack=row;out.innerHTML=row?orderHTML(row):`<p class="err">${t("trackNotFound")}</p>`};
+lastTrack=row;out.innerHTML=row?orderHTML(row):`<p class="err">${esc(t("trackNotFound"))}</p>`}
+$("trackBtn").onclick=()=>doTrack("trackRef","trackPhone","trackOut");
 
 /* ---- auto-refresh: My Orders + tracking (20s, page visible ho tab) ---- */
 let autoRefreshing=false;
 async function autoRefreshOrders(){
  if(autoRefreshing||document.hidden||!profile||!sb)return;
- if(!$("myOrders"))return;
  autoRefreshing=true;
  try{await loadMyOrders(true)}catch(_){}finally{autoRefreshing=false}
 }
 async function autoRefreshTrack(){
  if(document.hidden||!sb)return;
- const ref=$("trackRef").value.trim().toUpperCase(),
- phone=$("trackPhone").value.replace(/\D/g,"").slice(-10);
+ const useAcc=accPageName==="track"&&$("accTrackRef");
+ const refEl=useAcc?$("accTrackRef"):$("trackRef"),phoneEl=useAcc?$("accTrackPhone"):$("trackPhone"),outEl=useAcc?$("accTrackOut"):$("trackOut");
+ const ref=refEl?refEl.value.trim().toUpperCase():"",
+ phone=phoneEl?phoneEl.value.replace(/\D/g,"").slice(-10):"";
  if(!ref||ref.length<6||!/^[6-9]\d{9}$/.test(phone))return;
  try{
   const {data,error}=await sb.rpc("track_booking",{p_ref:ref,p_phone:phone});
   if(error||!data||!data.length)return;
   const row=data[0];
   if(lastTrack&&lastTrack.ref===row.ref&&orderSig(lastTrack)!==orderSig(row))toastOrderChanges([lastTrack],[row]);
-  lastTrack=row;const out=$("trackOut");if(out)out.innerHTML=orderHTML(row);
+  lastTrack=row;if(outEl)outEl.innerHTML=orderHTML(row);
  }catch(_){}
 }
 setInterval(()=>{autoRefreshOrders();autoRefreshTrack()},20000);
@@ -527,19 +587,21 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){autoRefre
 let revRating=0,revCache=null;
 $("revStars").onclick=e=>{const r=$("revStars").getBoundingClientRect();
 revRating=Math.min(5,Math.max(1,Math.ceil((e.clientX-r.left)/r.width*5)));paintStars()};
-function paintStars(){$("revStars").innerHTML=[1,2,3,4,5].map(i=>`<span class="${i<=revRating?"on":""}">${i<=revRating?"★":"☆"}</span>`).join("")}
-function renderReviews(){const el=$("revList");if(!revCache){el.innerHTML=`<p class="sub">${t("loading")}</p>`;return}
-el.innerHTML=revCache.length?revCache.map(r=>`<div class="rev"><b>${esc(r.customer_name)}</b>
+function paintStars(){const html=[1,2,3,4,5].map(i=>`<span class="${i<=revRating?"on":""}">${i<=revRating?"★":"☆"}</span>`).join("");["revStars","aRevStars"].forEach(id=>{const e=$(id);if(e)e.innerHTML=html})}
+function reviewsListHTML(){if(!revCache)return `<p class="sub">${esc(t("loading"))}</p>`;
+return revCache.length?revCache.map(r=>`<div class="rev"><b>${esc(r.customer_name)}</b>
 <span style="color:#f59e0b">${"★".repeat(r.rating||0)}</span><div style="margin-top:4px">${esc(r.review)}</div></div>`).join("")
-:`<p class="sub">${t("revNone")}</p>`}
-$("revBtn").onclick=async()=>{const name=$("revName").value.trim(),text=$("revText").value.trim();
-if(!name){$("revErr").textContent=t("eName");return}
-if(!revRating){$("revErr").textContent=t("eStars");return}
-if(text.length<3){$("revErr").textContent=t("eRev");return}$("revErr").textContent="";
+:`<p class="sub">${esc(t("revNone"))}</p>`}
+function renderReviews(){const html=reviewsListHTML();["revList","aRevList"].forEach(id=>{const e=$(id);if(e)e.innerHTML=html})}
+async function submitReview(nameId,textId,errId){const name=$(nameId).value.trim(),text=$(textId).value.trim(),errEl=$(errId);
+if(!name){errEl.textContent=t("eName");return}
+if(!revRating){errEl.textContent=t("eStars");return}
+if(text.length<3){errEl.textContent=t("eRev");return}errEl.textContent="";
 let ok=false;
 if(sb){try{const {error}=await sb.from("reviews").insert({customer_name:name,rating:revRating,review:text,service:"Apna Store",approved:false});ok=!error}catch(_){}}
-$("revErr").style.color=ok?"var(--grn)":"#dc2626";
-$("revErr").textContent=ok?t("revThanks"):t("revNone")};
+errEl.style.color=ok?"var(--grn)":"#dc2626";
+errEl.textContent=ok?t("revThanks"):t("revNone")}
+$("revBtn").onclick=()=>submitReview("revName","revText","revErr");
 function applyFooter(){const a=biz.area||"Haibowal, Ludhiana",h=biz.hours||"";if(lang==="hi"){$("footArea").textContent=a.replace("Haibowal","हैबोवाल").replace("Ludhiana","लुधियाना");$("footHours").textContent=h.replace(/(\d+(?::\d+)?)\s*AM/i,"सुबह $1 बजे").replace(/(\d+(?::\d+)?)\s*PM/i,"रात $1 बजे").replace(/\s+to\s+/i," से ")}else{$("footArea").textContent=a;$("footHours").textContent=h}}
 async function loadSettings(){if(!sb)return;
 try{const {data}=await sb.from("settings").select("key,value");
@@ -573,4 +635,5 @@ if(a.dataset.nav==="home"){activeCat="all";renderProducts()}
 if(a.dataset.nav!=="cart")setNav(a.dataset.nav)}));
 addEventListener("scroll",onScroll,{passive:true});
 paintStars();setLang(lang);renderCart();loadSettings();loadReviews();onScroll();
+const _accHash=location.hash.match(/^#account-(orders|wishlist|profile|help|track|reviews)$/);if(_accHash)openAccPage(_accHash[1],false);
 </script></body></html>
