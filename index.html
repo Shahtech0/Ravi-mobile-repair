@@ -7,8 +7,8 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <!-- build: 2026-12-23 shop-login-v6 -->
-<title>Ravi Mobile Repair — Doorstep Mobile Repair Service</title>
-<meta name="description" content="Door-to-door mobile repair at your home. Screen, battery, charging, software. Payment after repair — Cash or Online. Call 81467 66541.">
+<title>ShahFix — Doorstep Mobile Repair Service</title>
+<meta name="description" content="ShahFix — door-to-door mobile repair at your home. Screen, battery, charging, software. Payment after repair — Cash or Online. Call 81467 66541.">
 <style>
 :root{--navy:#10233f;--ink:#16283f;--cream:#fff8f0;--card:#ffffff;--orange:#f97316;--orange2:#ea580c;--green:#22c55e;--wa:#25d366;--text:#16283f;--muted:#5b6b7f;--border:#f0e2d4;--err:#dc2626;--radius:16px;--shadow:0 10px 30px rgba(180,110,40,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -290,7 +290,7 @@ section{scroll-margin-top:112px}
 <div class="offer" id="offerStrip">🎁 ₹100 off on screen replacement — book today</div>
 <header><div class="wrap hbar">
 <div class="logo" aria-hidden="true">🔧</div>
-<div class="brand"><b>Ravi Mobile Repair</b><span data-i="tagline">Doorstep Repair Service</span></div>
+<div class="brand"><b>ShahFix</b><span data-i="tagline">Doorstep Repair Service</span></div>
 <div class="hsp"></div>
 <div class="langtoggle" role="group" aria-label="Language"><button type="button" id="langEn" class="on" aria-pressed="true">English</button><button type="button" id="langHi" aria-pressed="false">हिन्दी</button></div>
 <button type="button" class="acctbtn" id="acctBtn">👤 <span data-i="loginBtn">Login</span></button>
@@ -430,7 +430,7 @@ section{scroll-margin-top:112px}
 </section>
 </div>
 <footer><div class="wrap">
-<b>Ravi Mobile Repair</b> — <span data-i="tagline2">Doorstep Repair Service</span><br>
+<b>ShahFix</b> — <span data-i="tagline2">Doorstep Repair Service</span><br>
 <a href="tel:+918146766541" data-contact="call" dir="ltr">+91 81467 66541</a>
 </div></footer>
 
@@ -498,7 +498,7 @@ section{scroll-margin-top:112px}
 
 <button id="chatBtn" aria-label="Chat">💬</button>
 <div id="chatPanel" role="dialog" aria-label="Chat">
-<div class="chead"><span aria-hidden="true">🔧</span><b>Ravi Mobile Repair</b><button id="chatClose" aria-label="Close chat">✕</button></div>
+<div class="chead"><span aria-hidden="true">🔧</span><b>ShahFix</b><button id="chatClose" aria-label="Close chat">✕</button></div>
 <div id="cmsgs"></div>
 <div class="qqs" id="qqs"></div>
 <div class="cin"><input id="chatInput" data-i-ph="chatPh" placeholder="Type your question…"><button class="btn btn-wa" id="chatSend" data-i="send">Send</button></div>
@@ -552,14 +552,14 @@ const FAQ=[
 {q:{en:"How long does a repair take?",hi:"मरम्मत में कितना समय लगता है?"},a:{en:"Most repairs (screen, battery and charging) are completed at your home within 30–60 minutes, subject to part availability.",hi:"अधिकांश मरम्मत (स्क्रीन, बैटरी और चार्जिंग) पुर्ज़े की उपलब्धता के अनुसार आपके घर पर 30–60 मिनट में पूरी हो जाती है।"}},
 {q:{en:"How can I pay?",hi:"भुगतान कैसे कर सकता हूँ?"},a:{en:"Payment is due only after the repair is complete. You may pay in cash or online via UPI, whichever is convenient for you.",hi:"भुगतान मरम्मत पूरी होने के बाद ही करना है। आप अपनी सुविधा अनुसार नकद या UPI द्वारा ऑनलाइन भुगतान कर सकते हैं।"}},
 {q:{en:"Is there any guarantee?",hi:"क्या कोई गारंटी है?"},a:{en:"Yes, every repair includes a 7-day service guarantee. If the same problem returns within 7 days, we will inspect it without any service charge.",hi:"हाँ, प्रत्येक मरम्मत पर 7 दिन की सेवा गारंटी मिलती है। यदि वही समस्या 7 दिनों के भीतर पुनः आए, तो हम बिना सेवा शुल्क के उसकी जाँच करेंगे।"}}];
-let lastTrack=null,revData=null,revRating=0,customBanner=null,upiId="",bizName="Ravi Mobile Repair",lang="en",selColour="",selPay="",selDate="",selTime="",loc=null,lastRef="",lastMsg="",lastKey="",submitting=false,insertedRef="";
+let lastTrack=null,revData=null,revRating=0,customBanner=null,upiId="",bizName="ShahFix",lang="en",selColour="",selPay="",selDate="",selTime="",loc=null,lastRef="",lastMsg="",lastKey="",submitting=false,insertedRef="";
 const $=id=>document.getElementById(id);
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 /* UPI scanner: QR client-side banta hai, payment repair ke baad */
 function upiLink(amount){
  if(!upiId)return "";
- let u="upi://pay?pa="+encodeURIComponent(upiId)+"&pn="+encodeURIComponent(bizName||"Ravi Mobile Repair")+"&cu=INR";
+ let u="upi://pay?pa="+encodeURIComponent(upiId)+"&pn="+encodeURIComponent(bizName||"ShahFix")+"&cu=INR";
  const a=Number(amount);
  if(amount!=null&&isFinite(a)&&a>0)u+="&am="+a.toFixed(2);
  return u;
@@ -702,7 +702,7 @@ document.querySelectorAll("[data-contact]").forEach(a=>a.addEventListener("click
  $("mTitle").textContent=wa?t("waTitle"):t("callTitle");
  const p=$("mPrimary");
  p.textContent=wa?t("waBtn"):t("callBtn");
- p.href=wa?`https://wa.me/${WA}?text=${encodeURIComponent(lang==="hi"?"नमस्ते रवि, मुझे अपने मोबाइल की मरम्मत करवानी है।":"Hello Ravi, I would like to get my mobile phone repaired.")}`:"tel:+"+WA;
+ p.href=wa?`https://wa.me/${WA}?text=${encodeURIComponent(lang==="hi"?"नमस्ते शाहफ़िक्स, मुझे अपने मोबाइल की मरम्मत करवानी है।":"Hello ShahFix, I would like to get my mobile phone repaired.")}`:"tel:+"+WA;
  p.target=wa?"_blank":"";p.rel="noopener";
  modal.classList.add("open");
 }));
@@ -758,7 +758,7 @@ function renderChat(){
 $("chatBtn").onclick=()=>{
  panel.classList.toggle("open");
  if(panel.classList.contains("open")&&!chatStarted){chatStarted=true;
-  addMsg(lang==="hi"?"नमस्ते! यह रवि मोबाइल रिपेयर है। नीचे दिए गए प्रश्नों में से चुनें, या अपना संदेश लिखें — वह रवि के WhatsApp पर भेजा जाएगा और उत्तर भी वहीं मिलेगा।":"Hello! This is Ravi Mobile Repair. Please choose a question below, or type your message — it will be sent to Ravi on WhatsApp, and he will reply there.",false)}
+  addMsg(lang==="hi"?"नमस्ते! यह शाहफ़िक्स (ShahFix) है। नीचे दिए गए प्रश्नों में से चुनें, या अपना संदेश लिखें — वह रवि के WhatsApp पर भेजा जाएगा और उत्तर भी वहीं मिलेगा।":"Hello! This is ShahFix. Please choose a question below, or type your message — it will be sent to Ravi on WhatsApp, and he will reply there.",false)}
 };
 $("chatClose").onclick=()=>panel.classList.remove("open");
 function sendChat(){
