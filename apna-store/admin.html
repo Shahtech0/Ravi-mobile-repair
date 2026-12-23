@@ -322,10 +322,10 @@ function waLink(o,text){const num=String(o.phone||"").replace(/\D/g,"");
 return "https://wa.me/"+num+"?text="+encodeURIComponent(text)}
 function renderOrders(){const f=$("ordFilter").value;
 const q=($("ordSearch").value||"").trim().toLowerCase();
-const list=orders.filter(o=>(!f||(f==="pending"?["new","accepted","on_the_way","repairing"].includes(o.status):o.status===f))&&(!q||[o.customer_name,o.phone,o.ref,o.service,o.problem,o.city].join(" ").toLowerCase().includes(q)));
+const list=orders.filter(o=>(!f||(f==="pending"?["new","accepted","on_the_way","repairing"].includes(o.status):o.status===f))&&(!q||[o.customer_name,o.phone,o.ref,o.service,o.problem,o.model,o.city].join(" ").toLowerCase().includes(q)));
 $("ordersList").innerHTML=list.length?list.map(o=>`<div class="order">
 <b>${esc(o.customer_name)}</b> <span class="st">${esc(stL(o.status))}</span>
-<div class="meta">${esc(o.ref)} • ${esc(o.service)}<br>${esc(o.problem||"")}<br>
+<div class="meta">${esc(o.ref)} • ${esc(o.service)}<br>${esc(o.problem||"")}<br>${o.model&&!(o.service||"").includes(o.model)?`📱 Model: ${esc(o.model)}<br>`:""}
 📞 ${esc(o.phone)}<br>📍 ${esc(o.address||"")}, ${esc(o.city||"")} - ${esc(o.pin||"")}<br>
 💰 ${inr(o.final_amount)} • ${o.payment_mode==="online"?t("payOnline"):t("payCash")} • ${o.payment_status==="received"?t("payReceived"):t("payPending")}</div>
 <div class="row"><select onchange="updOrder('${o.id}','status',this.value)">
