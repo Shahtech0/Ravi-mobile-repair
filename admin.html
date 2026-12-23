@@ -113,7 +113,7 @@ a{color:var(--blue);font-weight:600}
 .alertToast p{margin:6px 0 12px;color:#dbe7f5;overflow-wrap:anywhere}
 .alertToast .row{margin-top:0}
 .alertToast .btn{min-height:48px}
-@media(max-width:520px){#notifyBtn{padding:8px 9px;font-size:12px;min-height:40px}#logoutBtn{padding:8px 10px;font-size:13px;min-height:40px}header{gap:7px}header .logo{width:42px;height:42px;border-radius:12px}header b{font-size:16px}header .tagline{display:none}.sp{display:none}}
+@media(max-width:520px){header{flex-wrap:wrap;gap:8px}header .logo{order:1;width:42px;height:42px;border-radius:12px}header .brandbox{order:2;flex:1 1 auto;min-width:0;overflow:hidden}header b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header .tagline{display:none}.sp{display:none}#logoutBtn{order:3;flex:none;padding:8px 12px;font-size:13px;min-height:40px}#notifyBtn{order:4;flex:1 1 100%;width:100%;padding:8px 10px;font-size:13px;min-height:40px;white-space:normal}}
 </style>
 </head>
 <body>
